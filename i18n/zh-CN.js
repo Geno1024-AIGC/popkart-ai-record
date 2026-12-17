@@ -35,6 +35,9 @@
       "nav.allRecords": "查看总表（含已超越记录）",
       "nav.leaderboard": "返回排行榜",
 
+      "filter.group": "主题筛选",
+      "filter.allGroups": "全部主题",
+
       "all.eyebrow": "ALL RECORDS",
       "all.title": "跑跑卡丁车 AI 记录总表",
       "all.desc": "包含当前最佳与已被超越的记录。",

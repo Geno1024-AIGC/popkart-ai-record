@@ -260,6 +260,57 @@
     data: null
   };
 
+  var selectedGroup = "";
+
+  function getAllRecords() {
+    var payload = recordsState.data || {};
+    return Array.isArray(payload.records) ? payload.records : [];
+  }
+
+  function getGroups(records) {
+    var seen = {};
+    var groups = [];
+    for (var i = 0; i < records.length; i++) {
+      var g = records[i] && records[i].group;
+      if (!g || seen[g]) continue;
+      seen[g] = true;
+      groups.push(g);
+    }
+    return groups;
+  }
+
+  function syncGroupFilter() {
+    var select = document.getElementById("group-filter");
+    if (!select) return;
+    var records = getAllRecords();
+    var groups = getGroups(records);
+    var current = selectedGroup;
+
+    // Rebuild options (keep first "all" option)
+    select.innerHTML = "";
+    var allOpt = document.createElement("option");
+    allOpt.value = "";
+    allOpt.textContent = t("filter.allGroups");
+    allOpt.setAttribute("data-i18n", "filter.allGroups");
+    select.appendChild(allOpt);
+
+    for (var i = 0; i < groups.length; i++) {
+      var opt = document.createElement("option");
+      opt.value = groups[i];
+      opt.textContent = groups[i];
+      select.appendChild(opt);
+    }
+
+    // Restore selection if still present
+    if (current && groups.indexOf(current) !== -1) {
+      select.value = current;
+      selectedGroup = current;
+    } else {
+      select.value = "";
+      selectedGroup = "";
+    }
+  }
+
   function renderRecords() {
     var tbody = document.getElementById("record-tbody");
     var emptyEl = document.getElementById("table-empty");
@@ -294,8 +345,19 @@
     var payload = recordsState.data || {};
     var records = Array.isArray(payload.records) ? payload.records : [];
 
+    // Keep filter options in sync (labels/groups may change on locale or data load).
+    syncGroupFilter();
+
+    var filtered = records;
+    if (selectedGroup) {
+      filtered = [];
+      for (var fi = 0; fi < records.length; fi++) {
+        if (records[fi] && records[fi].group === selectedGroup) filtered.push(records[fi]);
+      }
+    }
+
     // Update meta
-    if (countEl) countEl.textContent = String(records.length);
+    if (countEl) countEl.textContent = String(filtered.length);
     if (updatedEl) {
       if (payload.updatedAt) {
         updatedEl.textContent = formatDateTime(payload.updatedAt);
@@ -306,7 +368,7 @@
       }
     }
 
-    if (records.length === 0) {
+    if (filtered.length === 0) {
       tbody.innerHTML = "";
       if (emptyEl) emptyEl.hidden = false;
       if (errorEl) errorEl.hidden = true;
@@ -317,8 +379,8 @@
     if (errorEl) errorEl.hidden = true;
 
     var rows = [];
-    for (var i = 0; i < records.length; i++) {
-      rows.push(renderRecordRow(records[i], i + 1));
+    for (var i = 0; i < filtered.length; i++) {
+      rows.push(renderRecordRow(filtered[i], i + 1));
     }
     tbody.innerHTML = rows.join("");
   }
@@ -412,6 +474,15 @@
   // ---------- Boot ----------
   function boot() {
     initI18n();
+
+    var groupFilter = document.getElementById("group-filter");
+    if (groupFilter) {
+      groupFilter.addEventListener("change", function (e) {
+        selectedGroup = e.target.value || "";
+        renderRecords();
+      });
+    }
+
     loadRecords();
   }
 

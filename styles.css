@@ -417,6 +417,25 @@ table {
 }
 
 /* ============ Table ============ */
+.table-toolbar {
+  padding: 0 24px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.filter-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+.select-wrap-sm {
+  min-width: 160px;
+}
+.filter-select {
+  padding: 8px 36px 8px 12px;
+  font-size: 13px;
+}
 .table-wrap {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;

@@ -38,6 +38,9 @@
       "nav.allRecords": "전체 기록 보기 (이전 기록 포함)",
       "nav.leaderboard": "랭킹으로 돌아가기",
 
+      "filter.group": "테마 필터",
+      "filter.allGroups": "전체 테마",
+
       "all.eyebrow": "ALL RECORDS",
       "all.title": "카트라이더 AI 기록 전체 목록",
       "all.desc": "현재 최고 기록과 경신된 이전 기록을 모두 포함합니다.",
