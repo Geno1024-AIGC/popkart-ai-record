@@ -1,0 +1,62 @@
+/**
+ * Simplified Chinese (zh-CN) locale.
+ * This is the default locale.
+ */
+(function () {
+  window.I18N = window.I18N || {};
+  window.I18N.locales = window.I18N.locales || {};
+
+  window.I18N.locales["zh-CN"] = {
+    meta: {
+      code: "zh-CN",
+      name: "简体中文",
+      available: true
+    },
+    messages: {
+      "brand.eyebrow": "PopKart AI Records",
+      "brand.title": "跑跑卡丁车 AI 记录排行榜",
+
+      "lang.label": "语言",
+      "lang.note": "韩语暂不可用，敬请期待。",
+      "lang.unavailable": "该语言暂不可用",
+
+      "intro.text": "收录近期 B 站 UP 主发布的跑跑卡丁车 AI 记录，按赛道展示当前最佳成绩。",
+
+      "meta.updated": "数据更新于",
+      "meta.source": "数据来源",
+      "meta.unknown": "暂无数据",
+
+      "leaderboard.eyebrow": "LEADERBOARD",
+      "leaderboard.title": "赛道记录排行榜",
+      "leaderboard.desc": "每条赛道展示当前收录的最佳记录。",
+      "leaderboard.count": "条记录",
+
+      "table.index": "#",
+      "table.track": "赛道名",
+      "table.record": "最佳记录",
+      "table.publishedAt": "发布时间",
+      "table.author": "发布 UP 主",
+      "table.video": "视频链接",
+      "table.loading": "正在加载记录…",
+      "table.emptyTitle": "暂无记录",
+      "table.emptyDesc": "数据刷新后会在这里显示。",
+      "table.errorTitle": "记录加载失败",
+      "table.errorDesc": "请检查数据文件是否存在，或稍后重试。",
+
+      "history.eyebrow": "REFRESH HISTORY",
+      "history.title": "数据刷新历史",
+      "history.desc": "记录每次数据更新的时间与变更摘要。",
+      "history.loading": "正在加载刷新历史…",
+      "history.emptyTitle": "暂无刷新记录",
+      "history.emptyDesc": "首次刷新后会在这里显示历史。",
+      "history.errorTitle": "刷新历史加载失败",
+      "history.errorDesc": "请检查数据文件是否存在，或稍后重试。",
+
+      "video.open": "观看视频",
+      "video.missing": "—",
+
+      "footer.made": "数据来自 Bilibili 公开视频，本站仅做整理展示。",
+      "footer.repo": "GitHub 仓库"
+    }
+  };
+})();

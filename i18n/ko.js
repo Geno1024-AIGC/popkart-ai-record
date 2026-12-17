@@ -1,0 +1,65 @@
+/**
+ * Korean (ko) locale.
+ *
+ * NOTE: Korean is not yet available/enabled in the UI.
+ * This file exists to keep the i18n interface ready.
+ * To enable: set `meta.available` to true and enable the option in index.html / app.js.
+ */
+(function () {
+  window.I18N = window.I18N || {};
+  window.I18N.locales = window.I18N.locales || {};
+
+  window.I18N.locales["ko"] = {
+    meta: {
+      code: "ko",
+      name: "한국어",
+      available: false
+    },
+    messages: {
+      "brand.eyebrow": "PopKart AI Records",
+      "brand.title": "카트라이더 AI 기록 랭킹",
+
+      "lang.label": "언어",
+      "lang.note": "한국어는 아직 지원되지 않습니다.",
+      "lang.unavailable": "이 언어는 아직 사용할 수 없습니다",
+
+      "intro.text": "최근 Bilibili에서 UP주가 공개한 카트라이더 AI 기록을 모아 트랙별 최고 기록을 보여줍니다.",
+
+      "meta.updated": "데이터 업데이트",
+      "meta.source": "데이터 출처",
+      "meta.unknown": "데이터 없음",
+
+      "leaderboard.eyebrow": "LEADERBOARD",
+      "leaderboard.title": "트랙 기록 랭킹",
+      "leaderboard.desc": "각 트랙별로 현재 수집된 최고 기록을 표시합니다.",
+      "leaderboard.count": "개 기록",
+
+      "table.index": "#",
+      "table.track": "트랙 이름",
+      "table.record": "최고 기록",
+      "table.publishedAt": "게시일",
+      "table.author": "UP주",
+      "table.video": "영상 링크",
+      "table.loading": "기록을 불러오는 중…",
+      "table.emptyTitle": "기록 없음",
+      "table.emptyDesc": "데이터가 갱신되면 여기에 표시됩니다.",
+      "table.errorTitle": "기록을 불러오지 못했습니다",
+      "table.errorDesc": "데이터 파일이 있는지 확인하거나 나중에 다시 시도해 주세요.",
+
+      "history.eyebrow": "REFRESH HISTORY",
+      "history.title": "데이터 갱신 이력",
+      "history.desc": "데이터가 갱신된 시간과 변경 요약을 기록합니다.",
+      "history.loading": "갱신 이력을 불러오는 중…",
+      "history.emptyTitle": "갱신 이력 없음",
+      "history.emptyDesc": "첫 갱신 후 여기에 이력이 표시됩니다.",
+      "history.errorTitle": "갱신 이력을 불러오지 못했습니다",
+      "history.errorDesc": "데이터 파일이 있는지 확인하거나 나중에 다시 시도해 주세요.",
+
+      "video.open": "영상 보기",
+      "video.missing": "—",
+
+      "footer.made": "데이터는 Bilibili 공개 영상을 기반으로 정리한 것입니다.",
+      "footer.repo": "GitHub 저장소"
+    }
+  };
+})();
