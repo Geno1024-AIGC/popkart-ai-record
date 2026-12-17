@@ -262,7 +262,7 @@
 
     if (recordsState.loading) {
       tbody.innerHTML =
-        '<tr class="loading-row"><td colspan="8">' +
+        '<tr class="loading-row"><td colspan="9">' +
         '<div class="empty-state"><span class="spinner" aria-hidden="true"></span>' +
         '<span>' + escapeHtml(t("table.loading")) + "</span></div>" +
         "</td></tr>";
@@ -316,6 +316,7 @@
   }
 
   function renderRecordRow(record, index) {
+    var group = escapeHtml(record.group || record.theme || "");
     var track = escapeHtml(record.track || "—");
     var best = escapeHtml(record.record || record.bestRecord || "—");
     var kart = escapeHtml(record.kart || record.car || "");
@@ -346,10 +347,12 @@
 
     var kartCell = kart ? '<span class="kart-name">' + kart + "</span>" : '<span class="na">—</span>';
     var setupCell = setup ? '<span class="setup-text">' + setup + "</span>" : '<span class="na">—</span>';
+    var groupCell = group ? '<span class="group-tag">' + group + "</span>" : '<span class="na">—</span>';
 
     return (
       "<tr>" +
       '<td class="col-index">' + index + "</td>" +
+      '<td class="col-group">' + groupCell + "</td>" +
       '<td class="col-track">' + track + "</td>" +
       '<td class="col-record"><span class="record-time">' + best + "</span></td>" +
       '<td class="col-kart">' + kartCell + "</td>" +

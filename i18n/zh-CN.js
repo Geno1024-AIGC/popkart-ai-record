@@ -33,6 +33,7 @@
       "leaderboard.count": "条记录",
 
       "table.index": "#",
+      "table.group": "主题",
       "table.track": "赛道名",
       "table.record": "最佳记录",
       "table.kart": "车型",

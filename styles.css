@@ -396,7 +396,7 @@ table {
   -webkit-overflow-scrolling: touch;
 }
 .record-table {
-  min-width: 980px;
+  min-width: 1080px;
 }
 .record-table th,
 .record-table td {
@@ -433,6 +433,10 @@ table {
   color: var(--ink-soft);
   font-size: 13px;
 }
+.col-group {
+  min-width: 96px;
+  white-space: nowrap;
+}
 .col-track {
   min-width: 180px;
   font-weight: 500;
@@ -461,6 +465,17 @@ table {
   min-width: 120px;
 }
 
+.group-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #4a6075;
+  background: #f0f4f8;
+  border: 1px solid #e3e9ef;
+  border-radius: 999px;
+  white-space: nowrap;
+}
 .kart-name {
   color: var(--ink);
   font-size: 13px;

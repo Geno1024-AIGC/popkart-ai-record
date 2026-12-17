@@ -36,6 +36,7 @@
       "leaderboard.count": "개 기록",
 
       "table.index": "#",
+      "table.group": "테마",
       "table.track": "트랙 이름",
       "table.record": "최고 기록",
       "table.kart": "차량",
