@@ -21,6 +21,7 @@
       "lang.unavailable": "该语言暂不可用",
 
       "intro.text": "收录近期 B 站 UP 主发布的跑跑卡丁车 AI 记录，按赛道展示当前最佳成绩。",
+      "intro.notice": "当前数据由 AI 整理自 B 站公开视频，可能存在识别或录入错误；如有出入请以原视频为准。",
 
       "meta.updated": "数据更新于",
       "meta.source": "数据来源",
@@ -34,6 +35,8 @@
       "table.index": "#",
       "table.track": "赛道名",
       "table.record": "最佳记录",
+      "table.kart": "车型",
+      "table.setup": "改装",
       "table.publishedAt": "发布时间",
       "table.author": "发布 UP 主",
       "table.video": "视频链接",

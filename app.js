@@ -262,7 +262,7 @@
 
     if (recordsState.loading) {
       tbody.innerHTML =
-        '<tr class="loading-row"><td colspan="6">' +
+        '<tr class="loading-row"><td colspan="8">' +
         '<div class="empty-state"><span class="spinner" aria-hidden="true"></span>' +
         '<span>' + escapeHtml(t("table.loading")) + "</span></div>" +
         "</td></tr>";
@@ -318,6 +318,8 @@
   function renderRecordRow(record, index) {
     var track = escapeHtml(record.track || "—");
     var best = escapeHtml(record.record || record.bestRecord || "—");
+    var kart = escapeHtml(record.kart || record.car || "");
+    var setup = escapeHtml(record.setup || record.modification || "");
     var publishedAt = escapeHtml(formatDate(record.publishedAt || ""));
     var authorName = escapeHtml(record.author || "—");
     var authorUrl = normalizeBiliUrl(record.authorUrl || record.author_url || "");
@@ -342,11 +344,16 @@
       videoCell = '<span class="video-missing">' + escapeHtml(t("video.missing")) + "</span>";
     }
 
+    var kartCell = kart ? '<span class="kart-name">' + kart + "</span>" : '<span class="na">—</span>';
+    var setupCell = setup ? '<span class="setup-text">' + setup + "</span>" : '<span class="na">—</span>';
+
     return (
       "<tr>" +
       '<td class="col-index">' + index + "</td>" +
       '<td class="col-track">' + track + "</td>" +
       '<td class="col-record"><span class="record-time">' + best + "</span></td>" +
+      '<td class="col-kart">' + kartCell + "</td>" +
+      '<td class="col-setup">' + setupCell + "</td>" +
       '<td class="col-date">' + publishedAt + "</td>" +
       '<td class="col-author">' + authorCell + "</td>" +
       '<td class="col-link">' + videoCell + "</td>" +

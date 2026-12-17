@@ -2,9 +2,11 @@
 
 一个用于展示 B 站「跑跑卡丁车 AI 记录」排行榜的静态站点（GitHub Pages）。
 
+> 当前数据由 AI 整理自 B 站公开视频，可能存在识别或录入错误；如有出入请以原视频为准。
+
 ## 功能
 
-- 赛道记录排行榜：赛道名、最佳记录、发布时间、发布 UP 主、视频链接
+- 赛道记录排行榜：赛道名、最佳记录、车型、改装、发布时间、发布 UP 主、视频链接
 - 数据刷新历史：展示每次数据更新的时间与摘要
 - 语言切换：右上角可切换语言（当前支持简体中文；韩语已预留 i18n 接口，暂不可用）
 
@@ -34,19 +36,20 @@
     {
       "track": "赛道名",
       "record": "1:23.456",
+      "kart": "车型（可选，缺失时显示 —）",
+      "setup": "改装/条件（可选，缺失时显示 —）",
       "publishedAt": "2026-12-10",
       "author": "UP主名称",
       "authorUrl": "https://space.bilibili.com/<uid>",
-      "videoUrl": "https://www.bilibili.com/video/<bvid>",
-      "videoTitle": "视频标题（可选）"
+      "videoUrl": "https://www.bilibili.com/video/<bvid>"
     }
   ]
 }
 ```
 
 - `updatedAt`：本次数据刷新时间（ISO 8601，带时区）。
-- `records`：按展示顺序排列；每条赛道一条最佳记录。
-- `authorUrl` / `videoUrl` / `videoTitle` 可省略。
+- `records`：按展示顺序排列（当前为按发布时间倒序）；每条赛道一条最佳记录。
+- `kart` / `setup` / `authorUrl` / `videoUrl` 可省略或为 `null`（页面显示 `—`）。
 
 ### `data/history.json`
 
@@ -64,6 +67,12 @@
 
 - `history` 按时间倒序排列（最新在前）。
 - `detail` 可省略。
+
+## 数据说明
+
+- 数据来源：Bilibili 公开视频（含 UP 主 UID 217098121、5097671、384003045、452128900 等）。
+- 当前榜单数据由 AI 辅助整理，可能存在识别/录入错误，请以原视频为准。
+- 参考整理来源：[AnxietyYoungPoet/AI-Human-KartRider-Records](https://github.com/AnxietyYoungPoet/AI-Human-KartRider-Records)。
 
 ## i18n 接口
 

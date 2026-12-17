@@ -24,6 +24,7 @@
       "lang.unavailable": "이 언어는 아직 사용할 수 없습니다",
 
       "intro.text": "최근 Bilibili에서 UP주가 공개한 카트라이더 AI 기록을 모아 트랙별 최고 기록을 보여줍니다.",
+      "intro.notice": "현재 데이터는 AI가 Bilibili 공개 영상을 바탕으로 정리한 것으로, 인식 또는 입력 오류가 있을 수 있습니다. 차이가 있으면 원본 영상을 기준으로 해 주세요.",
 
       "meta.updated": "데이터 업데이트",
       "meta.source": "데이터 출처",
@@ -37,6 +38,8 @@
       "table.index": "#",
       "table.track": "트랙 이름",
       "table.record": "최고 기록",
+      "table.kart": "차량",
+      "table.setup": "튜닝",
       "table.publishedAt": "게시일",
       "table.author": "UP주",
       "table.video": "영상 링크",

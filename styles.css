@@ -267,11 +267,31 @@ table {
   gap: 20px;
   flex-wrap: wrap;
 }
+.intro-main {
+  max-width: 760px;
+}
 .intro-text {
   font-size: 15px;
   color: var(--ink-muted);
-  max-width: 720px;
   line-height: 1.75;
+}
+.intro-notice {
+  margin-top: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #7a5a1a;
+  background: #fffaf0;
+  border: 1px solid #f2e3b8;
+  border-radius: 8px;
+}
+.notice-icon {
+  flex: 0 0 auto;
+  color: #d49a2a;
+  margin-top: 2px;
 }
 .meta-row {
   display: flex;
@@ -376,7 +396,7 @@ table {
   -webkit-overflow-scrolling: touch;
 }
 .record-table {
-  min-width: 760px;
+  min-width: 980px;
 }
 .record-table th,
 .record-table td {
@@ -422,6 +442,12 @@ table {
   min-width: 130px;
   white-space: nowrap;
 }
+.col-kart {
+  min-width: 140px;
+}
+.col-setup {
+  min-width: 120px;
+}
 .col-date {
   min-width: 120px;
   white-space: nowrap;
@@ -433,6 +459,19 @@ table {
 }
 .col-link {
   min-width: 120px;
+}
+
+.kart-name {
+  color: var(--ink);
+  font-size: 13px;
+}
+.setup-text {
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+.na {
+  color: #b0bac5;
+  font-size: 13px;
 }
 
 .record-time {
