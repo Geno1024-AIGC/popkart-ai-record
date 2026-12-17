@@ -35,10 +35,20 @@
       "leaderboard.desc": "각 트랙별로 현재 수집된 최고 기록을 표시합니다.",
       "leaderboard.count": "개 기록",
 
+      "nav.allRecords": "전체 기록 보기 (이전 기록 포함)",
+      "nav.leaderboard": "랭킹으로 돌아가기",
+
+      "all.eyebrow": "ALL RECORDS",
+      "all.title": "카트라이더 AI 기록 전체 목록",
+      "all.desc": "현재 최고 기록과 경신된 이전 기록을 모두 포함합니다.",
+      "all.intro": "수집된 모든 AI 기록을 표시합니다. 더 빠른 기록에 의해 경신된 이전 기록도 포함됩니다.",
+
       "table.index": "#",
       "table.group": "테마",
       "table.track": "트랙 이름",
       "table.record": "최고 기록",
+      "table.recordAll": "기록",
+      "table.status": "상태",
       "table.kart": "차량",
       "table.setup": "튜닝",
       "table.publishedAt": "게시일",
@@ -58,6 +68,9 @@
       "history.emptyDesc": "첫 갱신 후 여기에 이력이 표시됩니다.",
       "history.errorTitle": "갱신 이력을 불러오지 못했습니다",
       "history.errorDesc": "데이터 파일이 있는지 확인하거나 나중에 다시 시도해 주세요.",
+
+      "status.best": "현재 최고",
+      "status.superseded": "경신됨",
 
       "video.open": "영상 보기",
       "video.missing": "—",

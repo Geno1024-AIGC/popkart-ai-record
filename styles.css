@@ -367,6 +367,13 @@ table {
   font-size: 14px;
   color: var(--ink-muted);
 }
+.panel-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
 .panel-count {
   display: inline-flex;
   align-items: baseline;
@@ -375,8 +382,27 @@ table {
   background: #f7f9fb;
   border: 1px solid var(--line-light);
   border-radius: 10px;
-  margin-left: auto;
   white-space: nowrap;
+}
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  border: 1px solid #cfe8e4;
+  border-radius: 10px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all var(--transition);
+}
+.btn-link:hover {
+  background: #dff2ee;
+  border-color: #b9ddd6;
+  text-decoration: none;
 }
 .count-number {
   font-size: 22px;
@@ -397,6 +423,9 @@ table {
 }
 .record-table {
   min-width: 1080px;
+}
+.record-table-wide {
+  min-width: 1180px;
 }
 .record-table th,
 .record-table td {
@@ -446,6 +475,10 @@ table {
   min-width: 130px;
   white-space: nowrap;
 }
+.col-status {
+  min-width: 96px;
+  white-space: nowrap;
+}
 .col-kart {
   min-width: 140px;
 }
@@ -475,6 +508,24 @@ table {
   border: 1px solid #e3e9ef;
   border-radius: 999px;
   white-space: nowrap;
+}
+.status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.status-best {
+  color: #1a7a5a;
+  background: #e8f7f1;
+  border: 1px solid #cde8da;
+}
+.status-past {
+  color: #7a7f87;
+  background: #f5f6f8;
+  border: 1px solid #e5e7eb;
 }
 .kart-name {
   color: var(--ink);

@@ -32,10 +32,20 @@
       "leaderboard.desc": "每条赛道展示当前收录的最佳记录。",
       "leaderboard.count": "条记录",
 
+      "nav.allRecords": "查看总表（含已超越记录）",
+      "nav.leaderboard": "返回排行榜",
+
+      "all.eyebrow": "ALL RECORDS",
+      "all.title": "跑跑卡丁车 AI 记录总表",
+      "all.desc": "包含当前最佳与已被超越的记录。",
+      "all.intro": "这里列出收录到的全部 AI 记录，包括已被更快成绩超越的历史记录。",
+
       "table.index": "#",
       "table.group": "主题",
       "table.track": "赛道名",
       "table.record": "最佳记录",
+      "table.recordAll": "记录",
+      "table.status": "状态",
       "table.kart": "车型",
       "table.setup": "改装",
       "table.publishedAt": "发布时间",
@@ -55,6 +65,9 @@
       "history.emptyDesc": "首次刷新后会在这里显示历史。",
       "history.errorTitle": "刷新历史加载失败",
       "history.errorDesc": "请检查数据文件是否存在，或稍后重试。",
+
+      "status.best": "当前最佳",
+      "status.superseded": "已超越",
 
       "video.open": "观看视频",
       "video.missing": "—",

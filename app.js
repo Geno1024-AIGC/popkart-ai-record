@@ -81,7 +81,10 @@
     document.documentElement.lang = currentLocale;
 
     // Update page title
-    document.title = t("brand.title", document.title);
+    var titleKey = (document.body && document.body.getAttribute("data-page") === "all")
+      ? "all.title"
+      : "brand.title";
+    document.title = t(titleKey, document.title);
   }
 
   function syncLangSelect() {
@@ -246,6 +249,11 @@
   }
 
   // ---------- Records ----------
+  var PAGE = (document.body && document.body.getAttribute('data-page')) || 'leaderboard';
+  var IS_ALL = PAGE === 'all';
+  var DATA_URL = IS_ALL ? 'data/records-all.json' : 'data/records.json';
+  var COLSPAN = IS_ALL ? 10 : 9;
+
   var recordsState = {
     loading: true,
     error: null,
@@ -262,7 +270,7 @@
 
     if (recordsState.loading) {
       tbody.innerHTML =
-        '<tr class="loading-row"><td colspan="9">' +
+        '<tr class="loading-row"><td colspan="' + COLSPAN + '">' +
         '<div class="empty-state"><span class="spinner" aria-hidden="true"></span>' +
         '<span>' + escapeHtml(t("table.loading")) + "</span></div>" +
         "</td></tr>";
@@ -349,12 +357,21 @@
     var setupCell = setup ? '<span class="setup-text">' + setup + "</span>" : '<span class="na">—</span>';
     var groupCell = group ? '<span class="group-tag">' + group + "</span>" : '<span class="na">—</span>';
 
+    var statusCell = "";
+    if (IS_ALL) {
+      var isBest = !!record.isBest;
+      statusCell = isBest
+        ? '<td class="col-status"><span class="status-badge status-best">' + escapeHtml(t("status.best")) + '</span></td>'
+        : '<td class="col-status"><span class="status-badge status-past">' + escapeHtml(t("status.superseded")) + '</span></td>';
+    }
+
     return (
       "<tr>" +
       '<td class="col-index">' + index + "</td>" +
       '<td class="col-group">' + groupCell + "</td>" +
       '<td class="col-track">' + track + "</td>" +
       '<td class="col-record"><span class="record-time">' + best + "</span></td>" +
+      statusCell +
       '<td class="col-kart">' + kartCell + "</td>" +
       '<td class="col-setup">' + setupCell + "</td>" +
       '<td class="col-date">' + publishedAt + "</td>" +
@@ -369,7 +386,7 @@
     recordsState.error = null;
     renderRecords();
 
-    return fetchJson("data/records.json")
+    return fetchJson(DATA_URL)
       .then(function (data) {
         recordsState.data = data;
         recordsState.loading = false;
@@ -383,113 +400,12 @@
       });
   }
 
-  // ---------- History ----------
-  var historyState = {
-    loading: true,
-    error: null,
-    data: null
-  };
-
-  function normalizeHistory(payload) {
-    if (!payload) return [];
-    if (Array.isArray(payload)) return payload;
-    if (Array.isArray(payload.history)) return payload.history;
-    if (Array.isArray(payload.items)) return payload.items;
-    return [];
-  }
-
-  function renderHistory() {
-    var list = document.getElementById("history-list");
-    var emptyEl = document.getElementById("history-empty");
-    var errorEl = document.getElementById("history-error");
-    if (!list) return;
-
-    if (historyState.loading) {
-      list.innerHTML =
-        '<li class="history-loading">' +
-        '<span class="spinner" aria-hidden="true"></span>' +
-        "<span>" + escapeHtml(t("history.loading")) + "</span>" +
-        "</li>";
-      list.hidden = false;
-      if (emptyEl) emptyEl.hidden = true;
-      if (errorEl) errorEl.hidden = true;
-      return;
-    }
-
-    if (historyState.error) {
-      list.innerHTML = "";
-      list.hidden = true;
-      if (emptyEl) emptyEl.hidden = true;
-      if (errorEl) errorEl.hidden = false;
-      return;
-    }
-
-    var items = normalizeHistory(historyState.data);
-    if (items.length === 0) {
-      list.innerHTML = "";
-      list.hidden = true;
-      if (emptyEl) emptyEl.hidden = false;
-      if (errorEl) errorEl.hidden = true;
-      return;
-    }
-
-    list.hidden = false;
-    if (emptyEl) emptyEl.hidden = true;
-    if (errorEl) errorEl.hidden = true;
-
-    var html = [];
-    for (var i = 0; i < items.length; i++) {
-      html.push(renderHistoryItem(items[i]));
-    }
-    list.innerHTML = html.join("");
-  }
-
-  function renderHistoryItem(item) {
-    var dt = splitDateTime(item.time || item.date || "");
-    var summary = escapeHtml(item.summary || item.title || "");
-    var detail = escapeHtml(item.detail || item.description || "");
-    var badge = item.badge ? '<span class="history-badge">' + escapeHtml(item.badge) + "</span>" : "";
-
-    return (
-      '<li class="history-item">' +
-        '<div class="history-time">' +
-          '<span class="history-date">' + escapeHtml(dt.date) + "</span>" +
-          (dt.time ? '<span class="history-clock">' + escapeHtml(dt.time) + "</span>" : "") +
-        "</div>" +
-        '<div class="history-body">' +
-          '<p class="history-summary">' + badge + summary + "</p>" +
-          (detail ? '<p class="history-detail">' + detail + "</p>" : "") +
-        "</div>" +
-      "</li>"
-    );
-  }
-
-  function loadHistory() {
-    historyState.loading = true;
-    historyState.error = null;
-    renderHistory();
-
-    return fetchJson("data/history.json")
-      .then(function (data) {
-        historyState.data = data;
-        historyState.loading = false;
-        renderHistory();
-      })
-      .catch(function (err) {
-        console.error("[history] load failed:", err);
-        historyState.error = err;
-        historyState.loading = false;
-        renderHistory();
-      });
-  }
-
   // ---------- Wire locale changes to re-render dynamic content ----------
   var _setLocale = setLocale;
   setLocale = function (code, options) {
     _setLocale(code, options);
     // Re-render dynamic content so dates/labels update with locale.
     renderRecords();
-    renderHistory();
   };
   window.I18N.setLocale = setLocale;
 
@@ -497,7 +413,6 @@
   function boot() {
     initI18n();
     loadRecords();
-    loadHistory();
   }
 
   if (document.readyState === "loading") {

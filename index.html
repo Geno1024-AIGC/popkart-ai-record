@@ -85,9 +85,12 @@
           <h2 class="panel-title" id="leaderboard-title" data-i18n="leaderboard.title">赛道记录排行榜</h2>
           <p class="panel-desc" data-i18n="leaderboard.desc">每条赛道展示当前收录的最佳记录。</p>
         </div>
-        <div class="panel-count">
-          <span id="record-count" class="count-number">0</span>
-          <span class="count-label" data-i18n="leaderboard.count">条记录</span>
+        <div class="panel-actions">
+          <a class="btn-link" href="all.html" data-i18n="nav.allRecords">查看总表（含已超越记录）</a>
+          <div class="panel-count">
+            <span id="record-count" class="count-number">0</span>
+            <span class="count-label" data-i18n="leaderboard.count">条记录</span>
+          </div>
         </div>
       </div>
 
@@ -128,32 +131,6 @@
       </div>
     </section>
 
-    <section class="panel" aria-labelledby="history-title">
-      <div class="panel-header">
-        <div>
-          <p class="panel-eyebrow" data-i18n="history.eyebrow">REFRESH HISTORY</p>
-          <h2 class="panel-title" id="history-title" data-i18n="history.title">数据刷新历史</h2>
-          <p class="panel-desc" data-i18n="history.desc">记录每次数据更新的时间与变更摘要。</p>
-        </div>
-      </div>
-
-      <div class="history-wrap">
-        <ul id="history-list" class="history-list" aria-live="polite">
-          <li class="history-loading">
-            <span class="spinner" aria-hidden="true"></span>
-            <span data-i18n="history.loading">正在加载刷新历史…</span>
-          </li>
-        </ul>
-        <div id="history-empty" class="empty-block empty-block-compact" hidden>
-          <p class="empty-title" data-i18n="history.emptyTitle">暂无刷新记录</p>
-          <p class="empty-desc" data-i18n="history.emptyDesc">首次刷新后会在这里显示历史。</p>
-        </div>
-        <div id="history-error" class="error-block error-block-compact" hidden>
-          <p class="error-title" data-i18n="history.errorTitle">刷新历史加载失败</p>
-          <p class="error-desc" data-i18n="history.errorDesc">请检查数据文件是否存在，或稍后重试。</p>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
