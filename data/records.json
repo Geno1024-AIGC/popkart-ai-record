@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T12:30:00+08:00",
+  "updatedAt": "2026-12-20T12:00:00+08:00",
   "source": {
     "name": "Bilibili",
     "note": "数据由 AI 从 B 站公开视频整理，可能存在识别/录入错误，请以原视频为准。",
@@ -134,15 +134,15 @@
       "group": "城镇"
     },
     {
+      "group": "城镇",
       "track": "城镇 高速公路",
-      "record": "1:30.984",
-      "kart": "光明骑士 迅",
-      "setup": "无改、无飞宠",
-      "publishedAt": "2026-12-11",
-      "author": "酷奇今天吃什么",
-      "authorUrl": "https://space.bilibili.com/384003045",
-      "videoUrl": "https://www.bilibili.com/video/BV1YoCszpEBn/",
-      "group": "城镇"
+      "record": "1:27.84",
+      "kart": "等离子 FXT-R",
+      "setup": null,
+      "publishedAt": "2026-12-20",
+      "author": "yang5110",
+      "authorUrl": "https://space.bilibili.com/3546740623935638",
+      "videoUrl": "https://www.bilibili.com/video/BV1PkUjzbE6n/"
     },
     {
       "track": "城镇 万里长城",
