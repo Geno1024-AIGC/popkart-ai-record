@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T12:00:00+08:00",
+  "updatedAt": "2026-12-23T12:00:00+08:00",
   "source": {
     "name": "Bilibili",
     "note": "数据由 AI 从 B 站公开视频整理，可能存在识别/录入错误，请以原视频为准。",
@@ -34,6 +34,18 @@
       "author": "黑桃饼V",
       "authorUrl": "https://space.bilibili.com/90172739",
       "videoUrl": "https://www.bilibili.com/video/BV1HKC7z5ENH/",
+      "isBest": true
+    },
+    {
+      "group": "龙行华夏",
+      "track": "龙行华夏 武当山道之韵",
+      "record": "1:23.52",
+      "kart": "黄金风翼 V1",
+      "setup": "无改、无飞宠",
+      "publishedAt": "2026-12-23",
+      "author": "x5427876",
+      "authorUrl": "https://space.bilibili.com/567282975",
+      "videoUrl": "https://www.bilibili.com/video/BV1g8UUzoENu/",
       "isBest": true
     },
     {
@@ -130,6 +142,18 @@
       "author": "CK车队官方账号",
       "authorUrl": "https://space.bilibili.com/3546757591992554",
       "videoUrl": "https://www.bilibili.com/video/BV1KPUuzGEU4/",
+      "isBest": true
+    },
+    {
+      "group": "刀剑",
+      "track": "刀剑 龙之路",
+      "record": "0:56.976",
+      "kart": "光明骑士 迅",
+      "setup": "无改、无飞宠",
+      "publishedAt": "2026-12-21",
+      "author": "Pionxzh",
+      "authorUrl": "https://space.bilibili.com/126022916",
+      "videoUrl": "https://www.bilibili.com/video/BV1HhSAzpEk8/",
       "isBest": true
     },
     {
