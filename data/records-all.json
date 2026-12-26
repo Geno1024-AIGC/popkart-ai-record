@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T12:00:00+08:00",
+  "updatedAt": "2026-12-25T12:00:00+08:00",
   "source": {
     "name": "Bilibili",
     "note": "数据由 AI 从 B 站公开视频整理，可能存在识别/录入错误，请以原视频为准。",
@@ -231,21 +231,45 @@
     {
       "group": "城镇",
       "track": "城镇 高速公路",
+      "record": "1:24.992",
+      "kart": "等离子 FXT-R",
+      "setup": "无改；非官方车 FXT-R（争议）；AI+TAS优化",
+      "publishedAt": "2026-12-25",
+      "author": "CaptainYolo",
+      "authorUrl": "https://space.bilibili.com/10574035",
+      "videoUrl": "https://www.bilibili.com/video/BV1Y5STzSEyu/",
+      "isBest": true
+    },
+    {
+      "group": "城镇",
+      "track": "城镇 高速公路",
       "record": "1:27.84",
       "kart": "等离子 FXT-R",
-      "setup": null,
+      "setup": "非官方车 FXT-R（争议）",
       "publishedAt": "2026-12-20",
       "author": "yang5110",
       "authorUrl": "https://space.bilibili.com/3546740623935638",
       "videoUrl": "https://www.bilibili.com/video/BV1PkUjzbE6n/",
-      "isBest": true
+      "isBest": false
+    },
+    {
+      "group": "城镇",
+      "track": "城镇 高速公路",
+      "record": "1:27.88",
+      "kart": "低音炮 V1",
+      "setup": "无改",
+      "publishedAt": "2026-12-25",
+      "author": "whoiszero_",
+      "authorUrl": "https://space.bilibili.com/19971959",
+      "videoUrl": "https://www.bilibili.com/video/BV1z2STzZEPr/",
+      "isBest": false
     },
     {
       "group": "城镇",
       "track": "城镇 高速公路",
       "record": "1:28.86",
       "kart": "等离子 FXT-R",
-      "setup": null,
+      "setup": "非官方车 FXT-R（争议）",
       "publishedAt": "2026-12-19",
       "author": "yang5110",
       "authorUrl": "https://space.bilibili.com/3546740623935638",
