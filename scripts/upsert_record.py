@@ -122,25 +122,13 @@ def record_from_args(args: argparse.Namespace) -> dict:
     return rec
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser(description="Upsert a record into PopKart data JSON files.")
-    ap.add_argument("--json", help="JSON object for the record")
-    ap.add_argument("--group")
-    ap.add_argument("--track")
-    ap.add_argument("--record")
-    ap.add_argument("--kart")
-    ap.add_argument("--setup")
-    ap.add_argument("--published-at")
-    ap.add_argument("--author")
-    ap.add_argument("--author-url")
-    ap.add_argument("--video-url")
-    ap.add_argument("--updated-at", help="Override updatedAt (ISO 8601). Defaults to existing value.")
-    args = ap.parse_args()
-
-    rec = record_from_args(args)
+def upsert(rec: dict, updated_at: str | None = None) -> dict:
+    """Apply a record to records-all.json and rebuild records.json. Returns a summary."""
     key = norm_url(rec.get("videoUrl"))
     if not key:
         raise SystemExit("videoUrl is required")
+    if not rec.get("track") or not rec.get("record"):
+        raise SystemExit("track and record are required")
 
     all_data = load_json(ALL_PATH)
     rows = all_data.get("records")
@@ -178,8 +166,8 @@ def main() -> int:
         )
     )
 
-    if args.updated_at:
-        all_data["updatedAt"] = args.updated_at
+    if updated_at:
+        all_data["updatedAt"] = updated_at
     save_json(ALL_PATH, all_data)
 
     # rebuild best-only records.json
@@ -209,9 +197,35 @@ def main() -> int:
     }
     save_json(BEST_PATH, out)
 
-    action = "updated" if replaced else "added"
-    print(f"{action}: {rec['track']} / {rec['record']} / {rec['author']}")
-    print(f"all={len(rows)} best={len(best_rows)}")
+    return {
+        "action": "updated" if replaced else "added",
+        "all": len(rows),
+        "best": len(best_rows),
+        "track": rec["track"],
+        "record": rec["record"],
+        "author": rec.get("author"),
+    }
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Upsert a record into PopKart data JSON files.")
+    ap.add_argument("--json", help="JSON object for the record")
+    ap.add_argument("--group")
+    ap.add_argument("--track")
+    ap.add_argument("--record")
+    ap.add_argument("--kart")
+    ap.add_argument("--setup")
+    ap.add_argument("--published-at")
+    ap.add_argument("--author")
+    ap.add_argument("--author-url")
+    ap.add_argument("--video-url")
+    ap.add_argument("--updated-at", help="Override updatedAt (ISO 8601). Defaults to existing value.")
+    args = ap.parse_args()
+
+    rec = record_from_args(args)
+    result = upsert(rec, args.updated_at)
+    print(f"{result['action']}: {result['track']} / {result['record']} / {result['author']}")
+    print(f"all={result['all']} best={result['best']}")
     return 0
 
 

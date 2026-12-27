@@ -58,6 +58,43 @@
 
 结构与 `records.json` 相同，但包含全部收录记录（含已被超越的记录），并额外带 `isBest` 字段用于标记当前最佳。
 
+### 手动录入接口
+
+```bash
+python3 scripts/upsert_record.py \
+  --group 矿山 --track "矿山 曲折滑坡" --record 1:00.06 \
+  --kart "低音炮 V1" --setup "无改" \
+  --published-at 2026-12-27 --author "腹黑的轩轩" \
+  --author-url https://space.bilibili.com/2503223 \
+  --video-url https://www.bilibili.com/video/BV16D2LzjESa/
+```
+
+按 `videoUrl` 去重，自动重算 `isBest` 并重建 `data/records.json`；也支持 `--json '{...}'`。
+
+### 自动解析视频标题
+
+`scripts/parse_title.py` 用纯规则（无需 LLM / 联网）从标题中提取赛道、成绩、车型和改装条件，并标记需要人工复核的项：
+
+```bash
+# 预览解析结果（JSON，含 warnings / clean）
+python3 scripts/parse_title.py --title '[跑跑卡丁车] 矿山曲折滑坡-AI-低音炮V1无改-1.00.06'
+
+# 直接解析一个 BV（从 B 站视频页读取标题、发布日期、UP 主）并写入数据
+python3 scripts/parse_title.py --bv BV16D2LzjESa --apply
+
+# 批量预览多行标题
+python3 scripts/parse_title.py --stdin < titles.txt
+
+# 跑规则单测
+python3 -m unittest scripts/test_parse_title.py
+```
+
+- 成绩时间支持 `1:00.06`、`1:33:39`、`1.00.06`、`1分33秒39` 等写法，统一归一为 `m:ss.xx`。
+- 赛道/车型词表从 `data/records-all.json` 自动生成，并附常见别名（`城高`/`成高`、`FXT-R`、`低音炮V1` 等）；新赛道/车型写入数据后即自动可用。
+- 自动标注 `非官方车 FXT-R（争议）`、`TAS优化` 等条件。
+- 解析不出时间/赛道、出现多个候选成绩时 `clean=false`，`--apply` 会拒绝写入，除非显式加 `--force`。
+- 标题里没有的信息（如改装条件）保持 `null`，页面显示 `—`；`--bv` 依赖能访问 `www.bilibili.com` 的网络环境。
+
 
 ## 数据说明
 
