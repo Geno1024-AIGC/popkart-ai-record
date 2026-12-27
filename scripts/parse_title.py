@@ -262,6 +262,8 @@ def extract_setup(text: str, kart: str | None) -> str | None:
         parts.append("TAS优化")
     if kart and "fxt-r" in kart.lower():
         parts.append("非官方车 FXT-R（争议）")
+    if kart and "纸箱车" in kart:
+        parts.append("愚人节纸箱车（正跑极慢、倒跑可达 420，非正常成绩）")
     return "；".join(parts) if parts else None
 
 
@@ -283,6 +285,7 @@ def parse_title(
     kart, kart_warnings = extract_kart(title, karts)
     warnings.extend(kart_warnings)
     setup = extract_setup(title, kart)
+    group = store.effective_group({"group": group, "kart": kart})
 
     rec = {
         "group": group,

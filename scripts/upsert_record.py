@@ -30,9 +30,13 @@ from pathlib import Path
 THEMES = [
     "月光之城", "龙行华夏", "童话世界", "深渊之都", "滨海大道", "环游世界", "黄金文明", "奥林匹斯",
     "侏罗纪", "WKC", "精灵", "像素世界", "大城堡", "墓地", "刀剑", "城镇", "矿山", "森林",
-    "海盗", "冰河", "冰山", "沙漠", "太空", "工厂",
+    "海盗", "冰河", "冰山", "沙漠", "太空", "工厂", "纸箱车",
 ]
 THEME_ORDER = {t: i for i, t in enumerate(THEMES)}
+# Gimmick karts whose runs are categorized separately instead of competing with
+# normal karts for the same track's best record (April Fool's cardboard kart:
+# very slow forward, reverse can reach 420).
+SPECIAL_KART_GROUPS = {"纸箱车": "纸箱车"}
 
 ROOT = Path(__file__).resolve().parent.parent
 ALL_PATH = ROOT / "data" / "records-all.json"
@@ -62,6 +66,15 @@ def to_ms(value: str | None) -> int:
         except Exception:
             return 10**12
     return 10**12
+
+
+def effective_group(row: dict) -> str | None:
+    """Return the display/filter group, routing special karts to their own category."""
+    kart = row.get("kart") or ""
+    for key, group in SPECIAL_KART_GROUPS.items():
+        if key in kart:
+            return group
+    return row.get("group")
 
 
 def date_key(v: str | None) -> int:
@@ -144,23 +157,27 @@ def upsert(rec: dict, updated_at: str | None = None) -> dict:
             break
     if not replaced:
         rows.append(rec)
+    for row in rows:
+        row["group"] = effective_group(row)
 
-    # recompute best per track
-    best: dict[str, int] = {}
+    # recompute best per (group, track) so special categories rank independently
+    best: dict[tuple[str | None, str | None], int] = {}
     for row in rows:
         track = row.get("track")
-        ms = to_ms(row.get("record"))
         if not track:
             continue
-        if track not in best or ms < best[track]:
-            best[track] = ms
+        key = (effective_group(row), track)
+        ms = to_ms(row.get("record"))
+        if key not in best or ms < best[key]:
+            best[key] = ms
     for row in rows:
-        row["isBest"] = to_ms(row.get("record")) == best.get(row.get("track"))
+        key = (effective_group(row), row.get("track"))
+        row["isBest"] = key in best and to_ms(row.get("record")) == best[key]
 
     # sort all records
     rows.sort(
         key=lambda r: (
-            THEME_ORDER.get(r.get("group"), 999),
+            THEME_ORDER.get(effective_group(r), 999),
             r.get("track") or "",
             to_ms(r.get("record")),
             -date_key(r.get("publishedAt")),
@@ -173,19 +190,19 @@ def upsert(rec: dict, updated_at: str | None = None) -> dict:
 
     # rebuild best-only records.json
     best_rows = []
-    seen_tracks: set[str] = set()
+    seen: set[tuple[str | None, str | None]] = set()
     for row in rows:
         if not row.get("isBest"):
             continue
-        track = row.get("track")
-        if not track or track in seen_tracks:
+        key = (effective_group(row), row.get("track"))
+        if not row.get("track") or key in seen:
             continue
-        seen_tracks.add(track)
+        seen.add(key)
         best_rows.append({k: v for k, v in row.items() if k != "isBest"})
 
     best_rows.sort(
         key=lambda r: (
-            THEME_ORDER.get(r.get("group"), 999),
+            THEME_ORDER.get(effective_group(r), 999),
             -date_key(r.get("publishedAt")),
         )
     )

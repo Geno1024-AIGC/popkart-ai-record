@@ -228,6 +228,7 @@ def parse_video(v: dict, tracks: dict, karts: dict) -> dict | None:
     if not record_time or not track:
         return {"skip": "无法解析时间/赛道"}
 
+    group = store.effective_group({"group": group, "kart": kart})
     setup = pt.extract_setup(title, kart)
     extras = override.get("setup")
     if extras:
@@ -304,14 +305,15 @@ def main() -> int:
         return 0
 
     clean = [r["data"] for r in records]
-    best_ms: dict[str, int] = {}
+    best_ms: dict[tuple[str | None, str | None], int] = {}
     for r in clean:
         ms = store.to_ms(r.get("record"))
-        t = r.get("track")
-        if t and (t not in best_ms or ms < best_ms[t]):
-            best_ms[t] = ms
+        key = (r.get("group"), r.get("track"))
+        if r.get("track") and (key not in best_ms or ms < best_ms[key]):
+            best_ms[key] = ms
     for r in clean:
-        r["isBest"] = store.to_ms(r.get("record")) == best_ms.get(r.get("track"))
+        key = (r.get("group"), r.get("track"))
+        r["isBest"] = key in best_ms and store.to_ms(r.get("record")) == best_ms[key]
 
     order = {t: i for i, t in enumerate(store.THEMES)}
     clean.sort(
@@ -338,15 +340,16 @@ def main() -> int:
     store.save_json(store.ALL_PATH, {"updatedAt": updated_at, "source": source, "records": clean})
 
     best_rows = []
-    seen_tracks: set[str] = set()
+    seen: set[tuple[str | None, str | None]] = set()
     for r in clean:
-        if not r.get("isBest") or r["track"] in seen_tracks:
+        key = (r.get("group"), r.get("track"))
+        if not r.get("isBest") or key in seen:
             continue
-        seen_tracks.add(r["track"])
+        seen.add(key)
         best_rows.append({k: v for k, v in r.items() if k != "isBest"})
-    best_rows.sort(key=lambda r: (order.get(r.get("group"), 999), -store.date_key(r.get("publishedAt"))))
+    best_rows.sort(key=lambda r: (order.get(store.effective_group(r), 999), -store.date_key(r.get("publishedAt"))))
     store.save_json(store.BEST_PATH, {"updatedAt": updated_at, "source": source, "records": best_rows})
-    print(f"\n[written] all={len(clean)} best={len(best_rows)} tracks={len(best_ms)}")
+    print(f"\n[written] all={len(clean)} best={len(best_rows)} categories/tracks={len(best_ms)}")
     return 0
 
 

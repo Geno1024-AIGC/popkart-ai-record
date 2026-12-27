@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T21:11:39+08:00",
+  "updatedAt": "2026-12-27T21:17:41+08:00",
   "source": {
     "name": "Bilibili",
     "note": "数据由 AI 从 B 站公开视频整理，可能存在识别/录入错误，请以原视频为准。",
@@ -1609,30 +1609,6 @@
     {
       "group": "太空",
       "track": "太空 蜿蜒跑道",
-      "record": "1:33.39",
-      "kart": "纸箱车",
-      "setup": "AI 无撞",
-      "publishedAt": "2026-12-25",
-      "author": "陶吉吉日勺音乐产房",
-      "authorUrl": "https://space.bilibili.com/63647654",
-      "videoUrl": "https://www.bilibili.com/video/BV1GvSbz1Eyt/",
-      "isBest": true
-    },
-    {
-      "group": "太空",
-      "track": "太空 蜿蜒跑道",
-      "record": "1:36.68",
-      "kart": "纸箱车",
-      "setup": "AI 无撞",
-      "publishedAt": "2026-12-24",
-      "author": "陶吉吉日勺音乐产房",
-      "authorUrl": "https://space.bilibili.com/63647654",
-      "videoUrl": "https://www.bilibili.com/video/BV1hySHzxEXn/",
-      "isBest": false
-    },
-    {
-      "group": "太空",
-      "track": "太空 蜿蜒跑道",
       "record": "1:39.083",
       "kart": "疾影 迅",
       "setup": null,
@@ -1640,7 +1616,7 @@
       "author": "zhenyuMax",
       "authorUrl": "https://space.bilibili.com/452128900",
       "videoUrl": "https://www.bilibili.com/video/BV1cRmZzBEAZ/",
-      "isBest": false
+      "isBest": true
     },
     {
       "group": "太空",
@@ -1677,6 +1653,30 @@
       "authorUrl": "https://space.bilibili.com/236005198",
       "videoUrl": "https://www.bilibili.com/video/BV1bhUqz4Ecz/",
       "isBest": true
+    },
+    {
+      "group": "纸箱车",
+      "track": "太空 蜿蜒跑道",
+      "record": "1:33.39",
+      "kart": "纸箱车",
+      "setup": "AI 无撞；愚人节纸箱车（正跑极慢、倒跑可达 420，非正常成绩）",
+      "publishedAt": "2026-12-25",
+      "author": "陶吉吉日勺音乐产房",
+      "authorUrl": "https://space.bilibili.com/63647654",
+      "videoUrl": "https://www.bilibili.com/video/BV1GvSbz1Eyt/",
+      "isBest": true
+    },
+    {
+      "group": "纸箱车",
+      "track": "太空 蜿蜒跑道",
+      "record": "1:36.68",
+      "kart": "纸箱车",
+      "setup": "AI 无撞；愚人节纸箱车（正跑极慢、倒跑可达 420，非正常成绩）",
+      "publishedAt": "2026-12-24",
+      "author": "陶吉吉日勺音乐产房",
+      "authorUrl": "https://space.bilibili.com/63647654",
+      "videoUrl": "https://www.bilibili.com/video/BV1hySHzxEXn/",
+      "isBest": false
     }
   ]
 }
