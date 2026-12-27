@@ -95,6 +95,25 @@ python3 -m unittest scripts/test_parse_title.py
 - 解析不出时间/赛道、出现多个候选成绩时 `clean=false`，`--apply` 会拒绝写入，除非显式加 `--force`。
 - 标题里没有的信息（如改装条件）保持 `null`，页面显示 `—`；`--bv` 依赖能访问 `www.bilibili.com` 的网络环境。
 
+### CDP 采集 UP 主视频标题
+
+`scripts/cdp_bili_titles.py` 用纯标准库实现的最小 CDP 客户端启动本机 Chromium，在页面上下文里请求 B 站搜索接口并按 UP 的 `mid` 过滤，采集视频标题，无需安装 Playwright：
+
+```bash
+# 自动启动无头 Chromium，采集该 UP 的投稿标题并解析预览
+python3 scripts/cdp_bili_titles.py --uid 2503223 --parse
+
+# 复用已登录的本机 Chrome（先以 --remote-debugging-port=9222 启动）
+python3 scripts/cdp_bili_titles.py --uid 2503223 --cdp-port 9222
+
+# 保存结果到 data/raw/bili-<uid>.json（已 gitignore）
+python3 scripts/cdp_bili_titles.py --uid 2503223 --max-pages 2
+```
+
+- 默认慢速：翻页间随机等待 3–7 秒，建议手动运行、`--max-pages` 保持较小。
+- 直接请求 `space` 的 `arc/search` 接口在部分 IP 会返回 `412`；本脚本改为在页面内调用搜索接口并按 `mid` 过滤，成功率更高。
+- 如果仍被限流或要求登录，用 `--cdp-port 9222` 接上自己的已登录 Chrome 即可；`--headful` 可显示窗口，`--user-data-dir .chrome-profile` 可持久化配置（不要提交）。
+
 
 ## 数据说明
 
