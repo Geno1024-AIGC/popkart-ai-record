@@ -8,6 +8,7 @@
 
 - 赛道记录排行榜（`index.html`）：按主题分组展示每条赛道当前最佳 AI 记录
 - 总表页面（`all.html`）：列出全部收录记录，包括已被超越的历史记录
+- 纸箱车单独成表，不与常规赛道主表混排
 - 语言切换：右上角可切换语言（当前支持简体中文；韩语已预留 i18n 接口，暂不可用）
 
 ## 目录结构
@@ -22,8 +23,9 @@
 │   ├── zh-CN.js        # 简体中文（默认，已启用）
 │   └── ko.js           # 韩语（已预留，暂不可用）
 └── data/
-    ├── records.json     # 排行榜数据（每赛道最佳）
-    └── records-all.json # 总表数据（含已超越记录）
+    ├── records.json     # 排行榜数据（每赛道最佳，不含纸箱车）
+    ├── records-all.json # 总表数据（含已超越记录，不含纸箱车）
+    └── cardboard.json   # 纸箱车单独表（含 isBest）
 ```
 
 ## 更新数据
@@ -69,7 +71,7 @@ python3 scripts/upsert_record.py \
   --video-url https://www.bilibili.com/video/BV16D2LzjESa/
 ```
 
-按 `videoUrl` 去重，自动重算 `isBest` 并重建 `data/records.json`；也支持 `--json '{...}'`。
+按 `videoUrl` 去重，自动重算 `isBest` 并重建 `data/records.json`；纸箱车记录会自动写入 `data/cardboard.json`，不进入主表。也支持 `--json '{...}'`。
 
 ### 自动解析视频标题
 
@@ -92,7 +94,7 @@ python3 -m unittest scripts/test_parse_title.py
 - 成绩时间支持 `1:00.06`、`1:33:39`、`1.00.06`、`1分33秒39` 等写法，统一归一为 `m:ss.xx`。
 - 赛道/车型词表从 `data/records-all.json` 自动生成，并附常见别名（`城高`/`成高`、`FXT-R`、`低音炮V1` 等）；新赛道/车型写入数据后即自动可用。
 - 自动标注 `非官方车 FXT-R（争议）`、`TAS优化` 等条件。
-- `纸箱车` 为愚人节特殊车辆（正跑极慢、倒跑可达 420），会标上 `愚人节纸箱车（正跑极慢、倒跑可达 420，非正常成绩）` 并单独归入 `纸箱车` 分组，不与正常车辆的赛道最佳混排（该分组内仍按成绩保留自己的最佳）。
+- `纸箱车` 为愚人节特殊车辆，仅简标 `愚人节车（倒跑可达 420）`，写入 `data/cardboard.json` 并在页面单独成表，不与常规赛道主表混排（该表内仍按成绩保留自己的最佳）。
 - 解析不出时间/赛道、出现多个候选成绩时 `clean=false`，`--apply` 会拒绝写入，除非显式加 `--force`。
 - 标题里没有的信息（如改装条件）保持 `null`，页面显示 `—`；`--bv` 依赖能访问 `www.bilibili.com` 的网络环境。
 
@@ -120,7 +122,7 @@ python3 scripts/cdp_bili_titles.py --all-recorded --max-pages 4
 
 ### 从采集结果重建数据库
 
-`scripts/rebuild_db_from_raw.py` 只以 `data/raw/bili-<uid>.json` 为数据源，完全重建 `data/records-all.json` 和 `data/records.json`，不再混入人工录入或第三方 GitHub 索引：
+`scripts/rebuild_db_from_raw.py` 只以 `data/raw/bili-<uid>.json` 为数据源，完全重建 `data/records-all.json`、`data/records.json` 和 `data/cardboard.json`，不再混入人工录入或第三方 GitHub 索引：
 
 ```bash
 # 默认 dry-run：输出采集量、排除原因、旧 DB 覆盖/丢失审计
@@ -133,7 +135,7 @@ python3 scripts/rebuild_db_from_raw.py --write
 - 仅保留 AI/TAS 投稿（标题或简介含 AI 标记，或已知 AI 记录 UP 的成绩标题）；排除人类集气/练车、反向/倒跑、滑滑卡丁车、多车对抗赛、多图合辑与赛道无法确认的视频。
 - `[人类 ...]` 括号里的时间仅作参考，不会被当作 AI 成绩。
 - 赛道/车型短名或标题缺失字段时，仅采用该视频标题/简介可佐证的 `OVERRIDES` 补全；其余保持 `null`（页面显示 `—`）。
-- 新赛道/车型词表与主题顺序在脚本里静态维护，重建结果可重复运行且完全一致（`SPECIAL_KART_GROUPS` 负责将纸箱车等归入独立分组，最佳记录按 `(group, track)` 计算）。
+- 新赛道/车型词表与主题顺序在脚本里静态维护，重建结果可重复运行且完全一致（`SPECIAL_KART_GROUPS` 负责将纸箱车等分流到 `data/cardboard.json`，主表与单独表各自按 `(group, track)` 计算最佳）。
 
 
 ## 数据说明

@@ -252,19 +252,44 @@
   var PAGE = (document.body && document.body.getAttribute('data-page')) || 'leaderboard';
   var IS_ALL = PAGE === 'all';
   var DATA_URL = IS_ALL ? 'data/records-all.json' : 'data/records.json';
+  var SPECIAL_DATA_URL = 'data/cardboard.json';
+  var SPECIAL_GROUP = '纸箱车';
   var COLSPAN = IS_ALL ? 10 : 9;
 
   var recordsState = {
     loading: true,
     error: null,
-    data: null
+    data: null,
+    special: null
   };
 
   var selectedGroup = "";
 
+  function isSpecial(record) {
+    return !!(record && record.group === SPECIAL_GROUP);
+  }
+
   function getAllRecords() {
     var payload = recordsState.data || {};
-    return Array.isArray(payload.records) ? payload.records : [];
+    var list = Array.isArray(payload.records) ? payload.records : [];
+    var out = [];
+    for (var i = 0; i < list.length; i++) {
+      if (!isSpecial(list[i])) out.push(list[i]);
+    }
+    return out;
+  }
+
+  function getSpecialRecords() {
+    var payload = recordsState.special || {};
+    var list = Array.isArray(payload.records) ? payload.records : [];
+    var out = [];
+    for (var i = 0; i < list.length; i++) {
+      var row = list[i];
+      if (!isSpecial(row)) continue;
+      if (!IS_ALL && !row.isBest) continue;
+      out.push(row);
+    }
+    return out;
   }
 
   function getGroups(records) {
@@ -272,7 +297,7 @@
     var groups = [];
     for (var i = 0; i < records.length; i++) {
       var g = records[i] && records[i].group;
-      if (!g || seen[g]) continue;
+      if (!g || isSpecial(records[i]) || seen[g]) continue;
       seen[g] = true;
       groups.push(g);
     }
@@ -311,6 +336,15 @@
     }
   }
 
+  function renderLoadingRow(colspan) {
+    return (
+      '<tr class="loading-row"><td colspan="' + colspan + '">' +
+      '<div class="empty-state"><span class="spinner" aria-hidden="true"></span>' +
+      '<span>' + escapeHtml(t("table.loading")) + "</span></div>" +
+      "</td></tr>"
+    );
+  }
+
   function renderRecords() {
     var tbody = document.getElementById("record-tbody");
     var emptyEl = document.getElementById("table-empty");
@@ -319,14 +353,16 @@
     var updatedEl = document.getElementById("last-updated");
     if (!tbody) return;
 
+    var specialPanel = document.getElementById("special-panel");
+    var specialTbody = document.getElementById("special-tbody");
+    var specialCountEl = document.getElementById("special-count");
+    var specialEmptyEl = document.getElementById("special-empty");
+
     if (recordsState.loading) {
-      tbody.innerHTML =
-        '<tr class="loading-row"><td colspan="' + COLSPAN + '">' +
-        '<div class="empty-state"><span class="spinner" aria-hidden="true"></span>' +
-        '<span>' + escapeHtml(t("table.loading")) + "</span></div>" +
-        "</td></tr>";
+      tbody.innerHTML = renderLoadingRow(COLSPAN);
       if (emptyEl) emptyEl.hidden = true;
       if (errorEl) errorEl.hidden = true;
+      if (specialPanel) specialPanel.hidden = true;
       return;
     }
 
@@ -335,6 +371,7 @@
       if (emptyEl) emptyEl.hidden = true;
       if (errorEl) errorEl.hidden = false;
       if (countEl) countEl.textContent = "0";
+      if (specialPanel) specialPanel.hidden = true;
       if (updatedEl) {
         updatedEl.textContent = t("meta.unknown");
         updatedEl.removeAttribute("datetime");
@@ -343,7 +380,7 @@
     }
 
     var payload = recordsState.data || {};
-    var records = Array.isArray(payload.records) ? payload.records : [];
+    var records = getAllRecords();
 
     // Keep filter options in sync (labels/groups may change on locale or data load).
     syncGroupFilter();
@@ -372,17 +409,32 @@
       tbody.innerHTML = "";
       if (emptyEl) emptyEl.hidden = false;
       if (errorEl) errorEl.hidden = true;
-      return;
+    } else {
+      if (emptyEl) emptyEl.hidden = true;
+      if (errorEl) errorEl.hidden = true;
+      var rows = [];
+      for (var i = 0; i < filtered.length; i++) {
+        rows.push(renderRecordRow(filtered[i], i + 1));
+      }
+      tbody.innerHTML = rows.join("");
     }
 
-    if (emptyEl) emptyEl.hidden = true;
-    if (errorEl) errorEl.hidden = true;
-
-    var rows = [];
-    for (var i = 0; i < filtered.length; i++) {
-      rows.push(renderRecordRow(filtered[i], i + 1));
+    // Separate table for April Fool's cardboard kart (never in the main table).
+    var specialRows = getSpecialRecords();
+    if (specialPanel) specialPanel.hidden = specialRows.length === 0;
+    if (specialCountEl) specialCountEl.textContent = String(specialRows.length);
+    if (specialTbody) {
+      if (specialRows.length === 0) {
+        specialTbody.innerHTML = "";
+      } else {
+        var sRows = [];
+        for (var si = 0; si < specialRows.length; si++) {
+          sRows.push(renderRecordRow(specialRows[si], si + 1));
+        }
+        specialTbody.innerHTML = sRows.join("");
+      }
     }
-    tbody.innerHTML = rows.join("");
+    if (specialEmptyEl) specialEmptyEl.hidden = specialRows.length !== 0;
   }
 
   function renderRecordRow(record, index) {
@@ -448,9 +500,16 @@
     recordsState.error = null;
     renderRecords();
 
-    return fetchJson(DATA_URL)
-      .then(function (data) {
-        recordsState.data = data;
+    return Promise.all([
+      fetchJson(DATA_URL),
+      fetchJson(SPECIAL_DATA_URL).catch(function (err) {
+        console.warn("[records] cardboard table not loaded:", err);
+        return { records: [] };
+      })
+    ])
+      .then(function (results) {
+        recordsState.data = results[0];
+        recordsState.special = results[1];
         recordsState.loading = false;
         renderRecords();
       })

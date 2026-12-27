@@ -340,6 +340,9 @@ table {
   box-shadow: var(--shadow);
   overflow: hidden;
 }
+.panel-special {
+  margin-top: 24px;
+}
 .panel-header {
   padding: 24px 24px 0;
   margin-bottom: 20px;

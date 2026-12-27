@@ -263,7 +263,7 @@ def extract_setup(text: str, kart: str | None) -> str | None:
     if kart and "fxt-r" in kart.lower():
         parts.append("非官方车 FXT-R（争议）")
     if kart and "纸箱车" in kart:
-        parts.append("愚人节纸箱车（正跑极慢、倒跑可达 420，非正常成绩）")
+        parts.append("愚人节车（倒跑可达 420）")
     return "；".join(parts) if parts else None
 
 

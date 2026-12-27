@@ -43,6 +43,10 @@
       "all.desc": "包含当前最佳与已被超越的记录。",
       "all.intro": "这里列出收录到的全部 AI 记录，包括已被更快成绩超越的历史记录。",
 
+      "special.eyebrow": "SPECIAL",
+      "special.title": "纸箱车记录",
+      "special.desc": "愚人节特殊车辆，单独列出，不计入常规赛道榜单。",
+
       "table.index": "#",
       "table.group": "主题",
       "table.track": "赛道名",

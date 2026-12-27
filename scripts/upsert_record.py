@@ -2,6 +2,9 @@
 """
 Upsert a PopKart AI record into data/records-all.json and rebuild data/records.json.
 
+April Fool's cardboard kart (纸箱车) runs go into a separate data/cardboard.json
+table and never appear in the main leaderboard or main all-records table.
+
 This is a small local "interface" for adding/updating records without editing JSON by hand.
 
 Examples:
@@ -17,8 +20,9 @@ Examples:
 
 Notes:
 - Dedup key is videoUrl (normalized, trailing slash ignored).
-- isBest is recomputed per track by fastest record time.
-- data/records.json is rebuilt from best records.
+- isBest is recomputed per (group, track) by fastest record time.
+- data/records.json is rebuilt from best normal records.
+- 纸箱车 records are kept separately in data/cardboard.json.
 """
 
 from __future__ import annotations
@@ -30,17 +34,18 @@ from pathlib import Path
 THEMES = [
     "月光之城", "龙行华夏", "童话世界", "深渊之都", "滨海大道", "环游世界", "黄金文明", "奥林匹斯",
     "侏罗纪", "WKC", "精灵", "像素世界", "大城堡", "墓地", "刀剑", "城镇", "矿山", "森林",
-    "海盗", "冰河", "冰山", "沙漠", "太空", "工厂", "纸箱车",
+    "海盗", "冰河", "冰山", "沙漠", "太空", "工厂",
 ]
 THEME_ORDER = {t: i for i, t in enumerate(THEMES)}
-# Gimmick karts whose runs are categorized separately instead of competing with
-# normal karts for the same track's best record (April Fool's cardboard kart:
-# very slow forward, reverse can reach 420).
+# Gimmick karts whose runs belong in their own table, not the main leaderboard
+# (April Fool's cardboard kart: very slow forward, reverse can reach 420).
 SPECIAL_KART_GROUPS = {"纸箱车": "纸箱车"}
+SPECIAL_GROUP = "纸箱车"
 
 ROOT = Path(__file__).resolve().parent.parent
 ALL_PATH = ROOT / "data" / "records-all.json"
 BEST_PATH = ROOT / "data" / "records.json"
+SPECIAL_PATH = ROOT / "data" / "cardboard.json"
 
 
 def norm_url(url: str | None) -> str:
@@ -136,31 +141,11 @@ def record_from_args(args: argparse.Namespace) -> dict:
     return rec
 
 
-def upsert(rec: dict, updated_at: str | None = None) -> dict:
-    """Apply a record to records-all.json and rebuild records.json. Returns a summary."""
-    key = norm_url(rec.get("videoUrl"))
-    if not key:
-        raise SystemExit("videoUrl is required")
-    if not rec.get("track") or not rec.get("record"):
-        raise SystemExit("track and record are required")
+def is_special(row: dict) -> bool:
+    return effective_group(row) == SPECIAL_GROUP
 
-    all_data = load_json(ALL_PATH)
-    rows = all_data.get("records")
-    if not isinstance(rows, list):
-        raise SystemExit("data/records-all.json: records must be a list")
 
-    replaced = False
-    for i, row in enumerate(rows):
-        if norm_url((row or {}).get("videoUrl")) == key:
-            rows[i] = {**row, **rec}
-            replaced = True
-            break
-    if not replaced:
-        rows.append(rec)
-    for row in rows:
-        row["group"] = effective_group(row)
-
-    # recompute best per (group, track) so special categories rank independently
+def mark_best(rows: list[dict]) -> None:
     best: dict[tuple[str | None, str | None], int] = {}
     for row in rows:
         track = row.get("track")
@@ -174,7 +159,8 @@ def upsert(rec: dict, updated_at: str | None = None) -> dict:
         key = (effective_group(row), row.get("track"))
         row["isBest"] = key in best and to_ms(row.get("record")) == best[key]
 
-    # sort all records
+
+def sort_all(rows: list[dict]) -> None:
     rows.sort(
         key=lambda r: (
             THEME_ORDER.get(effective_group(r), 999),
@@ -184,12 +170,9 @@ def upsert(rec: dict, updated_at: str | None = None) -> dict:
         )
     )
 
-    if updated_at:
-        all_data["updatedAt"] = updated_at
-    save_json(ALL_PATH, all_data)
 
-    # rebuild best-only records.json
-    best_rows = []
+def best_rows_of(rows: list[dict]) -> list[dict]:
+    out = []
     seen: set[tuple[str | None, str | None]] = set()
     for row in rows:
         if not row.get("isBest"):
@@ -198,27 +181,71 @@ def upsert(rec: dict, updated_at: str | None = None) -> dict:
         if not row.get("track") or key in seen:
             continue
         seen.add(key)
-        best_rows.append({k: v for k, v in row.items() if k != "isBest"})
-
-    best_rows.sort(
+        out.append({k: v for k, v in row.items() if k != "isBest"})
+    out.sort(
         key=lambda r: (
             THEME_ORDER.get(effective_group(r), 999),
             -date_key(r.get("publishedAt")),
         )
     )
+    return out
 
+
+def upsert(rec: dict, updated_at: str | None = None) -> dict:
+    """Apply a record to the appropriate DB files and rebuild derived best tables."""
+    key = norm_url(rec.get("videoUrl"))
+    if not key:
+        raise SystemExit("videoUrl is required")
+    if not rec.get("track") or not rec.get("record"):
+        raise SystemExit("track and record are required")
+
+    all_data = load_json(ALL_PATH) if ALL_PATH.exists() else {}
+    normal = [r for r in (all_data.get("records") or []) if isinstance(r, dict) and not is_special(r)]
+    special_data = load_json(SPECIAL_PATH) if SPECIAL_PATH.exists() else {}
+    special = [r for r in (special_data.get("records") or []) if isinstance(r, dict)]
+
+    # Defensive migration: if any special row is still in records-all.json, move it.
+    for row in (all_data.get("records") or []):
+        if isinstance(row, dict) and is_special(row):
+            special.append(row)
+
+    target = special if is_special(rec) else normal
+    other = normal if is_special(rec) else special
+    # A video changing category leaves its old table.
+    other = [r for r in other if norm_url(r.get("videoUrl")) != key]
+
+    rec = {**rec, "group": effective_group(rec)}
+    replaced = False
+    for i, row in enumerate(target):
+        if norm_url(row.get("videoUrl")) == key:
+            target[i] = {**row, **rec}
+            replaced = True
+            break
+    if not replaced:
+        target.append(rec)
+
+    for rows in (normal, special):
+        mark_best(rows)
+        sort_all(rows)
+
+    if updated_at:
+        all_data["updatedAt"] = updated_at
+    updated = all_data.get("updatedAt")
+    source = all_data.get("source") or special_data.get("source")
+
+    save_json(ALL_PATH, {**all_data, "records": normal})
     best_data = load_json(BEST_PATH) if BEST_PATH.exists() else {}
-    out = {
-        "updatedAt": all_data.get("updatedAt"),
-        "source": all_data.get("source") or best_data.get("source"),
-        "records": best_rows,
-    }
-    save_json(BEST_PATH, out)
+    save_json(
+        BEST_PATH,
+        {"updatedAt": updated, "source": source or best_data.get("source"), "records": best_rows_of(normal)},
+    )
+    save_json(SPECIAL_PATH, {"updatedAt": updated, "source": source, "records": special})
 
     return {
         "action": "updated" if replaced else "added",
-        "all": len(rows),
-        "best": len(best_rows),
+        "all": len(normal),
+        "best": len(best_rows_of(normal)),
+        "special": len(special),
         "track": rec["track"],
         "record": rec["record"],
         "author": rec.get("author"),
@@ -243,7 +270,7 @@ def main() -> int:
     rec = record_from_args(args)
     result = upsert(rec, args.updated_at)
     print(f"{result['action']}: {result['track']} / {result['record']} / {result['author']}")
-    print(f"all={result['all']} best={result['best']}")
+    print(f"all={result['all']} best={result['best']} cardboard={result['special']}")
     return 0
 
 

@@ -252,7 +252,7 @@ def parse_video(v: dict, tracks: dict, karts: dict) -> dict | None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Rebuild PopKart DB from CDP raw data")
-    ap.add_argument("--write", action="store_true", help="Replace data/records-all.json and data/records.json")
+    ap.add_argument("--write", action="store_true", help="Replace data/records-all.json, data/records.json and data/cardboard.json")
     ap.add_argument("--updated-at", help="Override updatedAt (ISO 8601)")
     args = ap.parse_args()
 
@@ -278,6 +278,8 @@ def main() -> int:
 
     old = store.load_json(store.ALL_PATH)
     old_rows = old.get("records", [])
+    if store.SPECIAL_PATH.exists():
+        old_rows = old_rows + store.load_json(store.SPECIAL_PATH).get("records", [])
     old_bvs = {bvid_of(r.get("videoUrl")) for r in old_rows}
     missing = [r for r in old_rows if bvid_of(r.get("videoUrl")) not in seen_bvs]
     old_tracks = {r.get("track") for r in old_rows}
@@ -305,25 +307,11 @@ def main() -> int:
         return 0
 
     clean = [r["data"] for r in records]
-    best_ms: dict[tuple[str | None, str | None], int] = {}
-    for r in clean:
-        ms = store.to_ms(r.get("record"))
-        key = (r.get("group"), r.get("track"))
-        if r.get("track") and (key not in best_ms or ms < best_ms[key]):
-            best_ms[key] = ms
-    for r in clean:
-        key = (r.get("group"), r.get("track"))
-        r["isBest"] = key in best_ms and store.to_ms(r.get("record")) == best_ms[key]
-
-    order = {t: i for i, t in enumerate(store.THEMES)}
-    clean.sort(
-        key=lambda r: (
-            order.get(r.get("group"), 999),
-            r.get("track") or "",
-            store.to_ms(r.get("record")),
-            -store.date_key(r.get("publishedAt")),
-        )
-    )
+    normal = [r for r in clean if not store.is_special(r)]
+    special = [r for r in clean if store.is_special(r)]
+    for rows in (normal, special):
+        store.mark_best(rows)
+        store.sort_all(rows)
 
     from datetime import datetime, timedelta, timezone
 
@@ -337,19 +325,14 @@ def main() -> int:
         ],
     }
     updated_at = args.updated_at or datetime.now(timezone(timedelta(hours=8))).isoformat(timespec="seconds")
-    store.save_json(store.ALL_PATH, {"updatedAt": updated_at, "source": source, "records": clean})
-
-    best_rows = []
-    seen: set[tuple[str | None, str | None]] = set()
-    for r in clean:
-        key = (r.get("group"), r.get("track"))
-        if not r.get("isBest") or key in seen:
-            continue
-        seen.add(key)
-        best_rows.append({k: v for k, v in r.items() if k != "isBest"})
-    best_rows.sort(key=lambda r: (order.get(store.effective_group(r), 999), -store.date_key(r.get("publishedAt"))))
+    store.save_json(store.ALL_PATH, {"updatedAt": updated_at, "source": source, "records": normal})
+    best_rows = store.best_rows_of(normal)
     store.save_json(store.BEST_PATH, {"updatedAt": updated_at, "source": source, "records": best_rows})
-    print(f"\n[written] all={len(clean)} best={len(best_rows)} categories/tracks={len(best_ms)}")
+    store.save_json(store.SPECIAL_PATH, {"updatedAt": updated_at, "source": source, "records": special})
+    print(
+        f"\n[written] all={len(normal)} best={len(best_rows)} "
+        f"tracks={len({r['track'] for r in normal})} cardboard={len(special)}"
+    )
     return 0
 
 

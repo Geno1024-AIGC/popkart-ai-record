@@ -46,6 +46,10 @@
       "all.desc": "현재 최고 기록과 경신된 이전 기록을 모두 포함합니다.",
       "all.intro": "수집된 모든 AI 기록을 표시합니다. 더 빠른 기록에 의해 경신된 이전 기록도 포함됩니다.",
 
+      "special.eyebrow": "SPECIAL",
+      "special.title": "종이상자 차량 기록",
+      "special.desc": "만우절 특수 차량으로, 일반 트랙 랭킹과 분리해 표시합니다.",
+
       "table.index": "#",
       "table.group": "테마",
       "table.track": "트랙 이름",
