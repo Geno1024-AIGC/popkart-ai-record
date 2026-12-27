@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T12:00:00+08:00",
+  "updatedAt": "2026-12-27T12:00:00+08:00",
   "source": {
     "name": "Bilibili",
     "note": "数据由 AI 从 B 站公开视频整理，可能存在识别/录入错误，请以原视频为准。",
@@ -190,6 +190,17 @@
     },
     {
       "group": "矿山",
+      "track": "矿山 曲折滑坡",
+      "record": "1:00.06",
+      "kart": "低音炮 V1",
+      "setup": "无改",
+      "publishedAt": "2026-12-27",
+      "author": "腹黑的轩轩",
+      "authorUrl": "https://space.bilibili.com/2503223",
+      "videoUrl": "https://www.bilibili.com/video/BV16D2LzjESa/"
+    },
+    {
+      "group": "矿山",
       "track": "矿山 危险的精炼厂",
       "record": "1:57.968",
       "kart": "疾影 迅",
@@ -198,17 +209,6 @@
       "author": "浅度学习_",
       "authorUrl": "https://space.bilibili.com/236005198",
       "videoUrl": "https://www.bilibili.com/video/BV1s5mDzQEA3/"
-    },
-    {
-      "group": "矿山",
-      "track": "矿山 曲折滑坡",
-      "record": "1:03.63",
-      "kart": "黄金风翼 V1",
-      "setup": "无改、无飞宠",
-      "publishedAt": "2026-12-16",
-      "author": "qxforeverr",
-      "authorUrl": "https://space.bilibili.com/22738471",
-      "videoUrl": "https://www.bilibili.com/video/BV1nLm2zvETy/"
     },
     {
       "group": "矿山",
