@@ -75,7 +75,8 @@ def fetch_view_meta(cdp: cdp_mod.CDP, bvid: str) -> dict:
 
 def up_record_counts(uid: str) -> int:
     total = 0
-    for name in ("records-all.json", "records.json", "cardboard.json"):
+    # records.json is derived from records-all.json; count only the two authoritative tables.
+    for name in ("records-all.json", "cardboard.json"):
         path = ROOT / "data" / name
         if not path.exists():
             continue

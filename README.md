@@ -141,7 +141,7 @@ python3 scripts/ingest_bv.py --bv BV1abCJzTEqc --apply --batch --batch-apply
 
 - BV 元数据走页面内 `x/web-interface/view` 接口，可拿到标题、简介、发布日期与 UP 的 `mid`（比直接抓视频页的 `__INITIAL_STATE__` 更稳）。
 - 若 UP 已在库，只处理该 BV；若不在库，`--batch` 把历史投稿存到 `data/raw/bili-<uid>.json` 并预览候选，`--batch-apply` 才落库。
-- 反向/倒跑、滑滑卡丁车、人类练习系列等非正向成绩会自动排除。
+- 反向/倒跑、人类练习系列等非正向成绩会自动排除；纸箱车（本身靠倒跑）与「滑滑卡丁车」这种 UP 自嘲标题前缀不受影响。
 - `--batch` 采到新 UP 的历史后会自动刷新 `data/ups.json`，新 UP 即出现在「已跟踪 UP 主列表」中。
 
 ### 已跟踪 UP 主列表（`data/ups.json`）

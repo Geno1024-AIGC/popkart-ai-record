@@ -15,10 +15,11 @@ Selection rules:
 - Only AI runs: title/description carries an AI/TAS/GPT/RL/training marker, or
   the UP is a known AI record channel whose titles omit the word "AI".
 - Human reference times (e.g. "[人类2.04.93]") are never chosen as the record.
-- Non-comparable runs (reverse direction, custom "滑滑卡丁车" mode, multi-kart
-  races, ambiguous tracks) are excluded and listed in the audit. The April Fool's
-  cardboard kart (纸箱车) is inherently reverse-driven and is exempt from the
-  reverse-direction exclusion; its runs go into data/cardboard.json.
+- Non-comparable runs (reverse direction, multi-kart races, ambiguous tracks) are
+  excluded and listed in the audit. The April Fool's cardboard kart (纸箱车) is
+  inherently reverse-driven and is exempt from the reverse-direction exclusion;
+  its runs go into data/cardboard.json. "滑滑卡丁车" is just an UP's joking title
+  prefix, not a special mode.
 - Track / kart / time overrides are allowed only when backed by the video's own
   title or description (see OVERRIDES).
 """
@@ -49,7 +50,8 @@ AI_CHANNEL_UIDS = {"217098121"}  # 云霄9653
 # Human submission / practice series that never belong in the AI DB.
 HUMAN_SERIES = ("个人集气", "龟速练车")
 # Title markers for runs that are not comparable standard-direction single-kart records.
-NON_STANDARD_MARKERS = ("反向", "倒跑", "逆向", "滑滑卡丁车")
+# "滑滑卡丁车" is an UP's joking name for their own runs, not a special mode.
+NON_STANDARD_MARKERS = ("反向", "倒跑", "逆向")
 
 # Canonical tracks seen in CDP-collected titles (group, full track name).
 CANONICAL_TRACKS: list[tuple[str, str]] = [
@@ -120,8 +122,6 @@ CANONICAL_KARTS: list[str] = [
 
 # Videos excluded because they are not comparable standard-direction AI records.
 EXCLUDE: dict[str, str] = {
-    "BV1K1UXzPEt7": "[反向] 且为滑滑卡丁车模式",
-    "BV1yPUDzpE6U": "滑滑卡丁车模式",
     "BV1sCUDzdEPq": "8台黄金SRR对抗赛，非单车单图成绩",
     "BV15xCYz2EfW": "「矿山捷径」赛道指代不明确",
 
@@ -214,7 +214,7 @@ def parse_video(v: dict, tracks: dict, karts: dict) -> dict | None:
     title = v.get("title") or ""
     # 纸箱车（愚人节车）本身靠倒跑跑成绩，不适用「反向/倒跑」排除规则。
     if any(m in title for m in NON_STANDARD_MARKERS) and "纸箱车" not in title:
-        return {"skip": "反向/倒跑/特殊模式（非正向成绩）"}
+        return {"skip": "反向/倒跑（非正向成绩）"}
     override = OVERRIDES.get(bvid, {})
     record_time, time_warnings = pt.extract_time(title)
     if "time" in override:

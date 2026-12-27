@@ -1560,6 +1560,18 @@
     },
     {
       "group": "沙漠",
+      "track": "沙漠 巨大炼油厂",
+      "record": "1:56.62",
+      "kart": "低音炮 V1",
+      "setup": "无改、无飞宠",
+      "publishedAt": "2026-12-23",
+      "author": "Black·Lotus.",
+      "authorUrl": "https://space.bilibili.com/521467",
+      "videoUrl": "https://www.bilibili.com/video/BV1yPUDzpE6U/",
+      "isBest": true
+    },
+    {
+      "group": "沙漠",
       "track": "沙漠 旋转工地",
       "record": "1:43.11",
       "kart": "黄金游侠 SRR",
