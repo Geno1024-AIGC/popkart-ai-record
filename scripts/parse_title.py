@@ -52,6 +52,49 @@ TRACK_ALIASES: dict[str, tuple[str, str]] = {
     "无限运河": ("城镇", "城镇 无限运河"),
     "比萨斜塔": ("城镇", "城镇 比萨斜塔"),
     "11城": ("城镇", "城镇 十一城"),
+    # Aliases seen in CDP-collected UP titles (not always carrying the theme prefix).
+    "龙行华夏都市": ("龙行华夏", "龙行华夏 龙之都市"),
+    "龙之都市": ("龙行华夏", "龙行华夏 龙之都市"),
+    "街头狂飙": ("龙行华夏", "龙行华夏 街头狂飙"),
+    "天门山奇观之旅": ("龙行华夏", "龙行华夏 天门山奇观之旅"),
+    "森林发卡": ("森林", "森林 发夹"),
+    "森林发夹": ("森林", "森林 发夹"),
+    "秘密地下室": ("大城堡", "大城堡 秘密的地下室"),
+    "未完成的第五区": ("工厂", "工厂 未完的第五区"),
+    "矿山冶炼厂": ("矿山", "矿山 冶炼厂"),
+    "矿物传送带": ("矿山", "矿山 矿物传送带"),
+    "沙漠古老水渠": ("沙漠", "沙漠 古老水渠"),
+    "古老水渠": ("沙漠", "沙漠 古老水渠"),
+    "巨大炼油厂": ("沙漠", "沙漠 巨大炼油厂"),
+    "沙漠炼油厂": ("沙漠", "沙漠 巨大炼油厂"),
+    "冰河滑雪场": ("冰山", "冰山 滑雪场"),
+    "冰河破碎雪原": ("冰河", "冰河 破碎雪原"),
+    "破碎雪原": ("冰河", "冰河 破碎雪原"),
+    "月光秘密通道": ("月光之城", "月光之城 秘密通道"),
+    "秘密通道": ("月光之城", "月光之城 秘密通道"),
+    "太空回旋走廊": ("太空", "太空 回旋走廊"),
+    "回旋走廊": ("太空", "太空 回旋走廊"),
+    "极限竞技场": ("城镇", "城镇 极限竞技场"),
+    "城镇破碎手指": ("城镇", "城镇 破碎的手指"),
+    "赛道9": ("滨海大道", "滨海大道 赛道9"),
+    "大海盗船长": ("海盗", "海盗 大海盗船长"),
+    "峭壁瞭望塔": ("海盗", "海盗 峭壁瞭望塔"),
+    "破裂海浪": ("海盗", "海盗 破裂海浪"),
+    "海盜破裂海浪": ("海盗", "海盗 破裂海浪"),
+    "绝望之地下墓穴": ("墓地", "墓地 绝望之地下墓穴"),
+    "亡者之爪": ("墓地", "墓地 亡者之爪"),
+    "王者之爪": ("墓地", "墓地 亡者之爪"),
+    "幽暗峡谷": ("墓地", "墓地 幽暗峡谷"),
+    "恐龙岛大冒险": ("侏罗纪", "侏罗纪 恐龙岛大冒险"),
+    "黄金坐标": ("黄金文明", "黄金文明 黄金坐标"),
+    "奥林匹斯神殿": ("奥林匹斯", "奥林匹斯 神殿"),
+    "狮城狂飙": ("WKC", "WKC 狮城狂飙"),
+    "沙场拉力": ("WKC", "WKC 沙场拉力"),
+    "铃鹿赛道": ("WKC", "WKC 铃鹿赛道"),
+    "海底神殿": ("精灵", "精灵 海底神殿"),
+    "龙之遗迹": ("龙行华夏", "龙行华夏 龙之遗迹"),
+    "命运之桥": ("城镇", "城镇 命运之桥"),
+    "像素工厂玩具世界": ("像素世界", "像素世界 玩具工厂"),
 }
 
 # Kart aliases (compact/lowercase keys) -> canonical kart name.
@@ -78,6 +121,18 @@ KART_ALIASES: dict[str, str] = {
     "耀竹飞车迅": "耀竹飞车 迅",
     "摇摇木马迅": "摇摇木马 迅",
     "阿斯特拉钻石迅": "阿斯特拉：钻石 迅",
+    "疾影讯": "疾影 迅",
+    "光明骑士讯": "光明骑士 迅",
+    "低音砲v1": "低音炮 V1",
+    "低音砲": "低音炮 V1",
+    "阿特密斯v1": "阿特密斯 V1",
+    "阿特密斯": "阿特密斯 V1",
+    "诛仙四剑讯": "诛仙四剑讯",
+    "诛仙四剑迅": "诛仙四剑讯",
+    "诛仙四剑": "诛仙四剑讯",
+    "诛仙": "诛仙四剑讯",
+    "黄金游侠srr": "黄金游侠 SRR",
+    "残破玩偶宝宝迅": "残破玩偶宝宝 迅",
 }
 
 # Record-time shapes: m:ss.xx, m:ss.xxx, m:ss:xx, m.ss.xx, m分ss秒xx.
@@ -139,12 +194,14 @@ def extract_time(text: str) -> tuple[str | None, list[str]]:
         start = m.start()
         # Compare to surrounding context: prefer values attached to '-' or '=' or near end,
         # deprioritize values inside parentheses (often reference/human times).
-        prefix = text[max(0, start - 3) : start]
+        prefix = text[max(0, start - 8) : start]
         s = 0
         if any(ch in prefix for ch in "-=｜|"):
             s += 4
-        if "(" in prefix or "（" in prefix:
+        if any(ch in prefix for ch in "([【（"):
             s -= 3
+        if "人类" in prefix:
+            s -= 5
         s += min(start / max(len(text), 1), 1) * 2
         # Prefer 3-decimal precision when multiple candidates exist.
         if len(m.group("f")) == 3:
@@ -190,15 +247,17 @@ def extract_kart(text: str, karts: dict[str, str]) -> tuple[str | None, list[str
 def extract_setup(text: str, kart: str | None) -> str | None:
     c = compact(text).lower()
     parts: list[str] = []
-    if "无改" in c:
-        if any(k in c for k in ("无鸟", "无宠", "无飞宠")):
-            parts.append("无改、无飞宠")
-        else:
-            parts.append("无改")
+    no_pet = any(k in c for k in ("无鸟", "无宠", "无飞宠"))
+    if "无改" in c or "无改装" in c:
+        parts.append("无改、无飞宠" if no_pet else "无改")
     elif "全红满级" in c:
         parts.append("全红满级部件")
-    if "无撞" in c:
+    if any(k in c for k in ("无撞", "无碰撞", "0撞击", "0撞墙", "零碰撞", "零碰墙", "0碰墙")):
         parts.append("AI 无撞")
+    if "禁link" in c or "禁无缝" in c:
+        parts.append("禁LINK、禁无缝")
+    if "控分" in c:
+        parts.append("控分")
     if "tas" in c:
         parts.append("TAS优化")
     if kart and "fxt-r" in kart.lower():

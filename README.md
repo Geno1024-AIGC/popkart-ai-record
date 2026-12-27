@@ -108,18 +108,37 @@ python3 scripts/cdp_bili_titles.py --uid 2503223 --cdp-port 9222
 
 # 保存结果到 data/raw/bili-<uid>.json（已 gitignore）
 python3 scripts/cdp_bili_titles.py --uid 2503223 --max-pages 2
+
+# 批量采集当前 DB 涉及的全部 UP 主（共用一个浏览器会话）
+python3 scripts/cdp_bili_titles.py --all-recorded --max-pages 4
 ```
 
 - 默认慢速：翻页间随机等待 3–7 秒，建议手动运行、`--max-pages` 保持较小。
 - 直接请求 `space` 的 `arc/search` 接口在部分 IP 会返回 `412`；本脚本改为在页面内调用搜索接口并按 `mid` 过滤，成功率更高。
 - 如果仍被限流或要求登录，用 `--cdp-port 9222` 接上自己的已登录 Chrome 即可；`--headful` 可显示窗口，`--user-data-dir .chrome-profile` 可持久化配置（不要提交）。
 
+### 从采集结果重建数据库
+
+`scripts/rebuild_db_from_raw.py` 只以 `data/raw/bili-<uid>.json` 为数据源，完全重建 `data/records-all.json` 和 `data/records.json`，不再混入人工录入或第三方 GitHub 索引：
+
+```bash
+# 默认 dry-run：输出采集量、排除原因、旧 DB 覆盖/丢失审计
+python3 scripts/rebuild_db_from_raw.py
+
+# 确认无误后写入
+python3 scripts/rebuild_db_from_raw.py --write
+```
+
+- 仅保留 AI/TAS 投稿（标题或简介含 AI 标记，或已知 AI 记录 UP 的成绩标题）；排除人类集气/练车、反向/倒跑、滑滑卡丁车、多车对抗赛、多图合辑与赛道无法确认的视频。
+- `[人类 ...]` 括号里的时间仅作参考，不会被当作 AI 成绩。
+- 赛道/车型短名或标题缺失字段时，仅采用该视频标题/简介可佐证的 `OVERRIDES` 补全；其余保持 `null`（页面显示 `—`）。
+- 新赛道/车型词表与主题顺序在脚本里静态维护，重建结果可重复运行且完全一致。
+
 
 ## 数据说明
 
-- 数据来源：Bilibili 公开视频（含 UP 主 UID 217098121、5097671、384003045、452128900 等）。
+- 数据来源：Bilibili 公开视频（由 CDP 采集当前榜单涉及的 26 位 UP 主投稿标题后解析，详见 `data/records-all.json` 的 `source.references`）。
 - 当前榜单数据由 AI 辅助整理，可能存在识别/录入错误，请以原视频为准。
-- 参考整理来源：[AnxietyYoungPoet/AI-Human-KartRider-Records](https://github.com/AnxietyYoungPoet/AI-Human-KartRider-Records)。
 
 ## i18n 接口
 

@@ -1,0 +1,354 @@
+#!/usr/bin/env python3
+"""
+Rebuild the PopKart AI record DB strictly from CDP-collected Bilibili videos.
+
+Inputs : data/raw/bili-<uid>.json (produced by scripts/cdp_bili_titles.py --all-recorded)
+Outputs: data/records-all.json (all AI records + isBest)
+         data/records.json     (best record per track)
+
+The old database (which mixed user-supplied BVs and a GitHub index) is used only
+for auditing coverage, never as a data source. By default this is a dry run;
+pass --write to replace both DB files.
+
+Selection rules:
+- Only videos collected from the UPs already in the old DB (data/raw/bili-*.json).
+- Only AI runs: title/description carries an AI/TAS/GPT/RL/training marker, or
+  the UP is a known AI record channel whose titles omit the word "AI".
+- Human reference times (e.g. "[人类2.04.93]") are never chosen as the record.
+- Non-comparable runs (reverse direction, custom "滑滑卡丁车" mode, multi-kart
+  races, ambiguous tracks) are excluded and listed in the audit.
+- Track / kart / time overrides are allowed only when backed by the video's own
+  title or description (see OVERRIDES).
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import parse_title as pt
+import upsert_record as store
+
+RAW_DIR = ROOT / "data" / "raw"
+
+AI_MARKERS = (
+    "ai", "tas", "gpt", "拟人", "类人", "强化学习", "机器学习", "神经网络",
+    "ppo", "kartsim", "训练", "算法", "大模型", "claude", "rl",
+)
+# UPs whose record videos often do not spell "AI" in the title/description.
+AI_CHANNEL_UIDS = {"217098121"}  # 云霄9653
+# Human submission / practice series that never belong in the AI DB.
+HUMAN_SERIES = ("个人集气", "龟速练车")
+
+# Canonical tracks seen in CDP-collected titles (group, full track name).
+CANONICAL_TRACKS: list[tuple[str, str]] = [
+    ("月光之城", "月光之城 秘密的下水道"),
+    ("月光之城", "月光之城 秘密通道"),
+    ("龙行华夏", "龙行华夏 日光城"),
+    ("龙行华夏", "龙行华夏 武当山道之韵"),
+    ("龙行华夏", "龙行华夏 龙之都市"),
+    ("龙行华夏", "龙行华夏 街头狂飙"),
+    ("龙行华夏", "龙行华夏 天门山奇观之旅"),
+    ("龙行华夏", "龙行华夏 龙之遗迹"),
+    ("童话世界", "童话世界 彩虹之门"),
+    ("深渊之都", "深渊之都 地平线"),
+    ("滨海大道", "滨海大道 风景"),
+    ("滨海大道", "滨海大道 赛道9"),
+    ("环游世界", "环游世界 迪拜富人区"),
+    ("黄金文明", "黄金文明 黄金坐标"),
+    ("奥林匹斯", "奥林匹斯 神殿"),
+    ("侏罗纪", "侏罗纪 恐龙岛大冒险"),
+    ("WKC", "WKC 狮城狂飙"),
+    ("WKC", "WKC 沙场拉力"),
+    ("WKC", "WKC 铃鹿赛道"),
+    ("精灵", "精灵 海底神殿"),
+    ("像素世界", "像素世界 玩具工厂"),
+    ("大城堡", "大城堡 秘密的地下室"),
+    ("墓地", "墓地 绝望之地下墓穴"),
+    ("墓地", "墓地 亡者之爪"),
+    ("墓地", "墓地 幽暗峡谷"),
+    ("刀剑", "刀剑 云中峡谷"),
+    ("刀剑", "刀剑 龙之路"),
+    ("城镇", "城镇 万里长城"),
+    ("城镇", "城镇 公路"),
+    ("城镇", "城镇 手指"),
+    ("城镇", "城镇 破碎的手指"),
+    ("城镇", "城镇 高速公路"),
+    ("城镇", "城镇 命运之桥"),
+    ("城镇", "城镇 极限竞技场"),
+    ("矿山", "矿山 危险的精炼厂"),
+    ("矿山", "矿山 曲折滑坡"),
+    ("矿山", "矿山 采矿区捷径"),
+    ("矿山", "矿山 矿物传送带"),
+    ("矿山", "矿山 冶炼厂"),
+    ("森林", "森林 发夹"),
+    ("森林", "森林 崎岖下山道"),
+    ("森林", "森林 哀歌绝壁"),
+    ("海盗", "海盗 宝藏迷宫"),
+    ("海盗", "海盗 绝壁海湾"),
+    ("海盗", "海盗 大海盗船长"),
+    ("海盗", "海盗 峭壁瞭望塔"),
+    ("海盗", "海盗 破裂海浪"),
+    ("冰河", "冰河 破碎的冰山"),
+    ("冰河", "冰河 破碎雪原"),
+    ("冰山", "冰山 滑雪场"),
+    ("沙漠", "沙漠 旋转工地"),
+    ("沙漠", "沙漠 古老水渠"),
+    ("沙漠", "沙漠 巨大炼油厂"),
+    ("太空", "太空 蜿蜒跑道"),
+    ("太空", "太空 回旋走廊"),
+    ("工厂", "工厂 未完的第五区"),
+]
+
+CANONICAL_KARTS: list[str] = [
+    "疾影 迅", "光明骑士 迅", "白骑士", "黄金风翼 V1", "等离子 FXT-R",
+    "极影（投稿用名）", "低音炮 V1", "诛仙四剑讯", "残破玩偶宝宝 迅",
+    "纸箱车", "阿特密斯 V1", "阿斯特拉：钻石 迅", "耀竹飞车 迅",
+    "摇摇木马 迅", "黄金游侠 SRR",
+]
+
+# Videos excluded because they are not comparable standard-direction AI records.
+EXCLUDE: dict[str, str] = {
+    "BV1ag2jzYEUj": "倒跑（非正向成绩）",
+    "BV1K1UXzPEt7": "[反向] 且为滑滑卡丁车模式",
+    "BV1yPUDzpE6U": "滑滑卡丁车模式",
+    "BV1sCUDzdEPq": "8台黄金SRR对抗赛，非单车单图成绩",
+    "BV15xCYz2EfW": "「矿山捷径」赛道指代不明确",
+
+    "BV1bwUezSE7j": "「密码空间」赛道无法确认",
+    "BV1nbkYzDEQm": "标题与简介均未给出赛道",
+    "BV1JxUPzQEoB": "「海盗缝合图」非标准赛道",
+}
+
+# Field corrections sourced from the video's own title / description.
+# Values: time (normalized m:ss.xx/xxx), track (group, full), kart, setup extras.
+OVERRIDES: dict[str, dict] = {
+    # 云霄9653 comparison titles: first time is AI, bracketed time is human reference.
+    "BV1HiSTzvECM": {"time": "1:58.96", "track": ("冰山", "冰山 滑雪场")},
+    "BV1KjUSzxEVe": {"time": "2:04.760", "track": ("精灵", "精灵 海底神殿")},
+    "BV1MWUyzLEr9": {"time": "1:47.52", "track": ("海盗", "海盗 宝藏迷宫")},
+    "BV1pRS7zAESD": {"time": "1:59.76", "track": ("奥林匹斯", "奥林匹斯 神殿")},
+    # Short track names expanded using the title/description context.
+    "BV1uw1mzjEUU": {"track": ("大城堡", "大城堡 秘密的地下室")},
+    "BV12XCqzCETM": {"track": ("矿山", "矿山 曲折滑坡")},
+    "BV1BrmmziEBx": {"track": ("龙行华夏", "龙行华夏 龙之都市")},
+    "BV17P1WzoEbT": {"track": ("海盗", "海盗 绝壁海湾"), "kart": "疾影 迅"},
+    "BV1hkC2zGEzS": {"track": ("龙行华夏", "龙行华夏 天门山奇观之旅"), "kart": "光明骑士 迅"},
+    # Kart / setup names taken from the description.
+    "BV1ytmozTEUD": {"kart": "黄金风翼 V1", "setup": "无改、无飞宠"},
+    "BV1CkCbzEE1n": {"kart": "残破玩偶宝宝 迅"},
+    "BV12p1czLEDw": {"kart": "诛仙四剑讯"},
+    "BV155CozGEi6": {"kart": "疾影 迅"},
+    "BV19gCFzmEUW": {"kart": "疾影 迅"},
+}
+
+
+def build_vocab() -> tuple[dict[str, tuple[str, str]], dict[str, str]]:
+    """Static vocabularies, independent of the current DB contents."""
+    tracks = dict(pt.TRACK_ALIASES)
+    for group, full in CANONICAL_TRACKS:
+        tracks[pt.compact(full)] = (group, full)
+        tracks[pt.compact(full.split(" ", 1)[-1])] = (group, full)
+    karts = dict(pt.KART_ALIASES)
+    for kart in CANONICAL_KARTS:
+        karts[pt.compact(kart).lower()] = kart
+    return tracks, karts
+
+
+def bvid_of(value: str | None) -> str:
+    m = pt.BV_RE.search(value or "")
+    return m.group(0) if m else ""
+
+
+def load_raw() -> list[dict]:
+    files = sorted(RAW_DIR.glob("bili-*.json"))
+    if not files:
+        raise SystemExit(f"no raw files in {RAW_DIR}; run scripts/cdp_bili_titles.py --all-recorded first")
+    videos: list[dict] = []
+    seen: set[str] = set()
+    for path in files:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        for v in data.get("videos", []):
+            bvid = str(v.get("bvid") or "")
+            if not bvid or bvid in seen:
+                continue
+            seen.add(bvid)
+            v = dict(v)
+            v["_uid"] = str(data.get("uid") or "")
+            videos.append(v)
+    return videos
+
+
+def is_ai_candidate(v: dict) -> bool:
+    title = v.get("title") or ""
+    text = (title + " " + (v.get("description") or "")).lower()
+    if any(s in title for s in HUMAN_SERIES) and "ai车手" not in title.lower():
+        return False
+    if str(v.get("_uid")) in AI_CHANNEL_UIDS:
+        return True
+    if any(m in text for m in AI_MARKERS):
+        return True
+    # AI vs human title without an explicit AI keyword (TGG总冠军低调).
+    if "你快我" in title and "我回你" in title:
+        return True
+    return False
+
+
+def parse_video(v: dict, tracks: dict, karts: dict) -> dict | None:
+    bvid = str(v.get("bvid") or "")
+    if bvid in EXCLUDE:
+        return {"skip": EXCLUDE[bvid]}
+    if not is_ai_candidate(v):
+        return None
+
+    title = v.get("title") or ""
+    override = OVERRIDES.get(bvid, {})
+    record_time, time_warnings = pt.extract_time(title)
+    if "time" in override:
+        record_time, time_warnings = override["time"], []
+    group, track, track_warnings = pt.extract_track(title, tracks)
+    if "track" in override:
+        group, track, track_warnings = (*override["track"], [])
+    kart, kart_warnings = pt.extract_kart(title, karts)
+    if "kart" in override:
+        kart, kart_warnings = override["kart"], []
+
+    warnings = time_warnings + track_warnings + kart_warnings
+    if "time_ambiguous" in warnings:
+        return {"skip": "多个候选时间，未确认"}
+    if "time_suspicious" in warnings:
+        return {"skip": "时间格式可疑"}
+    if not record_time or not track:
+        return {"skip": "无法解析时间/赛道"}
+
+    setup = pt.extract_setup(title, kart)
+    extras = override.get("setup")
+    if extras:
+        setup = "；".join(x for x in [setup, extras] if x)
+
+    return {
+        "record": {
+            "group": group,
+            "track": track,
+            "record": record_time,
+            "kart": kart,
+            "setup": setup,
+            "publishedAt": v.get("publishedAt"),
+            "author": v.get("author"),
+            "authorUrl": v.get("authorUrl"),
+            "videoUrl": v.get("url") or f"https://www.bilibili.com/video/{bvid}/",
+        },
+        "warnings": warnings,
+    }
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Rebuild PopKart DB from CDP raw data")
+    ap.add_argument("--write", action="store_true", help="Replace data/records-all.json and data/records.json")
+    ap.add_argument("--updated-at", help="Override updatedAt (ISO 8601)")
+    args = ap.parse_args()
+
+    videos = load_raw()
+    tracks, karts = build_vocab()
+    records: list[dict] = []
+    skips: list[tuple[str, str]] = []
+    seen_bvs: set[str] = set()
+
+    for v in videos:
+        out = parse_video(v, tracks, karts)
+        if out is None:
+            continue
+        if "skip" in out:
+            skips.append((v.get("bvid") or "", out["skip"]))
+            continue
+        rec = out["record"]
+        key = bvid_of(rec["videoUrl"]) or str(v.get("bvid"))
+        if key in seen_bvs:
+            continue
+        seen_bvs.add(key)
+        records.append({"data": rec, "warnings": out["warnings"]})
+
+    old = store.load_json(store.ALL_PATH)
+    old_rows = old.get("records", [])
+    old_bvs = {bvid_of(r.get("videoUrl")) for r in old_rows}
+    missing = [r for r in old_rows if bvid_of(r.get("videoUrl")) not in seen_bvs]
+    old_tracks = {r.get("track") for r in old_rows}
+    new_tracks = sorted({r["data"]["track"] for r in records} - old_tracks)
+    removed_tracks = sorted(old_tracks - {r["data"]["track"] for r in records})
+    old_karts = {r.get("kart") for r in old_rows}
+    new_karts = sorted({r["data"]["kart"] for r in records} - old_karts - {None})
+
+    print(f"raw videos: {len(videos)} from {len(list(RAW_DIR.glob('bili-*.json')))} UPs")
+    print(f"old DB BV coverage in raw: {len(old_bvs & {v.get('bvid') for v in videos})}/{len(old_bvs)}")
+    print(f"parsed AI records: {len(records)}")
+    print(f"skipped excluded/ambiguous: {len(skips)}")
+    for reason, count in Counter(r for _, r in skips).most_common():
+        print(f"  SKIP {reason}: {count}")
+    print(f"old DB records not in rebuilt set: {len(missing)}")
+    for r in missing:
+        print(f"  LOST {r.get('track')} {r.get('record')} {r.get('author')} {r.get('videoUrl')}")
+    print(f"new tracks: {len(new_tracks)}  {new_tracks}")
+    print(f"tracks no longer present: {removed_tracks}")
+    print(f"new karts: {new_karts}")
+    print("warnings among parsed:", dict(Counter(w for r in records for w in r["warnings"])))
+
+    if not args.write:
+        print("\n[dry-run] nothing written; pass --write to apply")
+        return 0
+
+    clean = [r["data"] for r in records]
+    best_ms: dict[str, int] = {}
+    for r in clean:
+        ms = store.to_ms(r.get("record"))
+        t = r.get("track")
+        if t and (t not in best_ms or ms < best_ms[t]):
+            best_ms[t] = ms
+    for r in clean:
+        r["isBest"] = store.to_ms(r.get("record")) == best_ms.get(r.get("track"))
+
+    order = {t: i for i, t in enumerate(store.THEMES)}
+    clean.sort(
+        key=lambda r: (
+            order.get(r.get("group"), 999),
+            r.get("track") or "",
+            store.to_ms(r.get("record")),
+            -store.date_key(r.get("publishedAt")),
+        )
+    )
+
+    from datetime import datetime, timedelta, timezone
+
+    source = {
+        "name": "Bilibili",
+        "note": "数据由 AI 从 B 站公开视频整理，可能存在识别/录入错误，请以原视频为准。",
+        "method": "CDP 采集 UP 主投稿标题 + 规则解析（scripts/rebuild_db_from_raw.py）",
+        "references": [
+            f"https://space.bilibili.com/{json.loads(p.read_text(encoding='utf-8'))['uid']}"
+            for p in sorted(RAW_DIR.glob("bili-*.json"))
+        ],
+    }
+    updated_at = args.updated_at or datetime.now(timezone(timedelta(hours=8))).isoformat(timespec="seconds")
+    store.save_json(store.ALL_PATH, {"updatedAt": updated_at, "source": source, "records": clean})
+
+    best_rows = []
+    seen_tracks: set[str] = set()
+    for r in clean:
+        if not r.get("isBest") or r["track"] in seen_tracks:
+            continue
+        seen_tracks.add(r["track"])
+        best_rows.append({k: v for k, v in r.items() if k != "isBest"})
+    best_rows.sort(key=lambda r: (order.get(r.get("group"), 999), -store.date_key(r.get("publishedAt"))))
+    store.save_json(store.BEST_PATH, {"updatedAt": updated_at, "source": source, "records": best_rows})
+    print(f"\n[written] all={len(clean)} best={len(best_rows)} tracks={len(best_ms)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
