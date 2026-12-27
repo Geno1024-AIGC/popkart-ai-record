@@ -16,7 +16,9 @@ Selection rules:
   the UP is a known AI record channel whose titles omit the word "AI".
 - Human reference times (e.g. "[人类2.04.93]") are never chosen as the record.
 - Non-comparable runs (reverse direction, custom "滑滑卡丁车" mode, multi-kart
-  races, ambiguous tracks) are excluded and listed in the audit.
+  races, ambiguous tracks) are excluded and listed in the audit. The April Fool's
+  cardboard kart (纸箱车) is inherently reverse-driven and is exempt from the
+  reverse-direction exclusion; its runs go into data/cardboard.json.
 - Track / kart / time overrides are allowed only when backed by the video's own
   title or description (see OVERRIDES).
 """
@@ -118,7 +120,6 @@ CANONICAL_KARTS: list[str] = [
 
 # Videos excluded because they are not comparable standard-direction AI records.
 EXCLUDE: dict[str, str] = {
-    "BV1ag2jzYEUj": "倒跑（非正向成绩）",
     "BV1K1UXzPEt7": "[反向] 且为滑滑卡丁车模式",
     "BV1yPUDzpE6U": "滑滑卡丁车模式",
     "BV1sCUDzdEPq": "8台黄金SRR对抗赛，非单车单图成绩",
@@ -211,7 +212,8 @@ def parse_video(v: dict, tracks: dict, karts: dict) -> dict | None:
         return None
 
     title = v.get("title") or ""
-    if any(m in title for m in NON_STANDARD_MARKERS):
+    # 纸箱车（愚人节车）本身靠倒跑跑成绩，不适用「反向/倒跑」排除规则。
+    if any(m in title for m in NON_STANDARD_MARKERS) and "纸箱车" not in title:
         return {"skip": "反向/倒跑/特殊模式（非正向成绩）"}
     override = OVERRIDES.get(bvid, {})
     record_time, time_warnings = pt.extract_time(title)
