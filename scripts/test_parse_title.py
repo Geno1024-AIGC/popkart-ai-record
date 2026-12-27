@@ -60,6 +60,20 @@ class ParseTitleTests(unittest.TestCase):
         self.assertIn("倒跑可达 420", p.record["setup"])
         self.assertTrue(p.clean)
 
+    def test_reverse_track_category(self):
+        p = pt.parse_title("【滑滑卡丁车】[反向] 森林 发夹 1:58.19 低音炮V1 无改无鸟【跑跑卡丁车AI】")
+        self.assertEqual(p.record["group"], "反向")
+        self.assertEqual(p.record["track"], "反向 森林 发夹")
+        self.assertEqual(p.record["record"], "1:58.19")
+        self.assertEqual(p.record["kart"], "低音炮 V1")
+        self.assertTrue(p.clean)
+
+        p2 = pt.parse_title("反向沙漠旋转工地 2.01.58丨破宰赫四秒【跑跑卡丁车AI】")
+        self.assertEqual(p2.record["group"], "反向")
+        self.assertEqual(p2.record["track"], "反向 沙漠 旋转工地")
+        self.assertEqual(p2.record["record"], "2:01.58")
+        self.assertTrue(p2.clean)
+
     def test_multiple_times_flagged(self):
         p = pt.parse_title("城镇高速公路 AI 1:31.536 提升到 1:30.984 疾影迅 无改无鸟")
         self.assertIn("time_ambiguous", p.warnings)

@@ -140,6 +140,10 @@ TIME_RE = re.compile(
     r"(?<!\d)(?P<m>\d{1,2})(?::|：|\.|分)(?P<s>\d{2})(?::|：|\.|秒)(?P<f>\d{2,3})(?!\d)"
 )
 BV_RE = re.compile(r"(?:BV[0-9A-Za-z]{10})")
+# Reverse-layout tracks (e.g. "[反向] 森林 发夹") are their own track category,
+# not a non-standard driving direction. Strip the surrounding brackets so the
+# marker sticks to the track alias during matching.
+REVERSE_TAG_RE = re.compile(r"[\[【（(]\s*反向\s*[\]】）)]")
 
 
 @dataclass
@@ -220,7 +224,7 @@ def extract_time(text: str) -> tuple[str | None, list[str]]:
 
 
 def extract_track(text: str, tracks: dict[str, tuple[str, str]]) -> tuple[str | None, str | None, list[str]]:
-    c = compact(text)
+    c = compact(REVERSE_TAG_RE.sub("反向", text))
     hits = [(len(key), key, value) for key, value in tracks.items() if key and key in c]
     if not hits:
         return None, None, ["track_unknown"]
@@ -232,6 +236,10 @@ def extract_track(text: str, tracks: dict[str, tuple[str, str]]) -> tuple[str | 
     remaining = {(g, t) for _, key, (g, t) in hits if key not in best_key}
     if len({t for _, t in remaining}) > 1:
         warnings.append("track_ambiguous")
+    # Reverse-layout tracks form their own category, named "反向 <track>".
+    if "反向" in c and "反向" not in best_key:
+        group = "反向"
+        full = f"反向 {full}"
     return group, full, warnings
 
 

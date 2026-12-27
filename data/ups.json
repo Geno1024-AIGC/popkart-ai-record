@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-27T23:35:43+08:00",
+  "updatedAt": "2026-12-27T23:39:06+08:00",
   "count": 27,
   "ups": [
     {
       "uid": "521467",
       "name": "Black·Lotus.",
       "authorUrl": "https://space.bilibili.com/521467",
-      "recordCount": 35,
-      "bestCount": 13,
+      "recordCount": 36,
+      "bestCount": 14,
       "collectedCount": 38,
       "fetchedAt": "2026-12-27T21:02:03+08:00"
     },
@@ -192,6 +192,15 @@
       "fetchedAt": "2026-12-27T21:02:33+08:00"
     },
     {
+      "uid": "30682427",
+      "name": "_WAKER_",
+      "authorUrl": "https://space.bilibili.com/30682427",
+      "recordCount": 1,
+      "bestCount": 1,
+      "collectedCount": 9,
+      "fetchedAt": "2026-12-27T22:27:23+08:00"
+    },
+    {
       "uid": "7848206",
       "name": "Whisyo",
       "authorUrl": "https://space.bilibili.com/7848206",
@@ -226,15 +235,6 @@
       "bestCount": 0,
       "collectedCount": 54,
       "fetchedAt": "2026-12-27T21:04:32+08:00"
-    },
-    {
-      "uid": "30682427",
-      "name": "_WAKER_",
-      "authorUrl": "https://space.bilibili.com/30682427",
-      "recordCount": 0,
-      "bestCount": 0,
-      "collectedCount": 9,
-      "fetchedAt": "2026-12-27T22:27:23+08:00"
     },
     {
       "uid": "3707052421549026",

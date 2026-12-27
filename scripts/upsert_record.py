@@ -34,7 +34,7 @@ from pathlib import Path
 THEMES = [
     "月光之城", "龙行华夏", "童话世界", "深渊之都", "滨海大道", "环游世界", "黄金文明", "奥林匹斯",
     "侏罗纪", "WKC", "精灵", "像素世界", "大城堡", "墓地", "刀剑", "城镇", "矿山", "森林",
-    "海盗", "冰河", "冰山", "沙漠", "太空", "工厂",
+    "海盗", "冰河", "冰山", "沙漠", "太空", "工厂", "反向",
 ]
 THEME_ORDER = {t: i for i, t in enumerate(THEMES)}
 # Gimmick karts whose runs belong in their own table, not the main leaderboard
