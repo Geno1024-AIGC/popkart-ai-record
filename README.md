@@ -112,9 +112,28 @@ python3 scripts/cdp_bili_titles.py --uid 2503223 --cdp-port 9222
 # 保存结果到 data/raw/bili-<uid>.json（已 gitignore）
 python3 scripts/cdp_bili_titles.py --uid 2503223 --max-pages 2
 
-# 批量采集当前 DB 涉及的全部 UP 主（共用一个浏览器会话）
+# 批量采集当前 DB / data/raw 涉及的全部 UP 主（共用一个浏览器会话）
 python3 scripts/cdp_bili_titles.py --all-recorded --max-pages 4
 ```
+
+### 给一个 BV 号：解析 + 检查 UP 是否已收录 + 新 UP 批量补全
+
+`scripts/ingest_bv.py` 复用同一套 CDP 会话：
+
+```bash
+# 只预览：解析该 BV，并判断 UP 是否已在库
+python3 scripts/ingest_bv.py --bv BV16D2LzjESa
+
+# 写入该 BV；若是新 UP，顺带采集其历史投稿并列出可批量入库的候选
+python3 scripts/ingest_bv.py --bv BV1abCJzTEqc --apply --batch
+
+# 确认后把新 UP 的候选成绩批量写入（也支持直接对已存在的 raw 缓存执行）
+python3 scripts/ingest_bv.py --bv BV1abCJzTEqc --apply --batch --batch-apply
+```
+
+- BV 元数据走页面内 `x/web-interface/view` 接口，可拿到标题、简介、发布日期与 UP 的 `mid`（比直接抓视频页的 `__INITIAL_STATE__` 更稳）。
+- 若 UP 已在库，只处理该 BV；若不在库，`--batch` 把历史投稿存到 `data/raw/bili-<uid>.json` 并预览候选，`--batch-apply` 才落库。
+- 反向/倒跑、滑滑卡丁车、人类练习系列等非正向成绩会自动排除。
 
 - 默认慢速：翻页间随机等待 3–7 秒，建议手动运行、`--max-pages` 保持较小。
 - 直接请求 `space` 的 `arc/search` 接口在部分 IP 会返回 `412`；本脚本改为在页面内调用搜索接口并按 `mid` 过滤，成功率更高。

@@ -579,12 +579,21 @@ def parse_titles(data: dict) -> None:
 
 
 def recorded_uids() -> list[str]:
-    data = json.loads((ROOT / "data" / "records-all.json").read_text(encoding="utf-8"))
     uids: list[str] = []
-    for r in data.get("records", []):
-        uid = (r.get("authorUrl") or "").rstrip("/").split("/")[-1]
-        if uid.isdigit() and uid not in uids:
-            uids.append(uid)
+
+    def add(uid: str | None) -> None:
+        if uid and str(uid).isdigit() and str(uid) not in uids:
+            uids.append(str(uid))
+
+    for name in ("records-all.json", "records.json", "cardboard.json"):
+        path = ROOT / "data" / name
+        if not path.exists():
+            continue
+        data = json.loads(path.read_text(encoding="utf-8"))
+        for r in data.get("records", []):
+            add((r.get("authorUrl") or "").rstrip("/").split("/")[-1])
+    for path in sorted((ROOT / "data" / "raw").glob("bili-*.json")):
+        add(path.stem.split("-", 1)[-1])
     return uids
 
 
@@ -592,7 +601,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="CDP-based Bilibili UP video title collector")
     ap.add_argument("--uid", help="Single Bilibili UP UID (mid)")
     ap.add_argument("--uids", nargs="+", help="Collect multiple UIDs in one browser session")
-    ap.add_argument("--all-recorded", action="store_true", help="Collect all UIDs present in data/records-all.json")
+    ap.add_argument("--all-recorded", action="store_true", help="Collect all UIDs present in the DB files or data/raw/")
     ap.add_argument("--keyword", help="Search keyword (single UID only; default: UP name, then UP name + 跑跑卡丁车)")
     ap.add_argument("--max-pages", type=int, default=2, help="Search pages per keyword (default 2)")
     ap.add_argument("--page-size", type=int, default=20)

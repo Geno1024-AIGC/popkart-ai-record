@@ -46,6 +46,8 @@ AI_MARKERS = (
 AI_CHANNEL_UIDS = {"217098121"}  # 云霄9653
 # Human submission / practice series that never belong in the AI DB.
 HUMAN_SERIES = ("个人集气", "龟速练车")
+# Title markers for runs that are not comparable standard-direction single-kart records.
+NON_STANDARD_MARKERS = ("反向", "倒跑", "逆向", "滑滑卡丁车")
 
 # Canonical tracks seen in CDP-collected titles (group, full track name).
 CANONICAL_TRACKS: list[tuple[str, str]] = [
@@ -209,6 +211,8 @@ def parse_video(v: dict, tracks: dict, karts: dict) -> dict | None:
         return None
 
     title = v.get("title") or ""
+    if any(m in title for m in NON_STANDARD_MARKERS):
+        return {"skip": "反向/倒跑/特殊模式（非正向成绩）"}
     override = OVERRIDES.get(bvid, {})
     record_time, time_warnings = pt.extract_time(title)
     if "time" in override:
