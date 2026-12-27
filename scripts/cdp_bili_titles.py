@@ -585,6 +585,10 @@ def recorded_uids() -> list[str]:
         if uid and str(uid).isdigit() and str(uid) not in uids:
             uids.append(str(uid))
 
+    ups_path = ROOT / "data" / "ups.json"
+    if ups_path.exists():
+        for u in json.loads(ups_path.read_text(encoding="utf-8")).get("ups", []):
+            add((u or {}).get("uid"))
     for name in ("records-all.json", "records.json", "cardboard.json"):
         path = ROOT / "data" / name
         if not path.exists():

@@ -81,9 +81,8 @@
     document.documentElement.lang = currentLocale;
 
     // Update page title
-    var titleKey = (document.body && document.body.getAttribute("data-page") === "all")
-      ? "all.title"
-      : "brand.title";
+    var page = (document.body && document.body.getAttribute("data-page")) || "leaderboard";
+    var titleKey = page === "all" ? "all.title" : (page === "ups" ? "ups.title" : "brand.title");
     document.title = t(titleKey, document.title);
   }
 
@@ -251,10 +250,11 @@
   // ---------- Records ----------
   var PAGE = (document.body && document.body.getAttribute('data-page')) || 'leaderboard';
   var IS_ALL = PAGE === 'all';
-  var DATA_URL = IS_ALL ? 'data/records-all.json' : 'data/records.json';
+  var IS_UPS = PAGE === 'ups';
+  var DATA_URL = IS_UPS ? 'data/ups.json' : (IS_ALL ? 'data/records-all.json' : 'data/records.json');
   var SPECIAL_DATA_URL = 'data/cardboard.json';
   var SPECIAL_GROUP = '纸箱车';
-  var COLSPAN = IS_ALL ? 10 : 9;
+  var COLSPAN = IS_UPS ? 8 : (IS_ALL ? 10 : 9);
 
   var recordsState = {
     loading: true,
@@ -495,29 +495,116 @@
     );
   }
 
+  function renderUpRow(up, index) {
+    var name = escapeHtml(up.name || "—");
+    var uid = escapeHtml(up.uid || "—");
+    var authorUrl = normalizeBiliUrl(up.authorUrl || "");
+    var nameCell = authorUrl
+      ? '<a class="author-link" href="' + escapeHtml(authorUrl) + '" target="_blank" rel="noopener noreferrer">' + name + "</a>"
+      : '<span class="author-plain">' + name + "</span>";
+    var spaceCell = authorUrl
+      ? '<a class="video-link" href="' + escapeHtml(authorUrl) + '" target="_blank" rel="noopener noreferrer"><span>' +
+        escapeHtml(t("ups.col.space")) + "</span></a>"
+      : '<span class="video-missing">' + escapeHtml(t("video.missing")) + "</span>";
+    var num = function (v) {
+      return '<span class="record-time">' + escapeHtml(String(v == null ? 0 : v)) + "</span>";
+    };
+    return (
+      "<tr>" +
+      '<td class="col-index">' + index + "</td>" +
+      '<td class="col-track">' + nameCell + "</td>" +
+      '<td class="col-group">' + uid + "</td>" +
+      '<td class="col-record">' + num(up.recordCount) + "</td>" +
+      '<td class="col-record">' + num(up.bestCount) + "</td>" +
+      '<td class="col-record">' + num(up.collectedCount) + "</td>" +
+      '<td class="col-date">' + escapeHtml(formatDate(up.fetchedAt)) + "</td>" +
+      '<td class="col-link">' + spaceCell + "</td>" +
+      "</tr>"
+    );
+  }
+
+  function renderUps() {
+    var tbody = document.getElementById("record-tbody");
+    var emptyEl = document.getElementById("table-empty");
+    var errorEl = document.getElementById("table-error");
+    var countEl = document.getElementById("record-count");
+    var updatedEl = document.getElementById("last-updated");
+    if (!tbody) return;
+
+    if (recordsState.loading) {
+      tbody.innerHTML = renderLoadingRow(COLSPAN);
+      if (emptyEl) emptyEl.hidden = true;
+      if (errorEl) errorEl.hidden = true;
+      return;
+    }
+    if (recordsState.error) {
+      tbody.innerHTML = "";
+      if (emptyEl) emptyEl.hidden = true;
+      if (errorEl) errorEl.hidden = false;
+      if (countEl) countEl.textContent = "0";
+      if (updatedEl) {
+        updatedEl.textContent = t("meta.unknown");
+        updatedEl.removeAttribute("datetime");
+      }
+      return;
+    }
+
+    var payload = recordsState.data || {};
+    var ups = Array.isArray(payload.ups) ? payload.ups : [];
+    if (countEl) countEl.textContent = String(ups.length);
+    if (updatedEl) {
+      if (payload.updatedAt) {
+        updatedEl.textContent = formatDateTime(payload.updatedAt);
+        updatedEl.setAttribute("datetime", payload.updatedAt);
+      } else {
+        updatedEl.textContent = t("meta.unknown");
+        updatedEl.removeAttribute("datetime");
+      }
+    }
+    if (ups.length === 0) {
+      tbody.innerHTML = "";
+      if (emptyEl) emptyEl.hidden = false;
+      if (errorEl) errorEl.hidden = true;
+      return;
+    }
+    if (emptyEl) emptyEl.hidden = true;
+    if (errorEl) errorEl.hidden = true;
+    var rows = [];
+    for (var i = 0; i < ups.length; i++) {
+      rows.push(renderUpRow(ups[i], i + 1));
+    }
+    tbody.innerHTML = rows.join("");
+  }
+
+  function renderCurrentPage() {
+    if (IS_UPS) renderUps();
+    else renderRecords();
+  }
+
   function loadRecords() {
     recordsState.loading = true;
     recordsState.error = null;
-    renderRecords();
+    renderCurrentPage();
 
-    return Promise.all([
-      fetchJson(DATA_URL),
-      fetchJson(SPECIAL_DATA_URL).catch(function (err) {
+    var tasks = [fetchJson(DATA_URL)];
+    if (!IS_UPS) {
+      tasks.push(fetchJson(SPECIAL_DATA_URL).catch(function (err) {
         console.warn("[records] cardboard table not loaded:", err);
         return { records: [] };
-      })
-    ])
+      }));
+    }
+    return Promise.all(tasks)
       .then(function (results) {
         recordsState.data = results[0];
-        recordsState.special = results[1];
+        recordsState.special = results[1] || null;
         recordsState.loading = false;
-        renderRecords();
+        renderCurrentPage();
       })
       .catch(function (err) {
         console.error("[records] load failed:", err);
         recordsState.error = err;
         recordsState.loading = false;
-        renderRecords();
+        renderCurrentPage();
       });
   }
 
@@ -526,7 +613,7 @@
   setLocale = function (code, options) {
     _setLocale(code, options);
     // Re-render dynamic content so dates/labels update with locale.
-    renderRecords();
+    renderCurrentPage();
   };
   window.I18N.setLocale = setLocale;
 

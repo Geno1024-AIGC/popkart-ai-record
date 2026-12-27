@@ -9,6 +9,7 @@
 - 赛道记录排行榜（`index.html`）：按主题分组展示每条赛道当前最佳 AI 记录
 - 总表页面（`all.html`）：列出全部收录记录，包括已被超越的历史记录
 - 纸箱车单独成表，不与常规赛道主表混排
+- 已跟踪 UP 主列表（`ups.html`）：展示被批量采集的 UP 主、UID、在库记录/最佳数、已采集视频数与最近采集时间
 - 语言切换：右上角可切换语言（当前支持简体中文；韩语已预留 i18n 接口，暂不可用）
 
 ## 目录结构
@@ -17,6 +18,7 @@
 .
 ├── index.html          # 排行榜（每赛道最佳记录）
 ├── all.html            # 总表（含已超越记录）
+├── ups.html            # 已跟踪 UP 主列表
 ├── styles.css          # 样式
 ├── app.js              # 渲染逻辑与 i18n
 ├── i18n/
@@ -25,7 +27,8 @@
 └── data/
     ├── records.json     # 排行榜数据（每赛道最佳，不含纸箱车）
     ├── records-all.json # 总表数据（含已超越记录，不含纸箱车）
-    └── cardboard.json   # 纸箱车单独表（含 isBest）
+    ├── cardboard.json   # 纸箱车单独表（含 isBest）
+    └── ups.json         # 已跟踪 UP 主列表（由 scripts/build_ups.py 生成）
 ```
 
 ## 更新数据
@@ -116,6 +119,11 @@ python3 scripts/cdp_bili_titles.py --uid 2503223 --max-pages 2
 python3 scripts/cdp_bili_titles.py --all-recorded --max-pages 4
 ```
 
+- 默认慢速：翻页间随机等待 3–7 秒，建议手动运行、`--max-pages` 保持较小。
+- 直接请求 `space` 的 `arc/search` 接口在部分 IP 会返回 `412`；本脚本改为在页面内调用搜索接口并按 `mid` 过滤，成功率更高。
+- 如果仍被限流或要求登录，用 `--cdp-port 9222` 接上自己的已登录 Chrome 即可；`--headful` 可显示窗口，`--user-data-dir .chrome-profile` 可持久化配置（不要提交）。
+- 跟踪中的 UP 主 UID 从 `data/ups.json`、`data/raw/bili-*.json` 与 DB 文件汇总（`recorded_uids()`）。
+
 ### 给一个 BV 号：解析 + 检查 UP 是否已收录 + 新 UP 批量补全
 
 `scripts/ingest_bv.py` 复用同一套 CDP 会话：
@@ -134,10 +142,16 @@ python3 scripts/ingest_bv.py --bv BV1abCJzTEqc --apply --batch --batch-apply
 - BV 元数据走页面内 `x/web-interface/view` 接口，可拿到标题、简介、发布日期与 UP 的 `mid`（比直接抓视频页的 `__INITIAL_STATE__` 更稳）。
 - 若 UP 已在库，只处理该 BV；若不在库，`--batch` 把历史投稿存到 `data/raw/bili-<uid>.json` 并预览候选，`--batch-apply` 才落库。
 - 反向/倒跑、滑滑卡丁车、人类练习系列等非正向成绩会自动排除。
+- `--batch` 采到新 UP 的历史后会自动刷新 `data/ups.json`，新 UP 即出现在「已跟踪 UP 主列表」中。
 
-- 默认慢速：翻页间随机等待 3–7 秒，建议手动运行、`--max-pages` 保持较小。
-- 直接请求 `space` 的 `arc/search` 接口在部分 IP 会返回 `412`；本脚本改为在页面内调用搜索接口并按 `mid` 过滤，成功率更高。
-- 如果仍被限流或要求登录，用 `--cdp-port 9222` 接上自己的已登录 Chrome 即可；`--headful` 可显示窗口，`--user-data-dir .chrome-profile` 可持久化配置（不要提交）。
+### 已跟踪 UP 主列表（`data/ups.json`）
+
+`scripts/build_ups.py` 从 `data/raw/bili-<uid>.json` 与 DB 文件汇总 UP 主名单、收录记录数、最佳记录数、已采集视频数与最近采集时间；`rebuild_db_from_raw.py --write` 和 `ingest_bv.py --batch` 也会自动刷新它：
+
+```bash
+python3 scripts/build_ups.py           # 预览
+python3 scripts/build_ups.py --write   # 写入 data/ups.json
+```
 
 ### 从采集结果重建数据库
 
@@ -159,7 +173,7 @@ python3 scripts/rebuild_db_from_raw.py --write
 
 ## 数据说明
 
-- 数据来源：Bilibili 公开视频（由 CDP 采集当前榜单涉及的 26 位 UP 主投稿标题后解析，详见 `data/records-all.json` 的 `source.references`）。
+- 数据来源：Bilibili 公开视频（由 CDP 采集已跟踪 UP 主投稿标题后解析，详见 `data/records-all.json` 的 `source.references` 与 `data/ups.json`）。
 - 当前榜单数据由 AI 辅助整理，可能存在识别/录入错误，请以原视频为准。
 
 ## i18n 接口

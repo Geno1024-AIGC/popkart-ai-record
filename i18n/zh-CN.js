@@ -34,6 +34,7 @@
 
       "nav.allRecords": "查看总表（含已超越记录）",
       "nav.leaderboard": "返回排行榜",
+      "nav.ups": "已跟踪 UP 主",
 
       "filter.group": "主题筛选",
       "filter.allGroups": "全部主题",
@@ -42,6 +43,19 @@
       "all.title": "跑跑卡丁车 AI 记录总表",
       "all.desc": "包含当前最佳与已被超越的记录。",
       "all.intro": "这里列出收录到的全部 AI 记录，包括已被更快成绩超越的历史记录。",
+
+      "ups.eyebrow": "TRACKED UPs",
+      "ups.title": "已跟踪 UP 主列表",
+      "ups.desc": "展示每位 UP 主已采集的视频数与在库记录数。",
+      "ups.intro": "本站通过 CDP 跟踪以下 B 站 UP 主的投稿，用于批量更新 AI 记录数据库。",
+      "ups.count": "位 UP 主",
+      "ups.col.name": "UP 主",
+      "ups.col.uid": "UID",
+      "ups.col.records": "收录记录",
+      "ups.col.best": "最佳记录",
+      "ups.col.videos": "已采集视频",
+      "ups.col.fetchedAt": "最近采集",
+      "ups.col.space": "B站空间",
 
       "special.eyebrow": "SPECIAL",
       "special.title": "纸箱车记录",

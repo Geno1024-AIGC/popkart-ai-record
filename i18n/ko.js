@@ -37,6 +37,7 @@
 
       "nav.allRecords": "전체 기록 보기 (이전 기록 포함)",
       "nav.leaderboard": "랭킹으로 돌아가기",
+      "nav.ups": "추적 중인 UP주",
 
       "filter.group": "테마 필터",
       "filter.allGroups": "전체 테마",
@@ -45,6 +46,19 @@
       "all.title": "카트라이더 AI 기록 전체 목록",
       "all.desc": "현재 최고 기록과 경신된 이전 기록을 모두 포함합니다.",
       "all.intro": "수집된 모든 AI 기록을 표시합니다. 더 빠른 기록에 의해 경신된 이전 기록도 포함됩니다.",
+
+      "ups.eyebrow": "TRACKED UPs",
+      "ups.title": "추적 중인 UP주 목록",
+      "ups.desc": "각 UP주별 수집 영상 수와 데이터베이스 기록 수를 표시합니다.",
+      "ups.intro": "이 사이트는 아래 Bilibili UP주들의 투고를 CDP로 추적해 AI 기록 DB를 갱신합니다.",
+      "ups.count": "명의 UP주",
+      "ups.col.name": "UP주",
+      "ups.col.uid": "UID",
+      "ups.col.records": "수록 기록",
+      "ups.col.best": "최고 기록",
+      "ups.col.videos": "수집 영상",
+      "ups.col.fetchedAt": "최근 수집",
+      "ups.col.space": "Bilibili 공간",
 
       "special.eyebrow": "SPECIAL",
       "special.title": "종이상자 차량 기록",

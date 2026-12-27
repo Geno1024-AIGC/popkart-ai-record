@@ -174,6 +174,10 @@ def main() -> int:
         raw_path.parent.mkdir(parents=True, exist_ok=True)
         raw_path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f"[up] saved {len(data['videos'])} videos to {raw_path}")
+        import build_ups
+
+        store.save_json(build_ups.UPS_PATH, build_ups.build())
+        print(f"[up] refreshed tracked UP list ({build_ups.UPS_PATH})")
 
         candidates: list[dict] = []
         for v in data["videos"]:

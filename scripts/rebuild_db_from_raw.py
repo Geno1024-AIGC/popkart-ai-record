@@ -333,9 +333,14 @@ def main() -> int:
     best_rows = store.best_rows_of(normal)
     store.save_json(store.BEST_PATH, {"updatedAt": updated_at, "source": source, "records": best_rows})
     store.save_json(store.SPECIAL_PATH, {"updatedAt": updated_at, "source": source, "records": special})
+
+    import build_ups
+
+    ups_data = build_ups.build(updated_at)
+    store.save_json(build_ups.UPS_PATH, ups_data)
     print(
         f"\n[written] all={len(normal)} best={len(best_rows)} "
-        f"tracks={len({r['track'] for r in normal})} cardboard={len(special)}"
+        f"tracks={len({r['track'] for r in normal})} cardboard={len(special)} ups={ups_data['count']}"
     )
     return 0
 
