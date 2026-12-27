@@ -411,7 +411,7 @@ def normalize_item(v: dict, uid: str, author: str | None) -> dict:
     }
 
 
-def collect(uid: str, keyword: str | None, max_pages: int, delay: tuple[float, float], args: argparse.Namespace) -> dict:
+def with_cdp(args: argparse.Namespace, fn):
     port, proc, cleanup = attach_port(args)
     cdp: CDP | None = None
     try:
@@ -419,81 +419,7 @@ def collect(uid: str, keyword: str | None, max_pages: int, delay: tuple[float, f
         cdp.call("Network.enable")
         cdp.call("Page.enable")
         cdp.call("Runtime.enable")
-
-        log(f"[cdp] warming up on bilibili (uid={uid})")
-        cdp.call("Page.navigate", {"url": f"https://space.bilibili.com/{uid}/upload/video"})
-        cdp.wait_ready(15)
-        time.sleep(args.warmup)
-
-        author = fetch_up_name(cdp, uid)
-        log(f"[cdp] author: {author or '(unknown)'}")
-
-        # Prefer explicit keyword; otherwise search by UP name (and retry with a
-        # game hint if the name search yields nothing). Results are always filtered by mid.
-        keywords: list[str] = []
-        if keyword:
-            keywords = [keyword]
-        elif author:
-            keywords = [author, f"{author} 跑跑卡丁车"]
-        else:
-            keywords = []
-
-        videos: list[dict] = []
-        seen: set[str] = set()
-
-        if keywords:
-            for kw in keywords:
-                log(f"[cdp] search keyword: {kw!r}")
-                for page in range(1, max_pages + 1):
-                    log(f"[cdp] page {page}/{max_pages}")
-                    try:
-                        payload = search_videos_page(cdp, kw, page, page_size=args.page_size)
-                    except Exception as exc:
-                        log(f"[cdp] search failed: {exc}")
-                        break
-                    code = payload.get("code")
-                    if code != 0:
-                        log(f"[cdp] search error: http={payload.get('httpStatus')} code={code} msg={payload.get('message')}")
-                        break
-                    result = payload.get("result") or []
-                    added = 0
-                    for item in result:
-                        if str(item.get("mid")) != str(uid):
-                            continue
-                        key = str(item.get("bvid") or item.get("aid") or item.get("title") or "")
-                        if not key or key in seen:
-                            continue
-                        seen.add(key)
-                        videos.append(normalize_item(item, uid, author))
-                        added += 1
-                    log(f"[cdp] got {len(result)} results, {added} new from target UP (total {len(videos)})")
-                    num_pages = int(payload.get("numPages") or page)
-                    if not result or page >= max_pages or page >= num_pages:
-                        break
-                    delay_s = random.uniform(delay[0], delay[1])
-                    log(f"[cdp] sleeping {delay_s:.1f}s")
-                    time.sleep(delay_s)
-                if videos:
-                    break
-
-        if not videos:
-            log("[cdp][warn] no videos matched. Bilibili may be rate-limiting or asking for login;")
-            log("[cdp][warn] try --cdp-port 9222 with your logged-in Chrome, or pass --keyword.")
-
-        # Keep newest first
-        videos.sort(key=lambda v: v.get("created") or 0, reverse=True)
-
-        data = {
-            "uid": uid,
-            "author": author,
-            "source": "bilibili-search-via-cdp",
-            "space_url": f"https://space.bilibili.com/{uid}/upload/video",
-            "fetched_at": now_iso(),
-            "keyword": keywords,
-            "count": len(videos),
-            "videos": videos,
-        }
-        return data
+        return fn(cdp)
     finally:
         if cdp:
             cdp.ws.close()
@@ -508,6 +434,113 @@ def collect(uid: str, keyword: str | None, max_pages: int, delay: tuple[float, f
                     pass
         if cleanup and not args.keep_profile:
             shutil.rmtree(cleanup, ignore_errors=True)
+
+
+def warmup(cdp: CDP, uid: str | None, args: argparse.Namespace) -> None:
+    url = (
+        f"https://space.bilibili.com/{uid}/upload/video"
+        if uid
+        else "https://www.bilibili.com/video/BV16D2LzjESa/"
+    )
+    log(f"[cdp] warming up on {url}")
+    cdp.call("Page.navigate", {"url": url})
+    cdp.wait_ready(15)
+    if args.warmup:
+        time.sleep(args.warmup)
+
+
+def collect_one(
+    cdp: CDP,
+    uid: str,
+    keyword: str | None,
+    max_pages: int,
+    delay: tuple[float, float],
+    args: argparse.Namespace,
+) -> dict:
+    author = fetch_up_name(cdp, uid)
+    log(f"[uid {uid}] author: {author or '(unknown)'}")
+
+    # Prefer explicit keyword; otherwise search by UP name (and retry with a
+    # game hint if the name search yields nothing). Results are always filtered by mid.
+    keywords: list[str] = [keyword] if keyword else ([author, f"{author} 跑跑卡丁车"] if author else [])
+
+    videos: list[dict] = []
+    seen: set[str] = set()
+
+    for kw in keywords:
+        log(f"[uid {uid}] search keyword: {kw!r}")
+        for page in range(1, max_pages + 1):
+            log(f"[uid {uid}] page {page}/{max_pages}")
+            try:
+                payload = search_videos_page(cdp, kw, page, page_size=args.page_size)
+            except Exception as exc:
+                log(f"[uid {uid}] search failed: {exc}")
+                break
+            code = payload.get("code")
+            if code != 0:
+                log(f"[uid {uid}] search error: http={payload.get('httpStatus')} code={code} msg={payload.get('message')}")
+                break
+            result = payload.get("result") or []
+            added = 0
+            for item in result:
+                if str(item.get("mid")) != str(uid):
+                    continue
+                key = str(item.get("bvid") or item.get("aid") or item.get("title") or "")
+                if not key or key in seen:
+                    continue
+                seen.add(key)
+                videos.append(normalize_item(item, uid, author))
+                added += 1
+            log(f"[uid {uid}] got {len(result)} results, {added} new from target UP (total {len(videos)})")
+            num_pages = int(payload.get("numPages") or page)
+            if not result or page >= max_pages or page >= num_pages:
+                break
+            delay_s = random.uniform(delay[0], delay[1])
+            log(f"[uid {uid}] sleeping {delay_s:.1f}s")
+            time.sleep(delay_s)
+        if videos:
+            break
+
+    if not videos:
+        log(f"[uid {uid}][warn] no videos matched (rate limit or login required?)")
+
+    videos.sort(key=lambda v: v.get("created") or 0, reverse=True)
+    return {
+        "uid": uid,
+        "author": author,
+        "source": "bilibili-search-via-cdp",
+        "space_url": f"https://space.bilibili.com/{uid}/upload/video",
+        "fetched_at": now_iso(),
+        "keyword": keywords,
+        "count": len(videos),
+        "videos": videos,
+    }
+
+
+def collect(uid: str, keyword: str | None, max_pages: int, delay: tuple[float, float], args: argparse.Namespace) -> dict:
+    return with_cdp(args, lambda cdp: (warmup(cdp, uid, args), collect_one(cdp, uid, keyword, max_pages, delay, args))[1])
+
+
+def collect_many(
+    uids: list[str], max_pages: int, delay: tuple[float, float], args: argparse.Namespace
+) -> list[dict]:
+    def run(cdp: CDP) -> list[dict]:
+        warmup(cdp, None, args)
+        out: list[dict] = []
+        for idx, uid in enumerate(uids, 1):
+            log(f"[batch {idx}/{len(uids)}] uid={uid}")
+            data = collect_one(cdp, uid, None, max_pages, delay, args)
+            path = (ROOT / "data" / "raw" / f"bili-{uid}.json") if not args.out else Path(args.out) / f"bili-{uid}.json"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            out.append(data)
+            if idx < len(uids):
+                gap = random.uniform(args.uid_delay_min, args.uid_delay_max)
+                log(f"[batch] sleeping {gap:.1f}s before next UP")
+                time.sleep(gap)
+        return out
+
+    return with_cdp(args, run)
 
 
 def print_titles(data: dict, limit: int = 0) -> None:
@@ -545,37 +578,70 @@ def parse_titles(data: dict) -> None:
     log(f"[parse] clean={clean}/{len(data['videos'])}")
 
 
+def recorded_uids() -> list[str]:
+    data = json.loads((ROOT / "data" / "records-all.json").read_text(encoding="utf-8"))
+    uids: list[str] = []
+    for r in data.get("records", []):
+        uid = (r.get("authorUrl") or "").rstrip("/").split("/")[-1]
+        if uid.isdigit() and uid not in uids:
+            uids.append(uid)
+    return uids
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="CDP-based Bilibili UP video title collector")
-    ap.add_argument("--uid", required=True, help="Bilibili UP UID (mid)")
-    ap.add_argument("--keyword", help="Search keyword (default: UP name, then UP name + 跑跑卡丁车)")
+    ap.add_argument("--uid", help="Single Bilibili UP UID (mid)")
+    ap.add_argument("--uids", nargs="+", help="Collect multiple UIDs in one browser session")
+    ap.add_argument("--all-recorded", action="store_true", help="Collect all UIDs present in data/records-all.json")
+    ap.add_argument("--keyword", help="Search keyword (single UID only; default: UP name, then UP name + 跑跑卡丁车)")
     ap.add_argument("--max-pages", type=int, default=2, help="Search pages per keyword (default 2)")
     ap.add_argument("--page-size", type=int, default=20)
     ap.add_argument("--min-delay", type=float, default=3.0)
     ap.add_argument("--max-delay", type=float, default=7.0)
-    ap.add_argument("--warmup", type=float, default=5.0, help="Seconds to wait after opening space page")
+    ap.add_argument("--uid-delay-min", type=float, default=6.0, help="Min pause between UIDs (batch mode)")
+    ap.add_argument("--uid-delay-max", type=float, default=12.0, help="Max pause between UIDs (batch mode)")
+    ap.add_argument("--warmup", type=float, default=5.0, help="Seconds to wait after opening warmup page")
     ap.add_argument("--cdp-port", type=int, help="Attach to an existing browser on this DevTools port")
     ap.add_argument("--headful", action="store_true", help="Show the browser window (if launching)")
     ap.add_argument("--chrome", help="Path to chromium/chrome binary")
     ap.add_argument("--user-data-dir", help="Persistent profile dir (e.g. .chrome-profile, do not commit)")
     ap.add_argument("--keep-profile", action="store_true")
-    ap.add_argument("--out", help="Output JSON path (default data/raw/bili-<uid>.json)")
+    ap.add_argument("--out", help="Output JSON path (single UID) or directory (batch); default data/raw/")
     ap.add_argument("--parse", action="store_true", help="Run scripts/parse_title.py on collected titles")
-    ap.add_argument("--limit-print", type=int, default=0, help="Limit printed titles (0 = all)")
+    ap.add_argument("--limit-print", type=int, default=0, help="Limit printed titles per UP (0 = all)")
     args = ap.parse_args()
 
-    data = collect(args.uid, args.keyword, args.max_pages, (args.min_delay, args.max_delay), args)
-    out = Path(args.out) if args.out else ROOT / "data" / "raw" / f"bili-{args.uid}.json"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    log(f"[done] saved {len(data['videos'])} videos to {out}")
-    if data["videos"]:
-        print_titles(data, args.limit_print)
-    else:
-        log("[done] no videos collected")
-    if args.parse:
-        parse_titles(data)
-    return 0 if data["videos"] else 1
+    uids: list[str] = []
+    if args.uid:
+        uids.append(args.uid)
+    if args.uids:
+        uids.extend(args.uids)
+    if args.all_recorded:
+        for uid in recorded_uids():
+            if uid not in uids:
+                uids.append(uid)
+    if not uids:
+        raise SystemExit("provide --uid, --uids ..., or --all-recorded")
+
+    if len(uids) == 1 and not args.all_recorded:
+        data = collect(uids[0], args.keyword, args.max_pages, (args.min_delay, args.max_delay), args)
+        out = Path(args.out) if args.out else ROOT / "data" / "raw" / f"bili-{uids[0]}.json"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        log(f"[done] saved {len(data['videos'])} videos to {out}")
+        if data["videos"]:
+            print_titles(data, args.limit_print)
+        else:
+            log("[done] no videos collected")
+        if args.parse:
+            parse_titles(data)
+        return 0 if data["videos"] else 1
+
+    datasets = collect_many(uids, args.max_pages, (args.min_delay, args.max_delay), args)
+    total = sum(len(d["videos"]) for d in datasets)
+    ok = sum(1 for d in datasets if d["videos"])
+    log(f"[done] batch finished: {ok}/{len(datasets)} UPs, {total} videos in total")
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":
