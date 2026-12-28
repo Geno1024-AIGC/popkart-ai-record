@@ -77,6 +77,7 @@
       "table.index": "#",
       "table.group": "主题",
       "table.track": "赛道名",
+      "track.originalName": "中文原名",
       "table.record": "最佳记录",
       "table.recordAll": "记录",
       "table.status": "状态",

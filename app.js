@@ -60,6 +60,27 @@
     return fallback !== undefined ? fallback : key;
   }
 
+  function localizedTrack(track) {
+    var key = String(track || "");
+    if (currentLocale === "ko") {
+      var names = (window.I18N.trackNames || {})["ko"] || {};
+      if (Object.prototype.hasOwnProperty.call(names, key)) {
+        return { text: names[key], isOriginal: false };
+      }
+      return { text: key, isOriginal: !!key };
+    }
+    return { text: key, isOriginal: false };
+  }
+
+  function localizedGroup(group) {
+    var key = String(group || "");
+    if (currentLocale === "ko") {
+      var names = (window.I18N.groupNames || {})["ko"] || {};
+      if (Object.prototype.hasOwnProperty.call(names, key)) return names[key];
+    }
+    return key;
+  }
+
   function applyI18n() {
     var nodes = document.querySelectorAll("[data-i18n]");
     for (var i = 0; i < nodes.length; i++) {
@@ -393,7 +414,7 @@
     for (var i = 0; i < groups.length; i++) {
       var opt = document.createElement("option");
       opt.value = groups[i];
-      opt.textContent = groups[i];
+      opt.textContent = localizedGroup(groups[i]);
       select.appendChild(opt);
     }
 
@@ -537,7 +558,12 @@
     var tags = Array.isArray(record.tags) && record.tags.length
       ? record.tags
       : [record.group || record.theme];
-    var track = escapeHtml(record.track || "—");
+    var trackRaw = record.track || "";
+    var trackInfo = localizedTrack(trackRaw);
+    var track = escapeHtml(trackInfo.text || "—") +
+      (trackInfo.isOriginal
+        ? ' <span class="track-original">' + escapeHtml(t("track.originalName")) + "</span>"
+        : "");
     var best = escapeHtml(record.record || record.bestRecord || "—");
     var kart = escapeHtml(record.kart || record.car || "");
     var setup = escapeHtml(record.setup || record.modification || "");
@@ -568,7 +594,7 @@
     var kartCell = kart ? '<span class="kart-name">' + kart + "</span>" : '<span class="na">—</span>';
     var setupCell = setup ? '<span class="setup-text">' + setup + "</span>" : '<span class="na">—</span>';
     var groupCell = tags.length
-      ? tags.map(function (g) { return '<span class="group-tag">' + escapeHtml(g) + "</span>"; }).join(" ")
+      ? tags.map(function (g) { return '<span class="group-tag">' + escapeHtml(localizedGroup(g)) + "</span>"; }).join(" ")
       : '<span class="na">—</span>';
 
     var statusCell = "";

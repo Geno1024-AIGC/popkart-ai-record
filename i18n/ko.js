@@ -76,6 +76,7 @@
       "table.index": "#",
       "table.group": "테마",
       "table.track": "트랙 이름",
+      "track.originalName": "中文原名",
       "table.record": "최고 기록",
       "table.recordAll": "기록",
       "table.status": "상태",

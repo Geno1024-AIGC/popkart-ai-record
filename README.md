@@ -24,7 +24,8 @@
 ├── app.js              # 渲染逻辑与 i18n
 ├── i18n/
 │   ├── zh-CN.js        # 简体中文（默认，已启用）
-│   └── ko.js           # 韩语（机翻，仅供参考）
+│   ├── ko.js           # 韩语（机翻，仅供参考）
+│   └── ko-tracks.js    # 韩语赛道/主题官方译名（来自 Wiki 多语种对照表）
 └── data/
     ├── records.json     # 排行榜数据（每赛道最佳，不含纸箱车/拟人）
     ├── records-all.json # 总表数据（含已超越记录，不含纸箱车/拟人）
@@ -192,7 +193,8 @@ python3 scripts/rebuild_db_from_raw.py --write
   3. 在语言选择器中添加 `<option>`；
   4. 将 `meta.available` 设为 `true` 后即可启用。
 
-> 韩语（`ko`）已启用，为机翻内容，仅供参考；如有出入请以中文文案及原视频为准。
+> 韩语（`ko`）已启用，界面文案为机翻，仅供参考；如有出入请以中文文案及原视频为准。
+> 赛道名与主题标签在韩语界面改用 Kartrider Wiki 多语种对照表（`kartrider.wiki.gg/zh/wiki`，由 `kartrider.fandom.com/zh/wiki` 迁移）的韩文官方名，见 `i18n/ko-tracks.js`；无对应译名的赛道保留中文原名并标注「中文原名」。
 
 ## 本地预览
 
