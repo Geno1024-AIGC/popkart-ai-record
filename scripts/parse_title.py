@@ -243,6 +243,22 @@ def extract_track(text: str, tracks: dict[str, tuple[str, str]]) -> tuple[str | 
     return group, full, warnings
 
 
+def extract_track_tags(text: str, tracks: dict[str, tuple[str, str]]) -> list[str] | None:
+    """Coexisting category tags for reverse-layout tracks (e.g. 反向 + 沙漠)."""
+    c = compact(REVERSE_TAG_RE.sub("反向", text))
+    if "反向" not in c:
+        return None
+    _, full, _ = extract_track(text, tracks)
+    if not full:
+        return ["反向"]
+    base = full[len("反向 ") :] if full.startswith("反向 ") else full
+    entry = tracks.get(compact(base))
+    base_group = (entry[0] if entry and entry[0] != "反向" else None) or (
+        base.split(" ", 1)[0] if " " in base else None
+    )
+    return ["反向", base_group] if base_group and base_group != "反向" else ["反向"]
+
+
 def extract_kart(text: str, karts: dict[str, str]) -> tuple[str | None, list[str]]:
     c = compact(text).lower()
     hits = [(len(key), key, value) for key, value in karts.items() if key and key in c]
@@ -292,6 +308,7 @@ def parse_title(
     warnings.extend(kart_warnings)
     setup = extract_setup(title, kart)
     group = store.effective_group({"group": group, "kart": kart})
+    tags = extract_track_tags(title, tracks)
 
     rec = {
         "group": group,
@@ -304,6 +321,8 @@ def parse_title(
         "authorUrl": author_url,
         "videoUrl": video_url,
     }
+    if tags:
+        rec["tags"] = tags
     return Parsed(record=rec, warnings=warnings, title=title)
 
 

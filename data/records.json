@@ -615,7 +615,11 @@
       "publishedAt": "2026-12-24 21:40",
       "author": "_WAKER_",
       "authorUrl": "https://space.bilibili.com/30682427",
-      "videoUrl": "https://www.bilibili.com/video/BV1SEStzqErA/"
+      "videoUrl": "https://www.bilibili.com/video/BV1SEStzqErA/",
+      "tags": [
+        "反向",
+        "沙漠"
+      ]
     },
     {
       "group": "反向",
@@ -626,7 +630,11 @@
       "publishedAt": "2026-12-23 20:58",
       "author": "Black·Lotus.",
       "authorUrl": "https://space.bilibili.com/521467",
-      "videoUrl": "https://www.bilibili.com/video/BV1K1UXzPEt7/"
+      "videoUrl": "https://www.bilibili.com/video/BV1K1UXzPEt7/",
+      "tags": [
+        "反向",
+        "森林"
+      ]
     }
   ]
 }

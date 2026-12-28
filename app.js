@@ -332,14 +332,24 @@
     return out;
   }
 
+  function recordTags(record) {
+    if (!record || isSpecial(record)) return [];
+    if (Array.isArray(record.tags) && record.tags.length) return record.tags;
+    var g = record.group || record.theme;
+    return g ? [g] : [];
+  }
+
   function getGroups(records) {
     var seen = {};
     var groups = [];
     for (var i = 0; i < records.length; i++) {
-      var g = records[i] && records[i].group;
-      if (!g || isSpecial(records[i]) || seen[g]) continue;
-      seen[g] = true;
-      groups.push(g);
+      var tags = recordTags(records[i]);
+      for (var j = 0; j < tags.length; j++) {
+        var g = tags[j];
+        if (!g || seen[g]) continue;
+        seen[g] = true;
+        groups.push(g);
+      }
     }
     return groups;
   }
@@ -429,7 +439,7 @@
     if (selectedGroup) {
       filtered = [];
       for (var fi = 0; fi < records.length; fi++) {
-        if (records[fi] && records[fi].group === selectedGroup) filtered.push(records[fi]);
+        if (recordTags(records[fi]).indexOf(selectedGroup) !== -1) filtered.push(records[fi]);
       }
     }
     filtered = sortRecords(filtered);
@@ -479,7 +489,9 @@
   }
 
   function renderRecordRow(record, index) {
-    var group = escapeHtml(record.group || record.theme || "");
+    var tags = Array.isArray(record.tags) && record.tags.length
+      ? record.tags
+      : [record.group || record.theme];
     var track = escapeHtml(record.track || "—");
     var best = escapeHtml(record.record || record.bestRecord || "—");
     var kart = escapeHtml(record.kart || record.car || "");
@@ -510,7 +522,9 @@
 
     var kartCell = kart ? '<span class="kart-name">' + kart + "</span>" : '<span class="na">—</span>';
     var setupCell = setup ? '<span class="setup-text">' + setup + "</span>" : '<span class="na">—</span>';
-    var groupCell = group ? '<span class="group-tag">' + group + "</span>" : '<span class="na">—</span>';
+    var groupCell = tags.length
+      ? tags.map(function (g) { return '<span class="group-tag">' + escapeHtml(g) + "</span>"; }).join(" ")
+      : '<span class="na">—</span>';
 
     var statusCell = "";
     if (IS_ALL) {

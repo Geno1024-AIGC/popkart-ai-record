@@ -13,6 +13,7 @@ class ParseTitleTests(unittest.TestCase):
     def test_dotted_time_and_kart(self):
         p = pt.parse_title("[跑跑卡丁车] 矿山曲折滑坡-AI-低音炮V1无改-1.00.06")
         self.assertEqual(p.record["track"], "矿山 曲折滑坡")
+        self.assertNotIn("tags", p.record)
         self.assertEqual(p.record["record"], "1:00.06")
         self.assertEqual(p.record["kart"], "低音炮 V1")
         self.assertEqual(p.record["setup"], "无改")
@@ -61,6 +62,7 @@ class ParseTitleTests(unittest.TestCase):
     def test_reverse_track_category(self):
         p = pt.parse_title("【滑滑卡丁车】[反向] 森林 发夹 1:58.19 低音炮V1 无改无鸟【跑跑卡丁车AI】")
         self.assertEqual(p.record["group"], "反向")
+        self.assertEqual(p.record["tags"], ["反向", "森林"])
         self.assertEqual(p.record["track"], "反向 森林 发夹")
         self.assertEqual(p.record["record"], "1:58.19")
         self.assertEqual(p.record["kart"], "低音炮 V1")
@@ -68,6 +70,7 @@ class ParseTitleTests(unittest.TestCase):
 
         p2 = pt.parse_title("反向沙漠旋转工地 2.01.58丨破宰赫四秒【跑跑卡丁车AI】")
         self.assertEqual(p2.record["group"], "反向")
+        self.assertEqual(p2.record["tags"], ["反向", "沙漠"])
         self.assertEqual(p2.record["track"], "反向 沙漠 旋转工地")
         self.assertEqual(p2.record["record"], "2:01.58")
         self.assertTrue(p2.clean)
