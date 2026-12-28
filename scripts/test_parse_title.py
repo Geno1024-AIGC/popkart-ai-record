@@ -24,8 +24,7 @@ class ParseTitleTests(unittest.TestCase):
         self.assertEqual(p.record["record"], "1:33.39")
         self.assertEqual(p.record["kart"], "纸箱车")
         self.assertEqual(p.record["group"], "纸箱车")
-        self.assertIn("AI 无撞", p.record["setup"])
-        self.assertIn("愚人节车（倒跑可达 420）", p.record["setup"])
+        self.assertEqual(p.record["setup"], "AI 无撞")
         self.assertTrue(p.clean)
 
     def test_fxt_r_controversy_and_tas(self):
@@ -56,8 +55,7 @@ class ParseTitleTests(unittest.TestCase):
         p = pt.parse_title("【太空蜿蜒跑道】1:33:39 AI无撞 纸箱车")
         self.assertEqual(p.record["group"], "纸箱车")
         self.assertEqual(p.record["track"], "太空 蜿蜒跑道")
-        self.assertIn("愚人节车（倒跑可达 420）", p.record["setup"])
-        self.assertIn("倒跑可达 420", p.record["setup"])
+        self.assertNotIn("愚人节车", p.record["setup"] or "")
         self.assertTrue(p.clean)
 
     def test_reverse_track_category(self):
