@@ -75,6 +75,20 @@ class ParseTitleTests(unittest.TestCase):
         self.assertEqual(p2.record["record"], "2:01.58")
         self.assertTrue(p2.clean)
 
+    def test_personified_attribute(self):
+        p = pt.parse_title("【拟人跑法】城镇 高速公路 1:33.98 摇摇木马 迅 无改无鸟【跑跑卡丁车AI】")
+        self.assertEqual(p.record["setup"], "拟人；无改、无飞宠")
+        self.assertTrue(p.clean)
+
+        p2 = pt.parse_title(
+            "[跑跑卡丁车] 海盗-宝藏迷宫-AI-低音炮V1无改-1.43.85",
+            description="AI - 拟人跑法。地图记录：人类 1分55秒05",
+        )
+        self.assertEqual(p2.record["setup"], "拟人；无改")
+
+        p3 = pt.parse_title("[AI跑跑] 矿山曲折滑坡 1:00.06 低音炮V1无改")
+        self.assertEqual(p3.record["setup"], "无改")
+
     def test_multiple_times_flagged(self):
         p = pt.parse_title("城镇高速公路 AI 1:31.536 提升到 1:30.984 疾影迅 无改无鸟")
         self.assertIn("time_ambiguous", p.warnings)

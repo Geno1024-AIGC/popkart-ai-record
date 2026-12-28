@@ -75,7 +75,7 @@
       "table.recordAll": "기록",
       "table.status": "상태",
       "table.kart": "차량",
-      "table.setup": "튜닝",
+      "table.setup": "속성",
       "table.publishedAt": "게시일",
       "table.author": "UP주",
       "table.video": "영상 링크",

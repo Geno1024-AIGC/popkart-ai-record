@@ -72,7 +72,7 @@
       "table.recordAll": "记录",
       "table.status": "状态",
       "table.kart": "车型",
-      "table.setup": "改装",
+      "table.setup": "属性",
       "table.publishedAt": "发布时间",
       "table.author": "发布 UP 主",
       "table.video": "视频链接",

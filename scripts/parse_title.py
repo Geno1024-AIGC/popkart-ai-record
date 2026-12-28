@@ -3,7 +3,8 @@
 Parse Bilibili PopKart AI video titles into candidate record rows.
 
 Rule-based (no LLM / network required for --title): extracts record time, track,
-kart and setup conditions from a title, and reports anything that needs review.
+kart and attributes (setup conditions, 拟人, etc.) from a title, and reports anything
+that needs review.
 Optionally fetches metadata for a BV id from the public video page (--bv) and
 applies clean results directly into data/records*.json (--apply).
 
@@ -268,9 +269,11 @@ def extract_kart(text: str, karts: dict[str, str]) -> tuple[str | None, list[str
     return hits[0][2], []
 
 
-def extract_setup(text: str, kart: str | None) -> str | None:
+def extract_setup(text: str, kart: str | None, description: str | None = None) -> str | None:
     c = compact(text).lower()
     parts: list[str] = []
+    if any(k in compact(text + " " + (description or "")) for k in ("拟人", "类人")):
+        parts.append("拟人")
     no_pet = any(k in c for k in ("无鸟", "无宠", "无飞宠"))
     if "无改" in c or "无改装" in c:
         parts.append("无改、无飞宠" if no_pet else "无改")
@@ -296,6 +299,7 @@ def parse_title(
     published_at: str | None = None,
     author: str | None = None,
     author_url: str | None = None,
+    description: str | None = None,
 ) -> Parsed:
     tracks, karts = build_vocab()
     warnings: list[str] = []
@@ -306,7 +310,7 @@ def parse_title(
     warnings.extend(track_warnings)
     kart, kart_warnings = extract_kart(title, karts)
     warnings.extend(kart_warnings)
-    setup = extract_setup(title, kart)
+    setup = extract_setup(title, kart, description)
     group = store.effective_group({"group": group, "kart": kart})
     tags = extract_track_tags(title, tracks)
 
@@ -427,6 +431,7 @@ def main() -> int:
         published_at=args.published_at or meta.get("publishedAt"),
         author=args.author or meta.get("author"),
         author_url=args.author_url or meta.get("authorUrl"),
+        description=meta.get("description"),
     )
 
     if args.apply:

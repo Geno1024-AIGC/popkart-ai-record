@@ -247,25 +247,26 @@ def parse_video(v: dict, tracks: dict, karts: dict) -> dict | None:
         return {"skip": "无法解析时间/赛道"}
 
     group = store.effective_group({"group": group, "kart": kart})
-    setup = pt.extract_setup(title, kart)
+    setup = pt.extract_setup(title, kart, v.get("description"))
     extras = override.get("setup")
     if extras:
         setup = "；".join(x for x in [setup, extras] if x)
 
-    return {
-        "record": {
-            "group": group,
-            "track": track,
-            "record": record_time,
-            "kart": kart,
-            "setup": setup,
-            "publishedAt": published_at_of(v),
-            "author": v.get("author"),
-            "authorUrl": v.get("authorUrl"),
-            "videoUrl": v.get("url") or f"https://www.bilibili.com/video/{bvid}/",
-        },
-        "warnings": warnings,
+    rec = {
+        "group": group,
+        "track": track,
+        "record": record_time,
+        "kart": kart,
+        "setup": setup,
+        "publishedAt": published_at_of(v),
+        "author": v.get("author"),
+        "authorUrl": v.get("authorUrl"),
+        "videoUrl": v.get("url") or f"https://www.bilibili.com/video/{bvid}/",
     }
+    tags = pt.extract_track_tags(title, tracks)
+    if tags:
+        rec["tags"] = tags
+    return {"record": rec, "warnings": warnings}
 
 
 def main() -> int:
