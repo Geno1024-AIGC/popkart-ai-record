@@ -194,7 +194,7 @@ python3 scripts/rebuild_db_from_raw.py --write
   4. 将 `meta.available` 设为 `true` 后即可启用。
 
 > 韩语（`ko`）已启用，界面文案为机翻，仅供参考；如有出入请以中文文案及原视频为准。
-> 赛道名与主题标签在韩语界面改用 Kartrider Wiki 多语种对照表（`kartrider.wiki.gg/zh/wiki`，由 `kartrider.fandom.com/zh/wiki` 迁移）的韩文官方名，见 `i18n/ko-tracks.js`；无对应译名的赛道保留中文原名并标注「中文原名」。
+> 赛道名与主题标签在韩语界面改用 Kartrider Wiki 多语种对照表（`kartrider.wiki.gg/zh/wiki`，由 `kartrider.fandom.com/zh/wiki` 迁移）的韩文官方名，见 `i18n/ko-tracks.js`；无对应译名的赛道保留中文原名，并在韩语界面标注「중국어 원명 (한국어 대응명 없음)」。
 
 ## 本地预览
 
