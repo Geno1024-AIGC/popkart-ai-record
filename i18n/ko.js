@@ -19,6 +19,11 @@
       "lang.note": "한국어는 기계 번역입니다. 참고용으로만 이용해 주세요.",
       "lang.unavailable": "이 언어는 사용할 수 없습니다",
 
+      "theme.label": "테마",
+      "theme.light": "밝게",
+      "theme.dark": "어둡게",
+      "theme.system": "시스템 설정",
+
       "intro.text": "최근 Bilibili에서 UP주가 공개한 카트라이더 AI 기록을 모아 트랙별 최고 기록을 보여줍니다.",
       "intro.notice": "현재 데이터는 AI가 Bilibili 공개 영상을 바탕으로 정리한 것으로, 인식 또는 입력 오류가 있을 수 있습니다. 차이가 있으면 원본 영상을 기준으로 해 주세요.",
 

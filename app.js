@@ -23,6 +23,8 @@
   var TAB_KEY = "popkart-ai-records.tab";
   var DEFAULT_TAB = "main";
   var TAB_ORDER = ["main", "special", "personified"];
+  var THEME_KEY = "popkart-ai-records.theme";
+  var DEFAULT_THEME = "system";
 
   // ---------- i18n ----------
   window.I18N = window.I18N || {};
@@ -839,9 +841,67 @@
     }
   }
 
+  // ---------- Theme ----------
+  var themeMedia = window.matchMedia
+    ? window.matchMedia("(prefers-color-scheme: dark)")
+    : null;
+
+  function resolveThemeMode(mode) {
+    return mode === "light" || mode === "dark" ? mode : DEFAULT_THEME;
+  }
+
+  function syncTheme(mode) {
+    var resolved = themeMedia && themeMedia.matches ? "dark" : "light";
+    if (mode === "light" || mode === "dark") resolved = mode;
+    document.documentElement.setAttribute("data-theme", resolved);
+    var buttons = document.querySelectorAll("[data-theme-mode]");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute("aria-pressed", buttons[i].getAttribute("data-theme-mode") === mode ? "true" : "false");
+    }
+  }
+
+  function initTheme() {
+    var saved = null;
+    try {
+      saved = localStorage.getItem(THEME_KEY);
+    } catch (_) {
+      saved = null;
+    }
+    var mode = resolveThemeMode(saved);
+    syncTheme(mode);
+
+    var buttons = document.querySelectorAll("[data-theme-mode]");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener("click", function (e) {
+        var next = resolveThemeMode(e.currentTarget.getAttribute("data-theme-mode"));
+        try {
+          localStorage.setItem(THEME_KEY, next);
+        } catch (_) {
+          // ignore storage failures
+        }
+        syncTheme(next);
+      });
+    }
+
+    if (themeMedia) {
+      var onChange = function () {
+        var current = null;
+        try {
+          current = localStorage.getItem(THEME_KEY);
+        } catch (_) {
+          current = null;
+        }
+        if (resolveThemeMode(current) === DEFAULT_THEME) syncTheme(DEFAULT_THEME);
+      };
+      if (themeMedia.addEventListener) themeMedia.addEventListener("change", onChange);
+      else if (themeMedia.addListener) themeMedia.addListener(onChange);
+    }
+  }
+
   // ---------- Boot ----------
   function boot() {
     initI18n();
+    initTheme();
     initSort();
     initTabs();
 
