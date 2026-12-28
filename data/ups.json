@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T22:19:39+08:00",
+  "updatedAt": "2026-12-29T04:38:24+08:00",
   "count": 27,
   "ups": [
     {
@@ -9,7 +9,7 @@
       "recordCount": 36,
       "bestCount": 16,
       "collectedCount": 38,
-      "fetchedAt": "2026-12-27T21:02:03+08:00"
+      "fetchedAt": "2026-12-29T00:33:13+08:00"
     },
     {
       "uid": "217098121",
@@ -17,35 +17,35 @@
       "authorUrl": "https://space.bilibili.com/217098121",
       "recordCount": 18,
       "bestCount": 9,
-      "collectedCount": 30,
-      "fetchedAt": "2026-12-27T21:03:16+08:00"
+      "collectedCount": 31,
+      "fetchedAt": "2026-12-29T00:33:30+08:00"
     },
     {
       "uid": "236005198",
       "name": "浅度学习_",
       "authorUrl": "https://space.bilibili.com/236005198",
-      "recordCount": 14,
+      "recordCount": 15,
       "bestCount": 6,
-      "collectedCount": 17,
-      "fetchedAt": "2026-12-27T21:02:48+08:00"
+      "collectedCount": 18,
+      "fetchedAt": "2026-12-29T00:33:56+08:00"
     },
     {
       "uid": "2503223",
       "name": "腹黑的轩轩",
       "authorUrl": "https://space.bilibili.com/2503223",
-      "recordCount": 13,
-      "bestCount": 13,
-      "collectedCount": 15,
-      "fetchedAt": "2026-12-27T21:04:41+08:00"
+      "recordCount": 14,
+      "bestCount": 14,
+      "collectedCount": 17,
+      "fetchedAt": "2026-12-29T00:34:12+08:00"
     },
     {
       "uid": "567282975",
       "name": "x5427876",
       "authorUrl": "https://space.bilibili.com/567282975",
-      "recordCount": 11,
-      "bestCount": 9,
-      "collectedCount": 11,
-      "fetchedAt": "2026-12-27T21:02:23+08:00"
+      "recordCount": 12,
+      "bestCount": 10,
+      "collectedCount": 12,
+      "fetchedAt": "2026-12-29T00:34:24+08:00"
     },
     {
       "uid": "19971959",
@@ -54,7 +54,7 @@
       "recordCount": 7,
       "bestCount": 0,
       "collectedCount": 7,
-      "fetchedAt": "2026-12-27T21:03:51+08:00"
+      "fetchedAt": "2026-12-29T00:34:32+08:00"
     },
     {
       "uid": "93723755",
@@ -63,7 +63,7 @@
       "recordCount": 6,
       "bestCount": 2,
       "collectedCount": 73,
-      "fetchedAt": "2026-12-27T21:05:14+08:00"
+      "fetchedAt": "2026-12-29T00:34:54+08:00"
     },
     {
       "uid": "12295442",
@@ -72,7 +72,7 @@
       "recordCount": 5,
       "bestCount": 0,
       "collectedCount": 14,
-      "fetchedAt": "2026-12-27T21:04:16+08:00"
+      "fetchedAt": "2026-12-29T00:35:02+08:00"
     },
     {
       "uid": "30682427",
@@ -80,8 +80,8 @@
       "authorUrl": "https://space.bilibili.com/30682427",
       "recordCount": 5,
       "bestCount": 4,
-      "collectedCount": 9,
-      "fetchedAt": "2026-12-27T22:27:23+08:00"
+      "collectedCount": 13,
+      "fetchedAt": "2026-12-29T00:35:27+08:00"
     },
     {
       "uid": "3747591831424505",
@@ -90,7 +90,7 @@
       "recordCount": 4,
       "bestCount": 0,
       "collectedCount": 5,
-      "fetchedAt": "2026-12-27T21:03:20+08:00"
+      "fetchedAt": "2026-12-29T00:35:38+08:00"
     },
     {
       "uid": "452128900",
@@ -99,7 +99,7 @@
       "recordCount": 4,
       "bestCount": 1,
       "collectedCount": 5,
-      "fetchedAt": "2026-12-27T21:04:10+08:00"
+      "fetchedAt": "2026-12-29T00:35:50+08:00"
     },
     {
       "uid": "63647654",
@@ -108,7 +108,7 @@
       "recordCount": 3,
       "bestCount": 2,
       "collectedCount": 5,
-      "fetchedAt": "2026-12-27T21:05:36+08:00"
+      "fetchedAt": "2026-12-29T00:35:57+08:00"
     },
     {
       "uid": "22738471",
@@ -117,7 +117,7 @@
       "recordCount": 2,
       "bestCount": 0,
       "collectedCount": 32,
-      "fetchedAt": "2026-12-27T21:04:49+08:00"
+      "fetchedAt": "2026-12-29T00:36:17+08:00"
     },
     {
       "uid": "384003045",
@@ -126,7 +126,7 @@
       "recordCount": 2,
       "bestCount": 0,
       "collectedCount": 22,
-      "fetchedAt": "2026-12-27T21:03:59+08:00"
+      "fetchedAt": "2026-12-29T00:36:31+08:00"
     },
     {
       "uid": "3546740623935638",
@@ -134,8 +134,8 @@
       "authorUrl": "https://space.bilibili.com/3546740623935638",
       "recordCount": 2,
       "bestCount": 0,
-      "collectedCount": 6,
-      "fetchedAt": "2026-12-27T21:03:45+08:00"
+      "collectedCount": 7,
+      "fetchedAt": "2026-12-29T00:36:38+08:00"
     },
     {
       "uid": "302216576",
@@ -144,7 +144,7 @@
       "recordCount": 2,
       "bestCount": 1,
       "collectedCount": 3,
-      "fetchedAt": "2026-12-27T21:03:30+08:00"
+      "fetchedAt": "2026-12-29T00:36:51+08:00"
     },
     {
       "uid": "126022916",
@@ -153,7 +153,7 @@
       "recordCount": 2,
       "bestCount": 1,
       "collectedCount": 2,
-      "fetchedAt": "2026-12-27T21:03:05+08:00"
+      "fetchedAt": "2026-12-29T00:36:58+08:00"
     },
     {
       "uid": "472266312",
@@ -162,7 +162,7 @@
       "recordCount": 2,
       "bestCount": 0,
       "collectedCount": 2,
-      "fetchedAt": "2026-12-27T21:04:05+08:00"
+      "fetchedAt": "2026-12-29T00:37:06+08:00"
     },
     {
       "uid": "3546757591992554",
@@ -171,7 +171,7 @@
       "recordCount": 1,
       "bestCount": 0,
       "collectedCount": 50,
-      "fetchedAt": "2026-12-27T21:03:00+08:00"
+      "fetchedAt": "2026-12-29T00:37:26+08:00"
     },
     {
       "uid": "5097671",
@@ -179,17 +179,17 @@
       "authorUrl": "https://space.bilibili.com/5097671",
       "recordCount": 1,
       "bestCount": 0,
-      "collectedCount": 36,
-      "fetchedAt": "2026-12-27T21:05:30+08:00"
+      "collectedCount": 37,
+      "fetchedAt": "2026-12-29T00:37:52+08:00"
     },
     {
       "uid": "90172739",
       "name": "黑桃饼V",
       "authorUrl": "https://space.bilibili.com/90172739",
       "recordCount": 1,
-      "bestCount": 1,
+      "bestCount": 0,
       "collectedCount": 36,
-      "fetchedAt": "2026-12-27T21:02:12+08:00"
+      "fetchedAt": "2026-12-29T00:38:09+08:00"
     },
     {
       "uid": "136823511",
@@ -198,7 +198,7 @@
       "recordCount": 1,
       "bestCount": 0,
       "collectedCount": 21,
-      "fetchedAt": "2026-12-27T21:02:33+08:00"
+      "fetchedAt": "2026-12-29T00:38:23+08:00"
     },
     {
       "uid": "7848206",
@@ -207,7 +207,7 @@
       "recordCount": 1,
       "bestCount": 0,
       "collectedCount": 4,
-      "fetchedAt": "2026-12-27T21:04:54+08:00"
+      "fetchedAt": "2026-12-29T00:38:35+08:00"
     },
     {
       "uid": "10574035",
@@ -216,7 +216,7 @@
       "recordCount": 1,
       "bestCount": 1,
       "collectedCount": 1,
-      "fetchedAt": "2026-12-27T21:03:38+08:00"
+      "fetchedAt": "2026-12-29T00:38:44+08:00"
     },
     {
       "uid": "680221",
@@ -225,7 +225,7 @@
       "recordCount": 1,
       "bestCount": 0,
       "collectedCount": 1,
-      "fetchedAt": "2026-12-27T21:04:21+08:00"
+      "fetchedAt": "2026-12-29T00:38:54+08:00"
     },
     {
       "uid": "2416293",
@@ -234,7 +234,7 @@
       "recordCount": 0,
       "bestCount": 0,
       "collectedCount": 54,
-      "fetchedAt": "2026-12-27T21:04:32+08:00"
+      "fetchedAt": "2026-12-29T00:39:13+08:00"
     },
     {
       "uid": "3707052421549026",
@@ -243,7 +243,7 @@
       "recordCount": 0,
       "bestCount": 0,
       "collectedCount": 3,
-      "fetchedAt": "2026-12-27T21:04:59+08:00"
+      "fetchedAt": "2026-12-29T00:39:21+08:00"
     }
   ]
 }

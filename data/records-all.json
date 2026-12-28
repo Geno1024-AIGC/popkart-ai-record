@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T22:19:39+08:00",
+  "updatedAt": "2026-12-29T04:38:24+08:00",
   "source": {
     "name": "Bilibili",
     "note": "数据由 AI 从 B 站公开视频整理，可能存在识别/录入错误，请以原视频为准。",
@@ -16,6 +16,7 @@
       "https://space.bilibili.com/2416293",
       "https://space.bilibili.com/2503223",
       "https://space.bilibili.com/302216576",
+      "https://space.bilibili.com/30682427",
       "https://space.bilibili.com/3546740623935638",
       "https://space.bilibili.com/3546757591992554",
       "https://space.bilibili.com/3707052421549026",
@@ -73,6 +74,18 @@
     {
       "group": "龙行华夏",
       "track": "龙行华夏 日光城",
+      "record": "1:32.68",
+      "kart": "低音炮 V1",
+      "setup": null,
+      "publishedAt": "2026-12-28 21:42",
+      "author": "x5427876",
+      "authorUrl": "https://space.bilibili.com/567282975",
+      "videoUrl": "https://www.bilibili.com/video/BV16c2FzvECm/",
+      "isBest": true
+    },
+    {
+      "group": "龙行华夏",
+      "track": "龙行华夏 日光城",
       "record": "1:42.19",
       "kart": "疾影 迅",
       "setup": "无改、无飞宠",
@@ -80,7 +93,7 @@
       "author": "黑桃饼V",
       "authorUrl": "https://space.bilibili.com/90172739",
       "videoUrl": "https://www.bilibili.com/video/BV1HKC7z5ENH/",
-      "isBest": true
+      "isBest": false
     },
     {
       "group": "龙行华夏",
@@ -525,6 +538,18 @@
       "authorUrl": "https://space.bilibili.com/521467",
       "videoUrl": "https://www.bilibili.com/video/BV1JqSAzEEFF/",
       "isBest": true
+    },
+    {
+      "group": "城镇",
+      "track": "城镇 公路",
+      "record": "1:02.256",
+      "kart": "光明骑士 迅",
+      "setup": "无改",
+      "publishedAt": "2026-12-28 11:00",
+      "author": "浅度学习_",
+      "authorUrl": "https://space.bilibili.com/236005198",
+      "videoUrl": "https://www.bilibili.com/video/BV1P142147cs/",
+      "isBest": false
     },
     {
       "group": "城镇",
@@ -1520,11 +1545,11 @@
       "author": "Black·Lotus.",
       "authorUrl": "https://space.bilibili.com/521467",
       "videoUrl": "https://www.bilibili.com/video/BV1K1UXzPEt7/",
-      "isBest": true,
       "tags": [
         "反向",
         "森林"
-      ]
+      ],
+      "isBest": true
     },
     {
       "group": "反向",
@@ -1536,11 +1561,11 @@
       "author": "_WAKER_",
       "authorUrl": "https://space.bilibili.com/30682427",
       "videoUrl": "https://www.bilibili.com/video/BV1SEStzqErA/",
-      "isBest": true,
       "tags": [
         "反向",
         "沙漠"
-      ]
+      ],
+      "isBest": true
     }
   ]
 }

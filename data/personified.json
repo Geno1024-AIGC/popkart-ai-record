@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T22:19:39+08:00",
+  "updatedAt": "2026-12-29T04:38:24+08:00",
   "source": {
     "name": "Bilibili",
     "note": "数据由 AI 从 B 站公开视频整理，可能存在识别/录入错误，请以原视频为准。",
@@ -16,6 +16,7 @@
       "https://space.bilibili.com/2416293",
       "https://space.bilibili.com/2503223",
       "https://space.bilibili.com/302216576",
+      "https://space.bilibili.com/30682427",
       "https://space.bilibili.com/3546740623935638",
       "https://space.bilibili.com/3546757591992554",
       "https://space.bilibili.com/3707052421549026",
@@ -141,6 +142,18 @@
       "authorUrl": "https://space.bilibili.com/521467",
       "videoUrl": "https://www.bilibili.com/video/BV1iPS5z6ELw/",
       "isBest": false
+    },
+    {
+      "group": "矿山",
+      "track": "矿山 冶炼厂",
+      "record": "1:54.25",
+      "kart": "低音炮 V1",
+      "setup": "拟人；无改",
+      "publishedAt": "2026-12-28 03:55",
+      "author": "腹黑的轩轩",
+      "authorUrl": "https://space.bilibili.com/2503223",
+      "videoUrl": "https://www.bilibili.com/video/BV12U2JzPEiA/",
+      "isBest": true
     },
     {
       "group": "矿山",
