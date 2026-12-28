@@ -340,7 +340,7 @@ table {
   box-shadow: var(--shadow);
   overflow: hidden;
 }
-.panel-aux {
+.panel-tabs {
   margin-top: 24px;
 }
 .tab-bar {

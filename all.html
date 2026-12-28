@@ -78,95 +78,100 @@
       </div>
     </section>
 
-    <section class="panel" aria-labelledby="all-title">
-      <div class="panel-header">
-        <div>
-          <p class="panel-eyebrow" data-i18n="all.eyebrow">ALL RECORDS</p>
-          <h2 class="panel-title" id="all-title" data-i18n="all.title">跑跑卡丁车 AI 记录总表</h2>
-          <p class="panel-desc" data-i18n="all.desc">包含当前最佳与已被超越的记录。</p>
-        </div>
-        <div class="panel-actions">
-          <a class="btn-link" href="index.html" data-i18n="nav.leaderboard">返回排行榜</a>
-          <a class="btn-link" href="ups.html" data-i18n="nav.ups">已跟踪 UP 主</a>
-          <div class="panel-count">
-            <span id="record-count" class="count-number">0</span>
-            <span class="count-label" data-i18n="leaderboard.count">条记录</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="table-toolbar">
-        <label class="filter-label" for="group-filter">
-          <span data-i18n="filter.group">主题筛选</span>
-        </label>
-        <div class="select-wrap select-wrap-sm">
-          <select id="group-filter" class="lang-select filter-select">
-            <option value="" data-i18n="filter.allGroups">全部主题</option>
-          </select>
-        </div>
-        <label class="filter-label" for="sort-order">
-          <span data-i18n="filter.sort">排序</span>
-        </label>
-        <div class="select-wrap select-wrap-sm">
-          <select id="sort-order" class="lang-select filter-select">
-            <option value="published-desc" selected data-i18n="filter.sortNewest">发布时间（最新优先）</option>
-            <option value="published-asc" data-i18n="filter.sortOldest">发布时间（最早优先）</option>
-            <option value="theme" data-i18n="filter.sortTheme">主题 / 赛道</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="table-wrap">
-        <table class="record-table record-table-wide">
-          <thead>
-            <tr>
-              <th class="col-index" data-i18n="table.index">#</th>
-              <th class="col-group" data-i18n="table.group">主题</th>
-              <th class="col-track" data-i18n="table.track">赛道名</th>
-              <th class="col-record" data-i18n="table.recordAll">记录</th>
-              <th class="col-status" data-i18n="table.status">状态</th>
-              <th class="col-kart" data-i18n="table.kart">车型</th>
-              <th class="col-setup" data-i18n="table.setup">属性</th>
-              <th class="col-date" data-i18n="table.publishedAt">发布时间</th>
-              <th class="col-author" data-i18n="table.author">发布 UP 主</th>
-              <th class="col-link" data-i18n="table.video">视频链接</th>
-            </tr>
-          </thead>
-          <tbody id="record-tbody">
-            <tr class="loading-row">
-              <td colspan="10">
-                <div class="empty-state">
-                  <span class="spinner" aria-hidden="true"></span>
-                  <span data-i18n="table.loading">正在加载记录…</span>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <div id="table-empty" class="empty-block" hidden>
-        <p class="empty-title" data-i18n="table.emptyTitle">暂无记录</p>
-        <p class="empty-desc" data-i18n="table.emptyDesc">数据刷新后会在这里显示。</p>
-      </div>
-      <div id="table-error" class="error-block" hidden>
-        <p class="error-title" data-i18n="table.errorTitle">记录加载失败</p>
-        <p class="error-desc" data-i18n="table.errorDesc">请检查数据文件是否存在，或稍后重试。</p>
-      </div>
-    </section>
-
-    <section class="panel panel-aux" id="aux-panel" hidden>
-      <div class="tab-bar" role="tablist" aria-label="特殊记录分类" data-i18n="aux.tablist" data-i18n-attr="aria-label">
+    <section class="panel panel-tabs" id="tabs-panel">
+      <div class="tab-bar" role="tablist" aria-label="记录分类" data-i18n="aux.tablist" data-i18n-attr="aria-label">
+        <button type="button" class="tab-btn" id="tab-main" role="tab"
+                aria-controls="tabpanel-main" aria-selected="true" data-aux-tab="main">
+          <span data-i18n="tabs.all">总表</span>
+          <span class="tab-count" id="main-count">0</span>
+        </button>
         <button type="button" class="tab-btn" id="tab-special" role="tab"
-                aria-controls="tabpanel-special" aria-selected="true" data-aux-tab="special">
-          <span data-i18n="special.title">纸箱车记录</span>
+                aria-controls="tabpanel-special" aria-selected="false" data-aux-tab="special">
+          <span data-i18n="tabs.special">纸箱车</span>
           <span class="tab-count" id="special-count">0</span>
         </button>
         <button type="button" class="tab-btn" id="tab-personified" role="tab"
                 aria-controls="tabpanel-personified" aria-selected="false" data-aux-tab="personified">
-          <span data-i18n="personified.title">拟人记录</span>
+          <span data-i18n="tabs.personified">拟人</span>
           <span class="tab-count" id="personified-count">0</span>
         </button>
       </div>
+
+      <div class="tab-panel" id="tabpanel-main" role="tabpanel" aria-labelledby="tab-main">
+        <div class="panel-header">
+          <div>
+            <p class="panel-eyebrow" data-i18n="all.eyebrow">ALL RECORDS</p>
+            <h2 class="panel-title" id="all-title" data-i18n="all.title">跑跑卡丁车 AI 记录总表</h2>
+            <p class="panel-desc" data-i18n="all.desc">包含当前最佳与已被超越的记录。</p>
+          </div>
+          <div class="panel-actions">
+            <a class="btn-link" href="index.html" data-i18n="nav.leaderboard">返回排行榜</a>
+            <a class="btn-link" href="ups.html" data-i18n="nav.ups">已跟踪 UP 主</a>
+            <div class="panel-count">
+              <span id="record-count" class="count-number">0</span>
+              <span class="count-label" data-i18n="leaderboard.count">条记录</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-toolbar">
+          <label class="filter-label" for="group-filter">
+            <span data-i18n="filter.group">主题筛选</span>
+          </label>
+          <div class="select-wrap select-wrap-sm">
+            <select id="group-filter" class="lang-select filter-select">
+              <option value="" data-i18n="filter.allGroups">全部主题</option>
+            </select>
+          </div>
+          <label class="filter-label" for="sort-order">
+            <span data-i18n="filter.sort">排序</span>
+          </label>
+          <div class="select-wrap select-wrap-sm">
+            <select id="sort-order" class="lang-select filter-select">
+              <option value="published-desc" selected data-i18n="filter.sortNewest">发布时间（最新优先）</option>
+              <option value="published-asc" data-i18n="filter.sortOldest">发布时间（最早优先）</option>
+              <option value="theme" data-i18n="filter.sortTheme">主题 / 赛道</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="record-table record-table-wide">
+            <thead>
+              <tr>
+                <th class="col-index" data-i18n="table.index">#</th>
+                <th class="col-group" data-i18n="table.group">主题</th>
+                <th class="col-track" data-i18n="table.track">赛道名</th>
+                <th class="col-record" data-i18n="table.recordAll">记录</th>
+                <th class="col-status" data-i18n="table.status">状态</th>
+                <th class="col-kart" data-i18n="table.kart">车型</th>
+                <th class="col-setup" data-i18n="table.setup">属性</th>
+                <th class="col-date" data-i18n="table.publishedAt">发布时间</th>
+                <th class="col-author" data-i18n="table.author">发布 UP 主</th>
+                <th class="col-link" data-i18n="table.video">视频链接</th>
+              </tr>
+            </thead>
+            <tbody id="record-tbody">
+              <tr class="loading-row">
+                <td colspan="10">
+                  <div class="empty-state">
+                    <span class="spinner" aria-hidden="true"></span>
+                    <span data-i18n="table.loading">正在加载记录…</span>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="table-empty" class="empty-block" hidden>
+          <p class="empty-title" data-i18n="table.emptyTitle">暂无记录</p>
+          <p class="empty-desc" data-i18n="table.emptyDesc">数据刷新后会在这里显示。</p>
+        </div>
+        <div id="table-error" class="error-block" hidden>
+          <p class="error-title" data-i18n="table.errorTitle">记录加载失败</p>
+          <p class="error-desc" data-i18n="table.errorDesc">请检查数据文件是否存在，或稍后重试。</p>
+        </div>
+        </div>
 
       <div class="tab-panel" id="tabpanel-special" role="tabpanel" aria-labelledby="tab-special">
         <div class="panel-header">

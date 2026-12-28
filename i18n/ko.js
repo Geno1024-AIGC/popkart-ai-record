@@ -64,7 +64,11 @@
       "ups.col.fetchedAt": "최근 수집",
       "ups.col.space": "Bilibili 공간",
 
-      "aux.tablist": "특수 기록 분류",
+      "aux.tablist": "기록 분류",
+      "tabs.main": "메인 순위",
+      "tabs.all": "전체 기록",
+      "tabs.special": "종이상자 차량",
+      "tabs.personified": "인간형 주법",
       "special.eyebrow": "SPECIAL",
       "special.title": "종이상자 차량 기록",
       "special.desc": "만우절 특수 차량으로, 일반 트랙 랭킹과 분리해 표시합니다.",

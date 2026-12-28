@@ -61,7 +61,11 @@
       "ups.col.fetchedAt": "最近采集",
       "ups.col.space": "B站空间",
 
-      "aux.tablist": "特殊记录分类",
+      "aux.tablist": "记录分类",
+      "tabs.main": "主榜",
+      "tabs.all": "总表",
+      "tabs.special": "纸箱车",
+      "tabs.personified": "拟人",
       "special.eyebrow": "SPECIAL",
       "special.title": "纸箱车记录",
       "special.desc": "愚人节特殊车辆，单独列出，不计入常规赛道榜单。",

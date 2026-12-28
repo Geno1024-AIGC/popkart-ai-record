@@ -20,8 +20,9 @@
   var STORAGE_KEY = "popkart-ai-records.locale";
   var SORT_KEY = "popkart-ai-records.sort";
   var DEFAULT_SORT = "published-desc";
-  var AUX_TAB_KEY = "popkart-ai-records.aux-tab";
-  var DEFAULT_AUX_TAB = "special";
+  var TAB_KEY = "popkart-ai-records.tab";
+  var DEFAULT_TAB = "main";
+  var TAB_ORDER = ["main", "special", "personified"];
 
   // ---------- i18n ----------
   window.I18N = window.I18N || {};
@@ -291,7 +292,7 @@
 
   var selectedGroup = "";
   var sortOrder = DEFAULT_SORT;
-  var activeAuxTab = DEFAULT_AUX_TAB;
+  var activeTab = DEFAULT_TAB;
 
   function publishKey(record) {
     var m = String((record && record.publishedAt) || "").match(
@@ -423,7 +424,6 @@
     var updatedEl = document.getElementById("last-updated");
     if (!tbody) return;
 
-    var auxPanel = document.getElementById("aux-panel");
     var specialTbody = document.getElementById("special-tbody");
     var specialEmptyEl = document.getElementById("special-empty");
     var personifiedTbody = document.getElementById("personified-tbody");
@@ -433,7 +433,6 @@
       tbody.innerHTML = renderLoadingRow(COLSPAN);
       if (emptyEl) emptyEl.hidden = true;
       if (errorEl) errorEl.hidden = true;
-      if (auxPanel) auxPanel.hidden = true;
       return;
     }
 
@@ -442,7 +441,6 @@
       if (emptyEl) emptyEl.hidden = true;
       if (errorEl) errorEl.hidden = false;
       if (countEl) countEl.textContent = "0";
-      if (auxPanel) auxPanel.hidden = true;
       if (updatedEl) {
         updatedEl.textContent = t("meta.unknown");
         updatedEl.removeAttribute("datetime");
@@ -466,7 +464,7 @@
     filtered = sortRecords(filtered);
 
     // Update meta
-    if (countEl) countEl.textContent = String(filtered.length);
+    setTabCount("main", filtered.length);
     if (updatedEl) {
       if (payload.updatedAt) {
         updatedEl.textContent = formatDateTime(payload.updatedAt);
@@ -491,9 +489,9 @@
       tbody.innerHTML = rows.join("");
     }
 
-    // Tabbed separate tables: April Fool's cardboard kart and 拟人 runs.
+    // Three tabs share one panel: main leaderboard, cardboard kart and 拟人 runs.
     var specialRows = sortRecords(getSpecialRecords());
-    setAuxCount("special", specialRows.length);
+    setTabCount("special", specialRows.length);
     if (specialTbody) {
       if (specialRows.length === 0) {
         specialTbody.innerHTML = "";
@@ -508,7 +506,7 @@
     if (specialEmptyEl) specialEmptyEl.hidden = specialRows.length !== 0;
 
     var personifiedRows = sortRecords(getPersonifiedRecords());
-    setAuxCount("personified", personifiedRows.length);
+    setTabCount("personified", personifiedRows.length);
     if (personifiedTbody) {
       if (personifiedRows.length === 0) {
         personifiedTbody.innerHTML = "";
@@ -522,11 +520,17 @@
     }
     if (personifiedEmptyEl) personifiedEmptyEl.hidden = personifiedRows.length !== 0;
 
-    if (auxPanel) auxPanel.hidden = specialRows.length === 0 && personifiedRows.length === 0;
-    var wantTab = activeAuxTab;
-    if (wantTab === "special" && specialRows.length === 0 && personifiedRows.length) wantTab = "personified";
-    if (wantTab === "personified" && personifiedRows.length === 0 && specialRows.length) wantTab = "special";
-    switchAuxTab(wantTab);
+    var tabCounts = { main: filtered.length, special: specialRows.length, personified: personifiedRows.length };
+    var wantTab = activeTab;
+    if (!tabCounts[wantTab]) {
+      for (var ti = 0; ti < TAB_ORDER.length; ti++) {
+        if (tabCounts[TAB_ORDER[ti]]) {
+          wantTab = TAB_ORDER[ti];
+          break;
+        }
+      }
+    }
+    switchTab(wantTab);
   }
 
   function renderRecordRow(record, index) {
@@ -744,71 +748,68 @@
     });
   }
 
-  // ---------- Auxiliary table tabs ----------
-  function setAuxCount(name, count) {
+  // ---------- Table tabs ----------
+  function setTabCount(name, count) {
     var tabCount = document.getElementById(name + "-count");
     if (tabCount) tabCount.textContent = String(count);
     var panelCount = document.querySelector('[data-aux-count="' + name + '"]');
     if (panelCount) panelCount.textContent = String(count);
   }
 
-  function switchAuxTab(name) {
-    activeAuxTab = name === "personified" ? "personified" : "special";
+  function switchTab(name) {
+    activeTab = TAB_ORDER.indexOf(name) !== -1 ? name : DEFAULT_TAB;
     var tabs = document.querySelectorAll("[data-aux-tab]");
     for (var i = 0; i < tabs.length; i++) {
-      var active = tabs[i].getAttribute("data-aux-tab") === activeAuxTab;
+      var active = tabs[i].getAttribute("data-aux-tab") === activeTab;
       tabs[i].setAttribute("aria-selected", active ? "true" : "false");
       tabs[i].tabIndex = active ? 0 : -1;
     }
-    var specialPanel = document.getElementById("tabpanel-special");
-    var personifiedPanel = document.getElementById("tabpanel-personified");
-    if (specialPanel) specialPanel.hidden = activeAuxTab !== "special";
-    if (personifiedPanel) personifiedPanel.hidden = activeAuxTab !== "personified";
+    for (var ti = 0; ti < TAB_ORDER.length; ti++) {
+      var panel = document.getElementById("tabpanel-" + TAB_ORDER[ti]);
+      if (panel) panel.hidden = TAB_ORDER[ti] !== activeTab;
+    }
   }
 
-  function initAuxTabs() {
+  function initTabs() {
     var saved = null;
     try {
-      saved = localStorage.getItem(AUX_TAB_KEY);
+      saved = localStorage.getItem(TAB_KEY);
     } catch (_) {
       saved = null;
     }
-    switchAuxTab(saved === "personified" ? "personified" : DEFAULT_AUX_TAB);
+    switchTab(saved);
 
     var tabs = document.querySelectorAll("[data-aux-tab]");
     for (var i = 0; i < tabs.length; i++) {
       tabs[i].addEventListener("click", function (e) {
-        var target = e.currentTarget.getAttribute("data-aux-tab");
-        switchAuxTab(target);
-        try {
-          localStorage.setItem(AUX_TAB_KEY, activeAuxTab);
-        } catch (_) {
-          // ignore storage failures
-        }
+        selectTab(e.currentTarget.getAttribute("data-aux-tab"));
       });
     }
 
     var tabBar = document.querySelector(".tab-bar");
     if (tabBar) {
       tabBar.addEventListener("keydown", function (e) {
-        var order = ["special", "personified"];
-        var idx = order.indexOf(activeAuxTab);
+        var idx = TAB_ORDER.indexOf(activeTab);
         var next = null;
-        if (e.key === "ArrowLeft") next = order[(idx - 1 + order.length) % order.length];
-        else if (e.key === "ArrowRight") next = order[(idx + 1) % order.length];
-        else if (e.key === "Home") next = order[0];
-        else if (e.key === "End") next = order[order.length - 1];
+        if (e.key === "ArrowLeft") next = TAB_ORDER[(idx - 1 + TAB_ORDER.length) % TAB_ORDER.length];
+        else if (e.key === "ArrowRight") next = TAB_ORDER[(idx + 1) % TAB_ORDER.length];
+        else if (e.key === "Home") next = TAB_ORDER[0];
+        else if (e.key === "End") next = TAB_ORDER[TAB_ORDER.length - 1];
         if (!next) return;
         e.preventDefault();
-        switchAuxTab(next);
-        try {
-          localStorage.setItem(AUX_TAB_KEY, activeAuxTab);
-        } catch (_) {
-          // ignore storage failures
-        }
-        var activeBtn = document.querySelector('[data-aux-tab="' + activeAuxTab + '"]');
+        selectTab(next);
+        var activeBtn = document.querySelector('[data-aux-tab="' + activeTab + '"]');
         if (activeBtn) activeBtn.focus();
       });
+    }
+  }
+
+  function selectTab(name) {
+    switchTab(name);
+    try {
+      localStorage.setItem(TAB_KEY, activeTab);
+    } catch (_) {
+      // ignore storage failures
     }
   }
 
@@ -816,7 +817,7 @@
   function boot() {
     initI18n();
     initSort();
-    initAuxTabs();
+    initTabs();
 
     var groupFilter = document.getElementById("group-filter");
     if (groupFilter) {
