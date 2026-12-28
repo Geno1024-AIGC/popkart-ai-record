@@ -1,9 +1,5 @@
 /**
- * Korean (ko) locale.
- *
- * NOTE: Korean is not yet available/enabled in the UI.
- * This file exists to keep the i18n interface ready.
- * To enable: set `meta.available` to true and enable the option in index.html / app.js.
+ * Korean (ko) locale (machine-translated / 机翻).
  */
 (function () {
   window.I18N = window.I18N || {};
@@ -13,15 +9,15 @@
     meta: {
       code: "ko",
       name: "한국어",
-      available: false
+      available: true
     },
     messages: {
       "brand.eyebrow": "PopKart AI Records",
       "brand.title": "카트라이더 AI 기록 랭킹",
 
       "lang.label": "언어",
-      "lang.note": "한국어는 아직 지원되지 않습니다.",
-      "lang.unavailable": "이 언어는 아직 사용할 수 없습니다",
+      "lang.note": "한국어는 기계 번역입니다. 참고용으로만 이용해 주세요.",
+      "lang.unavailable": "이 언어는 사용할 수 없습니다",
 
       "intro.text": "최근 Bilibili에서 UP주가 공개한 카트라이더 AI 기록을 모아 트랙별 최고 기록을 보여줍니다.",
       "intro.notice": "현재 데이터는 AI가 Bilibili 공개 영상을 바탕으로 정리한 것으로, 인식 또는 입력 오류가 있을 수 있습니다. 차이가 있으면 원본 영상을 기준으로 해 주세요.",

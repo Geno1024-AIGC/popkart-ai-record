@@ -17,7 +17,7 @@
       "brand.title": "跑跑卡丁车 AI 记录排行榜",
 
       "lang.label": "语言",
-      "lang.note": "韩语暂不可用，敬请期待。",
+      "lang.note": "韩语为机翻，仅供参考。",
       "lang.unavailable": "该语言暂不可用",
 
       "intro.text": "收录近期 B 站 UP 主发布的跑跑卡丁车 AI 记录，按赛道展示当前最佳成绩。",
