@@ -153,81 +153,96 @@
       </div>
     </section>
 
-    <section class="panel panel-special" id="special-panel" aria-labelledby="special-title" hidden>
-      <div class="panel-header">
-        <div>
-          <p class="panel-eyebrow" data-i18n="special.eyebrow">SPECIAL</p>
-          <h2 class="panel-title" id="special-title" data-i18n="special.title">纸箱车记录</h2>
-          <p class="panel-desc" data-i18n="special.desc">愚人节特殊车辆，单独列出，不计入常规赛道榜单。</p>
-        </div>
-        <div class="panel-actions">
-          <div class="panel-count">
-            <span id="special-count" class="count-number">0</span>
-            <span class="count-label" data-i18n="leaderboard.count">条记录</span>
+    <section class="panel panel-aux" id="aux-panel" hidden>
+      <div class="tab-bar" role="tablist" aria-label="特殊记录分类" data-i18n="aux.tablist" data-i18n-attr="aria-label">
+        <button type="button" class="tab-btn" id="tab-special" role="tab"
+                aria-controls="tabpanel-special" aria-selected="true" data-aux-tab="special">
+          <span data-i18n="special.title">纸箱车记录</span>
+          <span class="tab-count" id="special-count">0</span>
+        </button>
+        <button type="button" class="tab-btn" id="tab-personified" role="tab"
+                aria-controls="tabpanel-personified" aria-selected="false" data-aux-tab="personified">
+          <span data-i18n="personified.title">拟人记录</span>
+          <span class="tab-count" id="personified-count">0</span>
+        </button>
+      </div>
+
+      <div class="tab-panel" id="tabpanel-special" role="tabpanel" aria-labelledby="tab-special">
+        <div class="panel-header">
+          <div>
+            <p class="panel-eyebrow" data-i18n="special.eyebrow">SPECIAL</p>
+            <h2 class="panel-title" id="special-title" data-i18n="special.title">纸箱车记录</h2>
+            <p class="panel-desc" data-i18n="special.desc">愚人节特殊车辆，单独列出，不计入常规赛道榜单。</p>
+          </div>
+          <div class="panel-actions">
+            <div class="panel-count">
+              <span class="count-number" data-aux-count="special">0</span>
+              <span class="count-label" data-i18n="leaderboard.count">条记录</span>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="table-wrap">
-        <table class="record-table">
-          <thead>
-            <tr>
-              <th class="col-index" data-i18n="table.index">#</th>
-              <th class="col-group" data-i18n="table.group">主题</th>
-              <th class="col-track" data-i18n="table.track">赛道名</th>
-              <th class="col-record" data-i18n="table.record">最佳记录</th>
-              <th class="col-kart" data-i18n="table.kart">车型</th>
-              <th class="col-setup" data-i18n="table.setup">属性</th>
-              <th class="col-date" data-i18n="table.publishedAt">发布时间</th>
-              <th class="col-author" data-i18n="table.author">发布 UP 主</th>
-              <th class="col-link" data-i18n="table.video">视频链接</th>
-            </tr>
-          </thead>
-          <tbody id="special-tbody"></tbody>
-        </table>
-      </div>
-      <div id="special-empty" class="empty-block" hidden>
-        <p class="empty-title" data-i18n="table.emptyTitle">暂无记录</p>
-        <p class="empty-desc" data-i18n="table.emptyDesc">数据刷新后会在这里显示。</p>
-      </div>
-    </section>
-
-    <section class="panel panel-special" id="personified-panel" aria-labelledby="personified-title" hidden>
-      <div class="panel-header">
-        <div>
-          <p class="panel-eyebrow" data-i18n="personified.eyebrow">PERSONIFIED</p>
-          <h2 class="panel-title" id="personified-title" data-i18n="personified.title">拟人记录</h2>
-          <p class="panel-desc" data-i18n="personified.desc">拟人跑法（限制手速/操作）成绩单独列出，不计入常规赛道榜单。</p>
+        <div class="table-wrap">
+          <table class="record-table">
+            <thead>
+              <tr>
+                <th class="col-index" data-i18n="table.index">#</th>
+                <th class="col-group" data-i18n="table.group">主题</th>
+                <th class="col-track" data-i18n="table.track">赛道名</th>
+                <th class="col-record" data-i18n="table.record">最佳记录</th>
+                <th class="col-kart" data-i18n="table.kart">车型</th>
+                <th class="col-setup" data-i18n="table.setup">属性</th>
+                <th class="col-date" data-i18n="table.publishedAt">发布时间</th>
+                <th class="col-author" data-i18n="table.author">发布 UP 主</th>
+                <th class="col-link" data-i18n="table.video">视频链接</th>
+              </tr>
+            </thead>
+            <tbody id="special-tbody"></tbody>
+          </table>
         </div>
-        <div class="panel-actions">
-          <div class="panel-count">
-            <span id="personified-count" class="count-number">0</span>
-            <span class="count-label" data-i18n="leaderboard.count">条记录</span>
+        <div id="special-empty" class="empty-block" hidden>
+          <p class="empty-title" data-i18n="table.emptyTitle">暂无记录</p>
+          <p class="empty-desc" data-i18n="table.emptyDesc">数据刷新后会在这里显示。</p>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tabpanel-personified" role="tabpanel" aria-labelledby="tab-personified" hidden>
+        <div class="panel-header">
+          <div>
+            <p class="panel-eyebrow" data-i18n="personified.eyebrow">PERSONIFIED</p>
+            <h2 class="panel-title" id="personified-title" data-i18n="personified.title">拟人记录</h2>
+            <p class="panel-desc" data-i18n="personified.desc">拟人跑法（限制手速/操作）成绩单独列出，不计入常规赛道榜单。</p>
+          </div>
+          <div class="panel-actions">
+            <div class="panel-count">
+              <span class="count-number" data-aux-count="personified">0</span>
+              <span class="count-label" data-i18n="leaderboard.count">条记录</span>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="table-wrap">
-        <table class="record-table">
-          <thead>
-            <tr>
-              <th class="col-index" data-i18n="table.index">#</th>
-              <th class="col-group" data-i18n="table.group">主题</th>
-              <th class="col-track" data-i18n="table.track">赛道名</th>
-              <th class="col-record" data-i18n="table.record">最佳记录</th>
-              <th class="col-kart" data-i18n="table.kart">车型</th>
-              <th class="col-setup" data-i18n="table.setup">属性</th>
-              <th class="col-date" data-i18n="table.publishedAt">发布时间</th>
-              <th class="col-author" data-i18n="table.author">发布 UP 主</th>
-              <th class="col-link" data-i18n="table.video">视频链接</th>
-            </tr>
-          </thead>
-          <tbody id="personified-tbody"></tbody>
-        </table>
-      </div>
-      <div id="personified-empty" class="empty-block" hidden>
-        <p class="empty-title" data-i18n="table.emptyTitle">暂无记录</p>
-        <p class="empty-desc" data-i18n="table.emptyDesc">数据刷新后会在这里显示。</p>
+        <div class="table-wrap">
+          <table class="record-table">
+            <thead>
+              <tr>
+                <th class="col-index" data-i18n="table.index">#</th>
+                <th class="col-group" data-i18n="table.group">主题</th>
+                <th class="col-track" data-i18n="table.track">赛道名</th>
+                <th class="col-record" data-i18n="table.record">最佳记录</th>
+                <th class="col-kart" data-i18n="table.kart">车型</th>
+                <th class="col-setup" data-i18n="table.setup">属性</th>
+                <th class="col-date" data-i18n="table.publishedAt">发布时间</th>
+                <th class="col-author" data-i18n="table.author">发布 UP 主</th>
+                <th class="col-link" data-i18n="table.video">视频链接</th>
+              </tr>
+            </thead>
+            <tbody id="personified-tbody"></tbody>
+          </table>
+        </div>
+        <div id="personified-empty" class="empty-block" hidden>
+          <p class="empty-title" data-i18n="table.emptyTitle">暂无记录</p>
+          <p class="empty-desc" data-i18n="table.emptyDesc">数据刷新后会在这里显示。</p>
+        </div>
       </div>
     </section>
 

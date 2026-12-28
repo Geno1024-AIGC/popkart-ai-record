@@ -20,6 +20,8 @@
   var STORAGE_KEY = "popkart-ai-records.locale";
   var SORT_KEY = "popkart-ai-records.sort";
   var DEFAULT_SORT = "published-desc";
+  var AUX_TAB_KEY = "popkart-ai-records.aux-tab";
+  var DEFAULT_AUX_TAB = "special";
 
   // ---------- i18n ----------
   window.I18N = window.I18N || {};
@@ -289,6 +291,7 @@
 
   var selectedGroup = "";
   var sortOrder = DEFAULT_SORT;
+  var activeAuxTab = DEFAULT_AUX_TAB;
 
   function publishKey(record) {
     var m = String((record && record.publishedAt) || "").match(
@@ -420,21 +423,17 @@
     var updatedEl = document.getElementById("last-updated");
     if (!tbody) return;
 
-    var specialPanel = document.getElementById("special-panel");
+    var auxPanel = document.getElementById("aux-panel");
     var specialTbody = document.getElementById("special-tbody");
-    var specialCountEl = document.getElementById("special-count");
     var specialEmptyEl = document.getElementById("special-empty");
-    var personifiedPanel = document.getElementById("personified-panel");
     var personifiedTbody = document.getElementById("personified-tbody");
-    var personifiedCountEl = document.getElementById("personified-count");
     var personifiedEmptyEl = document.getElementById("personified-empty");
 
     if (recordsState.loading) {
       tbody.innerHTML = renderLoadingRow(COLSPAN);
       if (emptyEl) emptyEl.hidden = true;
       if (errorEl) errorEl.hidden = true;
-      if (specialPanel) specialPanel.hidden = true;
-      if (personifiedPanel) personifiedPanel.hidden = true;
+      if (auxPanel) auxPanel.hidden = true;
       return;
     }
 
@@ -443,8 +442,7 @@
       if (emptyEl) emptyEl.hidden = true;
       if (errorEl) errorEl.hidden = false;
       if (countEl) countEl.textContent = "0";
-      if (specialPanel) specialPanel.hidden = true;
-      if (personifiedPanel) personifiedPanel.hidden = true;
+      if (auxPanel) auxPanel.hidden = true;
       if (updatedEl) {
         updatedEl.textContent = t("meta.unknown");
         updatedEl.removeAttribute("datetime");
@@ -493,10 +491,9 @@
       tbody.innerHTML = rows.join("");
     }
 
-    // Separate table for April Fool's cardboard kart (never in the main table).
+    // Tabbed separate tables: April Fool's cardboard kart and 拟人 runs.
     var specialRows = sortRecords(getSpecialRecords());
-    if (specialPanel) specialPanel.hidden = specialRows.length === 0;
-    if (specialCountEl) specialCountEl.textContent = String(specialRows.length);
+    setAuxCount("special", specialRows.length);
     if (specialTbody) {
       if (specialRows.length === 0) {
         specialTbody.innerHTML = "";
@@ -510,10 +507,8 @@
     }
     if (specialEmptyEl) specialEmptyEl.hidden = specialRows.length !== 0;
 
-    // Separate table for 拟人 (personified-style) runs.
     var personifiedRows = sortRecords(getPersonifiedRecords());
-    if (personifiedPanel) personifiedPanel.hidden = personifiedRows.length === 0;
-    if (personifiedCountEl) personifiedCountEl.textContent = String(personifiedRows.length);
+    setAuxCount("personified", personifiedRows.length);
     if (personifiedTbody) {
       if (personifiedRows.length === 0) {
         personifiedTbody.innerHTML = "";
@@ -526,6 +521,12 @@
       }
     }
     if (personifiedEmptyEl) personifiedEmptyEl.hidden = personifiedRows.length !== 0;
+
+    if (auxPanel) auxPanel.hidden = specialRows.length === 0 && personifiedRows.length === 0;
+    var wantTab = activeAuxTab;
+    if (wantTab === "special" && specialRows.length === 0 && personifiedRows.length) wantTab = "personified";
+    if (wantTab === "personified" && personifiedRows.length === 0 && specialRows.length) wantTab = "special";
+    switchAuxTab(wantTab);
   }
 
   function renderRecordRow(record, index) {
@@ -743,10 +744,79 @@
     });
   }
 
+  // ---------- Auxiliary table tabs ----------
+  function setAuxCount(name, count) {
+    var tabCount = document.getElementById(name + "-count");
+    if (tabCount) tabCount.textContent = String(count);
+    var panelCount = document.querySelector('[data-aux-count="' + name + '"]');
+    if (panelCount) panelCount.textContent = String(count);
+  }
+
+  function switchAuxTab(name) {
+    activeAuxTab = name === "personified" ? "personified" : "special";
+    var tabs = document.querySelectorAll("[data-aux-tab]");
+    for (var i = 0; i < tabs.length; i++) {
+      var active = tabs[i].getAttribute("data-aux-tab") === activeAuxTab;
+      tabs[i].setAttribute("aria-selected", active ? "true" : "false");
+      tabs[i].tabIndex = active ? 0 : -1;
+    }
+    var specialPanel = document.getElementById("tabpanel-special");
+    var personifiedPanel = document.getElementById("tabpanel-personified");
+    if (specialPanel) specialPanel.hidden = activeAuxTab !== "special";
+    if (personifiedPanel) personifiedPanel.hidden = activeAuxTab !== "personified";
+  }
+
+  function initAuxTabs() {
+    var saved = null;
+    try {
+      saved = localStorage.getItem(AUX_TAB_KEY);
+    } catch (_) {
+      saved = null;
+    }
+    switchAuxTab(saved === "personified" ? "personified" : DEFAULT_AUX_TAB);
+
+    var tabs = document.querySelectorAll("[data-aux-tab]");
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].addEventListener("click", function (e) {
+        var target = e.currentTarget.getAttribute("data-aux-tab");
+        switchAuxTab(target);
+        try {
+          localStorage.setItem(AUX_TAB_KEY, activeAuxTab);
+        } catch (_) {
+          // ignore storage failures
+        }
+      });
+    }
+
+    var tabBar = document.querySelector(".tab-bar");
+    if (tabBar) {
+      tabBar.addEventListener("keydown", function (e) {
+        var order = ["special", "personified"];
+        var idx = order.indexOf(activeAuxTab);
+        var next = null;
+        if (e.key === "ArrowLeft") next = order[(idx - 1 + order.length) % order.length];
+        else if (e.key === "ArrowRight") next = order[(idx + 1) % order.length];
+        else if (e.key === "Home") next = order[0];
+        else if (e.key === "End") next = order[order.length - 1];
+        if (!next) return;
+        e.preventDefault();
+        switchAuxTab(next);
+        try {
+          localStorage.setItem(AUX_TAB_KEY, activeAuxTab);
+        } catch (_) {
+          // ignore storage failures
+        }
+        var activeBtn = document.querySelector('[data-aux-tab="' + activeAuxTab + '"]');
+        if (activeBtn) activeBtn.focus();
+      });
+    }
+  }
+
   // ---------- Boot ----------
   function boot() {
     initI18n();
     initSort();
+    initAuxTabs();
 
     var groupFilter = document.getElementById("group-filter");
     if (groupFilter) {
