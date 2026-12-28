@@ -4,7 +4,7 @@ Build data/ups.json: the list of tracked Bilibili UPs.
 
 Sources:
 - data/raw/bili-<uid>.json: UPs collected via CDP (authoritative tracked set)
-- data/records-all.json, data/cardboard.json: record/best counts per UP
+- data/records-all.json, data/cardboard.json, data/personified.json: record/best counts per UP
 
 By default prints a preview; pass --write to save data/ups.json.
 """
@@ -39,7 +39,7 @@ def build(updated_at: str | None = None) -> dict:
     names: dict[str, str] = {}
     records_count: dict[str, int] = {}
     best_count: dict[str, int] = {}
-    for name in ("records-all.json", "cardboard.json"):
+    for name in ("records-all.json", "cardboard.json", "personified.json"):
         path = ROOT / "data" / name
         if not path.exists():
             continue

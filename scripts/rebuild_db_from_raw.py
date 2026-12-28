@@ -297,8 +297,9 @@ def main() -> int:
 
     old = store.load_json(store.ALL_PATH)
     old_rows = old.get("records", [])
-    if store.SPECIAL_PATH.exists():
-        old_rows = old_rows + store.load_json(store.SPECIAL_PATH).get("records", [])
+    for path in store.AUX_PATHS:
+        if path.exists():
+            old_rows = old_rows + store.load_json(path).get("records", [])
     old_bvs = {bvid_of(r.get("videoUrl")) for r in old_rows}
     missing = [r for r in old_rows if bvid_of(r.get("videoUrl")) not in seen_bvs]
     old_tracks = {r.get("track") for r in old_rows}
@@ -326,9 +327,10 @@ def main() -> int:
         return 0
 
     clean = [r["data"] for r in records]
-    normal = [r for r in clean if not store.is_special(r)]
-    special = [r for r in clean if store.is_special(r)]
-    for rows in (normal, special):
+    normal = [r for r in clean if store.category(r) == "normal"]
+    special = [r for r in clean if store.category(r) == "special"]
+    personified = [r for r in clean if store.category(r) == "personified"]
+    for rows in (normal, special, personified):
         store.mark_best(rows)
         store.sort_all(rows)
 
@@ -346,6 +348,7 @@ def main() -> int:
     best_rows = store.best_rows_of(normal)
     store.save_json(store.BEST_PATH, {"updatedAt": updated_at, "source": source, "records": best_rows})
     store.save_json(store.SPECIAL_PATH, {"updatedAt": updated_at, "source": source, "records": special})
+    store.save_json(store.PERSONIFIED_PATH, {"updatedAt": updated_at, "source": source, "records": personified})
 
     import build_ups
 
@@ -353,7 +356,8 @@ def main() -> int:
     store.save_json(build_ups.UPS_PATH, ups_data)
     print(
         f"\n[written] all={len(normal)} best={len(best_rows)} "
-        f"tracks={len({r['track'] for r in normal})} cardboard={len(special)} ups={ups_data['count']}"
+        f"tracks={len({r['track'] for r in normal})} cardboard={len(special)} "
+        f"personified={len(personified)} ups={ups_data['count']}"
     )
     return 0
 

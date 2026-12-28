@@ -68,6 +68,10 @@
       "special.title": "종이상자 차량 기록",
       "special.desc": "만우절 특수 차량으로, 일반 트랙 랭킹과 분리해 표시합니다.",
 
+      "personified.eyebrow": "PERSONIFIED",
+      "personified.title": "인간형 주법 기록",
+      "personified.desc": "인간형 주법(조작 제한) 기록을 별도로 표시하며, 일반 트랙 랭킹에는 포함하지 않습니다.",
+
       "table.index": "#",
       "table.group": "테마",
       "table.track": "트랙 이름",

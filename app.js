@@ -274,14 +274,17 @@
   var IS_UPS = PAGE === 'ups';
   var DATA_URL = IS_UPS ? 'data/ups.json' : (IS_ALL ? 'data/records-all.json' : 'data/records.json');
   var SPECIAL_DATA_URL = 'data/cardboard.json';
+  var PERSONIFIED_DATA_URL = 'data/personified.json';
   var SPECIAL_GROUP = '纸箱车';
+  var PERSONIFIED_ATTR = '拟人';
   var COLSPAN = IS_UPS ? 8 : (IS_ALL ? 10 : 9);
 
   var recordsState = {
     loading: true,
     error: null,
     data: null,
-    special: null
+    special: null,
+    personified: null
   };
 
   var selectedGroup = "";
@@ -309,31 +312,45 @@
     return !!(record && record.group === SPECIAL_GROUP);
   }
 
+  function isPersonified(record) {
+    return !!(record && String(record.setup || '').indexOf(PERSONIFIED_ATTR) !== -1);
+  }
+
+  function isSeparate(record) {
+    return isSpecial(record) || isPersonified(record);
+  }
+
   function getAllRecords() {
     var payload = recordsState.data || {};
     var list = Array.isArray(payload.records) ? payload.records : [];
     var out = [];
     for (var i = 0; i < list.length; i++) {
-      if (!isSpecial(list[i])) out.push(list[i]);
+      if (!isSeparate(list[i])) out.push(list[i]);
     }
     return out;
   }
 
-  function getSpecialRecords() {
-    var payload = recordsState.special || {};
-    var list = Array.isArray(payload.records) ? payload.records : [];
+  function auxRecords(payload) {
+    var list = Array.isArray((payload || {}).records) ? payload.records : [];
     var out = [];
     for (var i = 0; i < list.length; i++) {
       var row = list[i];
-      if (!isSpecial(row)) continue;
       if (!IS_ALL && !row.isBest) continue;
       out.push(row);
     }
     return out;
   }
 
+  function getSpecialRecords() {
+    return auxRecords(recordsState.special);
+  }
+
+  function getPersonifiedRecords() {
+    return auxRecords(recordsState.personified);
+  }
+
   function recordTags(record) {
-    if (!record || isSpecial(record)) return [];
+    if (!record || isSeparate(record)) return [];
     if (Array.isArray(record.tags) && record.tags.length) return record.tags;
     var g = record.group || record.theme;
     return g ? [g] : [];
@@ -407,12 +424,17 @@
     var specialTbody = document.getElementById("special-tbody");
     var specialCountEl = document.getElementById("special-count");
     var specialEmptyEl = document.getElementById("special-empty");
+    var personifiedPanel = document.getElementById("personified-panel");
+    var personifiedTbody = document.getElementById("personified-tbody");
+    var personifiedCountEl = document.getElementById("personified-count");
+    var personifiedEmptyEl = document.getElementById("personified-empty");
 
     if (recordsState.loading) {
       tbody.innerHTML = renderLoadingRow(COLSPAN);
       if (emptyEl) emptyEl.hidden = true;
       if (errorEl) errorEl.hidden = true;
       if (specialPanel) specialPanel.hidden = true;
+      if (personifiedPanel) personifiedPanel.hidden = true;
       return;
     }
 
@@ -422,6 +444,7 @@
       if (errorEl) errorEl.hidden = false;
       if (countEl) countEl.textContent = "0";
       if (specialPanel) specialPanel.hidden = true;
+      if (personifiedPanel) personifiedPanel.hidden = true;
       if (updatedEl) {
         updatedEl.textContent = t("meta.unknown");
         updatedEl.removeAttribute("datetime");
@@ -486,6 +509,23 @@
       }
     }
     if (specialEmptyEl) specialEmptyEl.hidden = specialRows.length !== 0;
+
+    // Separate table for 拟人 (personified-style) runs.
+    var personifiedRows = sortRecords(getPersonifiedRecords());
+    if (personifiedPanel) personifiedPanel.hidden = personifiedRows.length === 0;
+    if (personifiedCountEl) personifiedCountEl.textContent = String(personifiedRows.length);
+    if (personifiedTbody) {
+      if (personifiedRows.length === 0) {
+        personifiedTbody.innerHTML = "";
+      } else {
+        var pRows = [];
+        for (var pi = 0; pi < personifiedRows.length; pi++) {
+          pRows.push(renderRecordRow(personifiedRows[pi], pi + 1));
+        }
+        personifiedTbody.innerHTML = pRows.join("");
+      }
+    }
+    if (personifiedEmptyEl) personifiedEmptyEl.hidden = personifiedRows.length !== 0;
   }
 
   function renderRecordRow(record, index) {
@@ -647,11 +687,16 @@
         console.warn("[records] cardboard table not loaded:", err);
         return { records: [] };
       }));
+      tasks.push(fetchJson(PERSONIFIED_DATA_URL).catch(function (err) {
+        console.warn("[records] personified table not loaded:", err);
+        return { records: [] };
+      }));
     }
     return Promise.all(tasks)
       .then(function (results) {
         recordsState.data = results[0];
         recordsState.special = results[1] || null;
+        recordsState.personified = results[2] || null;
         recordsState.loading = false;
         renderCurrentPage();
       })

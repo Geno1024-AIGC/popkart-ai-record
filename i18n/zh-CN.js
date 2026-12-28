@@ -65,6 +65,10 @@
       "special.title": "纸箱车记录",
       "special.desc": "愚人节特殊车辆，单独列出，不计入常规赛道榜单。",
 
+      "personified.eyebrow": "PERSONIFIED",
+      "personified.title": "拟人记录",
+      "personified.desc": "拟人跑法（限制手速/操作）成绩单独列出，不计入常规赛道榜单。",
+
       "table.index": "#",
       "table.group": "主题",
       "table.track": "赛道名",

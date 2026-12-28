@@ -193,6 +193,46 @@
         <p class="empty-desc" data-i18n="table.emptyDesc">数据刷新后会在这里显示。</p>
       </div>
     </section>
+
+    <section class="panel panel-special" id="personified-panel" aria-labelledby="personified-title" hidden>
+      <div class="panel-header">
+        <div>
+          <p class="panel-eyebrow" data-i18n="personified.eyebrow">PERSONIFIED</p>
+          <h2 class="panel-title" id="personified-title" data-i18n="personified.title">拟人记录</h2>
+          <p class="panel-desc" data-i18n="personified.desc">拟人跑法（限制手速/操作）成绩单独列出，不计入常规赛道榜单。</p>
+        </div>
+        <div class="panel-actions">
+          <div class="panel-count">
+            <span id="personified-count" class="count-number">0</span>
+            <span class="count-label" data-i18n="leaderboard.count">条记录</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="record-table record-table-wide">
+          <thead>
+            <tr>
+              <th class="col-index" data-i18n="table.index">#</th>
+              <th class="col-group" data-i18n="table.group">主题</th>
+              <th class="col-track" data-i18n="table.track">赛道名</th>
+              <th class="col-record" data-i18n="table.recordAll">记录</th>
+              <th class="col-status" data-i18n="table.status">状态</th>
+              <th class="col-kart" data-i18n="table.kart">车型</th>
+              <th class="col-setup" data-i18n="table.setup">属性</th>
+              <th class="col-date" data-i18n="table.publishedAt">发布时间</th>
+              <th class="col-author" data-i18n="table.author">发布 UP 主</th>
+              <th class="col-link" data-i18n="table.video">视频链接</th>
+            </tr>
+          </thead>
+          <tbody id="personified-tbody"></tbody>
+        </table>
+      </div>
+      <div id="personified-empty" class="empty-block" hidden>
+        <p class="empty-title" data-i18n="table.emptyTitle">暂无记录</p>
+        <p class="empty-desc" data-i18n="table.emptyDesc">数据刷新后会在这里显示。</p>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">

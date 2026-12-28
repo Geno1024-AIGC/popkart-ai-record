@@ -8,7 +8,7 @@
 
 - 赛道记录排行榜（`index.html`）：按主题分组展示每条赛道当前最佳 AI 记录
 - 总表页面（`all.html`）：列出全部收录记录，包括已被超越的历史记录
-- 纸箱车单独成表，不与常规赛道主表混排
+- 纸箱车、拟人跑法各自单独成表，不与常规赛道主表混排
 - 发布时间精确到分（北京时间，如 `2026-12-27 15:55`）；表格默认按发布时间倒序（最新优先）排列，可切换为正序或主题 / 赛道顺序
 - 已跟踪 UP 主列表（`ups.html`）：展示被批量采集的 UP 主、UID、在库记录/最佳数、已采集视频数与最近采集时间
 - 语言切换：右上角可切换语言（当前支持简体中文；韩语已预留 i18n 接口，暂不可用）
@@ -26,9 +26,10 @@
 │   ├── zh-CN.js        # 简体中文（默认，已启用）
 │   └── ko.js           # 韩语（已预留，暂不可用）
 └── data/
-    ├── records.json     # 排行榜数据（每赛道最佳，不含纸箱车）
-    ├── records-all.json # 总表数据（含已超越记录，不含纸箱车）
+    ├── records.json     # 排行榜数据（每赛道最佳，不含纸箱车/拟人）
+    ├── records-all.json # 总表数据（含已超越记录，不含纸箱车/拟人）
     ├── cardboard.json   # 纸箱车单独表（含 isBest）
+    ├── personified.json # 拟人跑法单独表（含 isBest）
     └── ups.json         # 已跟踪 UP 主列表（由 scripts/build_ups.py 生成）
 ```
 
@@ -76,7 +77,7 @@ python3 scripts/upsert_record.py \
   --video-url https://www.bilibili.com/video/BV16D2LzjESa/
 ```
 
-按 `videoUrl` 去重，自动重算 `isBest` 并重建 `data/records.json`；纸箱车记录会自动写入 `data/cardboard.json`，不进入主表。也支持 `--json '{...}'`。
+按 `videoUrl` 去重，自动重算 `isBest` 并重建 `data/records.json`；纸箱车记录自动写入 `data/cardboard.json`，`拟人` 属性记录自动写入 `data/personified.json`，均不进入主表。也支持 `--json '{...}'`。
 
 ### 自动解析视频标题
 
@@ -101,6 +102,7 @@ python3 -m unittest scripts/test_parse_title.py
 - 自动标注 `拟人`（标题或简介含「拟人 / 类人」）、`非官方车 FXT-R（争议）`、`TAS优化` 等属性。
 - 反向赛道同时带 `反向` 与原主题两个标签（如 `反向 沙漠 旋转工地` → `["反向", "沙漠"]`），两个主题筛选都能搜到。
 - `纸箱车` 为愚人节特殊车辆，不往属性里追加额外说明，写入 `data/cardboard.json` 并在页面单独成表，不与常规赛道主表混排（该表内仍按成绩保留自己的最佳）。
+- `拟人` 跑法记录（标题或简介含「拟人 / 类人」）写入 `data/personified.json` 并在页面单独成表，不计入常规赛道榜单。
 - 解析不出时间/赛道、出现多个候选成绩时 `clean=false`，`--apply` 会拒绝写入，除非显式加 `--force`。
 - 标题里没有的信息（如属性条件）保持 `null`，页面显示 `—`；`--bv` 依赖能访问 `www.bilibili.com` 的网络环境。
 
