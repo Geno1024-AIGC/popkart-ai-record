@@ -86,8 +86,18 @@ class ParseTitleTests(unittest.TestCase):
         )
         self.assertEqual(p2.record["setup"], "拟人；无改")
 
-        p3 = pt.parse_title("[AI跑跑] 矿山曲折滑坡 1:00.06 低音炮V1无改")
-        self.assertEqual(p3.record["setup"], "无改")
+        p3 = pt.parse_title(
+            "破宰赫四秒！刀剑云中峡谷1.28.76【AI跑跑卡丁车】",
+            description="在搞拟人训练了，但是在练出成效之前还是会把非人操作的素材清掉",
+        )
+        self.assertEqual(p3.record["setup"], None)
+        self.assertNotIn("拟人", p3.record["setup"] or "")
+
+    def test_sub_minute_time(self):
+        p = pt.parse_title("只有AI敢这么贴！比萨斜塔58.28【AI跑跑卡丁车】")
+        self.assertEqual(p.record["track"], "城镇 比萨斜塔")
+        self.assertEqual(p.record["record"], "0:58.28")
+        self.assertTrue(p.clean)
 
     def test_multiple_times_flagged(self):
         p = pt.parse_title("城镇高速公路 AI 1:31.536 提升到 1:30.984 疾影迅 无改无鸟")

@@ -140,11 +140,18 @@ KART_ALIASES: dict[str, str] = {
 TIME_RE = re.compile(
     r"(?<!\d)(?P<m>\d{1,2})(?::|：|\.|分)(?P<s>\d{2})(?::|：|\.|秒)(?P<f>\d{2,3})(?!\d)"
 )
+# Sub-minute times like "58.28" -> "0:58.28"; only tried when no m:ss.xx exists.
+SHORT_TIME_RE = re.compile(
+    r"(?<![0-9:：.．分秒])(?P<s>\d{2})[.．](?P<f>\d{2,3})(?![0-9:：.．分秒])"
+)
 BV_RE = re.compile(r"(?:BV[0-9A-Za-z]{10})")
 # Reverse-layout tracks (e.g. "[反向] 森林 发夹") are their own track category,
 # not a non-standard driving direction. Strip the surrounding brackets so the
 # marker sticks to the track alias during matching.
 REVERSE_TAG_RE = re.compile(r"[\[【（(]\s*反向\s*[\]】）)]")
+# Description only counts as 拟人 when it explicitly declares this run's driving
+# style; a general mention of "拟人训练" (training in progress) is not enough.
+PERSONIFIED_DESC_RE = re.compile(r"拟人(?:跑法|驾驶|档)|类人(?:跑法|vs)", re.I)
 
 
 @dataclass
@@ -193,6 +200,10 @@ def extract_time(text: str) -> tuple[str | None, list[str]]:
     warnings: list[str] = []
     matches = list(TIME_RE.finditer(text or ""))
     if not matches:
+        short = list(SHORT_TIME_RE.finditer(text or ""))
+        if short:
+            m = short[0]
+            return f"0:{int(m.group('s')):02d}.{m.group('f')}", []
         return None, ["time_missing"]
 
     def score(m: re.Match) -> int:
@@ -272,7 +283,9 @@ def extract_kart(text: str, karts: dict[str, str]) -> tuple[str | None, list[str
 def extract_setup(text: str, kart: str | None, description: str | None = None) -> str | None:
     c = compact(text).lower()
     parts: list[str] = []
-    if any(k in compact(text + " " + (description or "")) for k in ("拟人", "类人")):
+    if any(k in compact(text) for k in ("拟人", "类人")) or (
+        description and PERSONIFIED_DESC_RE.search(compact(description))
+    ):
         parts.append("拟人")
     no_pet = any(k in c for k in ("无鸟", "无宠", "无飞宠"))
     if "无改" in c or "无改装" in c:
