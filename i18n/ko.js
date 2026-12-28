@@ -50,7 +50,7 @@
       "ups.eyebrow": "TRACKED UPs",
       "ups.title": "추적 중인 UP주 목록",
       "ups.desc": "각 UP주별 수집 영상 수와 데이터베이스 기록 수를 표시합니다.",
-      "ups.intro": "이 사이트는 아래 Bilibili UP주들의 투고를 CDP로 추적해 AI 기록 DB를 갱신합니다.",
+      "ups.intro": "이 사이트는 아래 Bilibili UP주들의 투고를 추적해 AI 기록 DB를 갱신합니다.",
       "ups.count": "명의 UP주",
       "ups.col.name": "UP주",
       "ups.col.uid": "UID",

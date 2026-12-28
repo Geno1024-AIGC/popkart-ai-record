@@ -337,7 +337,7 @@ def main() -> int:
     source = {
         "name": "Bilibili",
         "note": "数据由 AI 从 B 站公开视频整理，可能存在识别/录入错误，请以原视频为准。",
-        "method": "CDP 采集 UP 主投稿标题 + 规则解析（scripts/rebuild_db_from_raw.py）",
+        "method": "采集 UP 主投稿标题 + 规则解析（scripts/rebuild_db_from_raw.py）",
         "references": [
             f"https://space.bilibili.com/{json.loads(p.read_text(encoding='utf-8'))['uid']}"
             for p in sorted(RAW_DIR.glob("bili-*.json"))

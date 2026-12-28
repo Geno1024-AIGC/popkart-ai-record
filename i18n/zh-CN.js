@@ -51,7 +51,7 @@
       "ups.eyebrow": "TRACKED UPs",
       "ups.title": "已跟踪 UP 主列表",
       "ups.desc": "展示每位 UP 主已采集的视频数与在库记录数。",
-      "ups.intro": "本站通过 CDP 跟踪以下 B 站 UP 主的投稿，用于批量更新 AI 记录数据库。",
+      "ups.intro": "本站跟踪以下 B 站 UP 主的投稿，用于批量更新 AI 记录数据库。",
       "ups.count": "位 UP 主",
       "ups.col.name": "UP 主",
       "ups.col.uid": "UID",
