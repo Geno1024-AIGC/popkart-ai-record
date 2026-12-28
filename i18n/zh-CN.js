@@ -38,6 +38,10 @@
 
       "filter.group": "主题筛选",
       "filter.allGroups": "全部主题",
+      "filter.sort": "排序",
+      "filter.sortNewest": "发布时间（最新优先）",
+      "filter.sortOldest": "发布时间（最早优先）",
+      "filter.sortTheme": "主题 / 赛道",
 
       "all.eyebrow": "ALL RECORDS",
       "all.title": "跑跑卡丁车 AI 记录总表",

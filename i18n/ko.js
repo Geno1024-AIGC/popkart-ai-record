@@ -41,6 +41,10 @@
 
       "filter.group": "테마 필터",
       "filter.allGroups": "전체 테마",
+      "filter.sort": "정렬",
+      "filter.sortNewest": "게시 시간 (최신순)",
+      "filter.sortOldest": "게시 시간 (오래된순)",
+      "filter.sortTheme": "테마 / 트랙",
 
       "all.eyebrow": "ALL RECORDS",
       "all.title": "카트라이더 AI 기록 전체 목록",

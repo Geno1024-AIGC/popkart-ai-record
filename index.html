@@ -104,6 +104,16 @@
             <option value="" data-i18n="filter.allGroups">全部主题</option>
           </select>
         </div>
+        <label class="filter-label" for="sort-order">
+          <span data-i18n="filter.sort">排序</span>
+        </label>
+        <div class="select-wrap select-wrap-sm">
+          <select id="sort-order" class="lang-select filter-select">
+            <option value="published-desc" selected data-i18n="filter.sortNewest">发布时间（最新优先）</option>
+            <option value="published-asc" data-i18n="filter.sortOldest">发布时间（最早优先）</option>
+            <option value="theme" data-i18n="filter.sortTheme">主题 / 赛道</option>
+          </select>
+        </div>
       </div>
 
       <div class="table-wrap">

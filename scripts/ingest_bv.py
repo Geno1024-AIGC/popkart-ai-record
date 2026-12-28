@@ -57,7 +57,7 @@ def fetch_view_meta(cdp: cdp_mod.CDP, bvid: str) -> dict:
     owner = data.get("owner") or {}
     pubdate = data.get("pubdate")
     published_at = (
-        datetime.fromtimestamp(int(pubdate), timezone(timedelta(hours=8))).strftime("%Y-%m-%d")
+        datetime.fromtimestamp(int(pubdate), timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
         if pubdate
         else None
     )

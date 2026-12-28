@@ -339,8 +339,9 @@ def fetch_bili_meta(bvid: str, timeout: float = 12.0) -> dict:
             if pubdate:
                 import datetime
 
-                dt = datetime.datetime.fromtimestamp(int(pubdate))
-                meta["publishedAt"] = dt.strftime("%Y-%m-%d")
+                tz = datetime.timezone(datetime.timedelta(hours=8))
+                dt = datetime.datetime.fromtimestamp(int(pubdate), tz)
+                meta["publishedAt"] = dt.strftime("%Y-%m-%d %H:%M")
             if owner.get("name"):
                 meta["author"] = owner["name"]
             if owner.get("mid"):

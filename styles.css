@@ -432,6 +432,9 @@ table {
   font-weight: 500;
   color: var(--ink-muted);
 }
+.table-toolbar .filter-label:not(:first-child) {
+  margin-left: 8px;
+}
 .select-wrap-sm {
   min-width: 160px;
 }

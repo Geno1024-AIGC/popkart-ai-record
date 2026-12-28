@@ -83,8 +83,9 @@ def effective_group(row: dict) -> str | None:
 
 
 def date_key(v: str | None) -> int:
-    s = (v or "0000-00-00").replace("-", "")
-    return int(s) if s.isdigit() else 0
+    """Comparable YYYYMMDDHHmm key (works with both date-only and minute precision)."""
+    digits = "".join(ch for ch in (v or "") if ch.isdigit())
+    return int(digits[:12]) if len(digits) >= 8 else 0
 
 
 def load_json(path: Path) -> dict:

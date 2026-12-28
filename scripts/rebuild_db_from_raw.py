@@ -31,6 +31,7 @@ import json
 import re
 import sys
 from collections import Counter
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -172,6 +173,15 @@ def bvid_of(value: str | None) -> str:
     return m.group(0) if m else ""
 
 
+def published_at_of(v: dict) -> str | None:
+    """Minute-precision publish time (UTC+8) from the raw CDP `created` timestamp."""
+    created = v.get("created")
+    if isinstance(created, (int, float)) and created > 0:
+        tz = timezone(timedelta(hours=8))
+        return datetime.fromtimestamp(int(created), tz).strftime("%Y-%m-%d %H:%M")
+    return v.get("publishedAt")
+
+
 def load_raw() -> list[dict]:
     files = sorted(RAW_DIR.glob("bili-*.json"))
     if not files:
@@ -249,7 +259,7 @@ def parse_video(v: dict, tracks: dict, karts: dict) -> dict | None:
             "record": record_time,
             "kart": kart,
             "setup": setup,
-            "publishedAt": v.get("publishedAt"),
+            "publishedAt": published_at_of(v),
             "author": v.get("author"),
             "authorUrl": v.get("authorUrl"),
             "videoUrl": v.get("url") or f"https://www.bilibili.com/video/{bvid}/",
@@ -320,8 +330,6 @@ def main() -> int:
     for rows in (normal, special):
         store.mark_best(rows)
         store.sort_all(rows)
-
-    from datetime import datetime, timedelta, timezone
 
     source = {
         "name": "Bilibili",

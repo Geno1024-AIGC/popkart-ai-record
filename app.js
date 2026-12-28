@@ -18,6 +18,8 @@
 
   var DEFAULT_LOCALE = "zh-CN";
   var STORAGE_KEY = "popkart-ai-records.locale";
+  var SORT_KEY = "popkart-ai-records.sort";
+  var DEFAULT_SORT = "published-desc";
 
   // ---------- i18n ----------
   window.I18N = window.I18N || {};
@@ -204,6 +206,25 @@
     }
   }
 
+  function formatPublishedAt(value) {
+    if (!value) return "—";
+    var s = String(value);
+    // Publish times are stored as Beijing time "YYYY-MM-DD HH:mm"; show verbatim
+    // so the displayed minute does not shift with the viewer's browser timezone.
+    if (/^\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2})?$/.test(s)) return s.replace("T", " ");
+    var d = new Date(s);
+    if (isNaN(d.getTime())) return s;
+    var lang = currentLocale === "ko" ? "ko-KR" : "zh-CN";
+    try {
+      return new Intl.DateTimeFormat(lang, {
+        year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", hour12: false
+      }).format(d);
+    } catch (_) {
+      return s;
+    }
+  }
+
   function splitDateTime(isoString) {
     if (!isoString) return { date: "—", time: "" };
     var d = new Date(isoString);
@@ -264,6 +285,25 @@
   };
 
   var selectedGroup = "";
+  var sortOrder = DEFAULT_SORT;
+
+  function publishKey(record) {
+    var m = String((record && record.publishedAt) || "").match(
+      /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?/
+    );
+    return m ? Number(m[1] + m[2] + m[3] + (m[4] || "00") + (m[5] || "00")) : 0;
+  }
+
+  function sortRecords(rows) {
+    var out = rows.slice();
+    if (sortOrder === "published-desc") {
+      out.sort(function (a, b) { return publishKey(b) - publishKey(a); });
+    } else if (sortOrder === "published-asc") {
+      out.sort(function (a, b) { return publishKey(a) - publishKey(b); });
+    }
+    // "theme": keep the canonical theme/track order from the data files.
+    return out;
+  }
 
   function isSpecial(record) {
     return !!(record && record.group === SPECIAL_GROUP);
@@ -392,6 +432,7 @@
         if (records[fi] && records[fi].group === selectedGroup) filtered.push(records[fi]);
       }
     }
+    filtered = sortRecords(filtered);
 
     // Update meta
     if (countEl) countEl.textContent = String(filtered.length);
@@ -420,7 +461,7 @@
     }
 
     // Separate table for April Fool's cardboard kart (never in the main table).
-    var specialRows = getSpecialRecords();
+    var specialRows = sortRecords(getSpecialRecords());
     if (specialPanel) specialPanel.hidden = specialRows.length === 0;
     if (specialCountEl) specialCountEl.textContent = String(specialRows.length);
     if (specialTbody) {
@@ -443,7 +484,7 @@
     var best = escapeHtml(record.record || record.bestRecord || "—");
     var kart = escapeHtml(record.kart || record.car || "");
     var setup = escapeHtml(record.setup || record.modification || "");
-    var publishedAt = escapeHtml(formatDate(record.publishedAt || ""));
+    var publishedAt = escapeHtml(formatPublishedAt(record.publishedAt || ""));
     var authorName = escapeHtml(record.author || "—");
     var authorUrl = normalizeBiliUrl(record.authorUrl || record.author_url || "");
     var videoUrl = normalizeBiliUrl(record.videoUrl || record.video_url || "");
@@ -617,9 +658,36 @@
   };
   window.I18N.setLocale = setLocale;
 
+  // ---------- Sort ----------
+  function initSort() {
+    var saved = null;
+    try {
+      saved = localStorage.getItem(SORT_KEY);
+    } catch (_) {
+      saved = null;
+    }
+    sortOrder = ["published-desc", "published-asc", "theme"].indexOf(saved) !== -1
+      ? saved
+      : DEFAULT_SORT;
+
+    var select = document.getElementById("sort-order");
+    if (!select) return;
+    select.value = sortOrder;
+    select.addEventListener("change", function (e) {
+      sortOrder = e.target.value || DEFAULT_SORT;
+      try {
+        localStorage.setItem(SORT_KEY, sortOrder);
+      } catch (_) {
+        // ignore storage failures
+      }
+      renderRecords();
+    });
+  }
+
   // ---------- Boot ----------
   function boot() {
     initI18n();
+    initSort();
 
     var groupFilter = document.getElementById("group-filter");
     if (groupFilter) {
