@@ -674,6 +674,30 @@
     {
       "group": "城镇",
       "track": "城镇 高速公路",
+      "record": "1:26.512",
+      "kart": "低音炮 V1",
+      "setup": "无改、无飞宠",
+      "publishedAt": "2026-12-29 07:00",
+      "author": "温哥华跑跑卡丁车之神",
+      "authorUrl": "https://space.bilibili.com/3747604112346793",
+      "videoUrl": "https://www.bilibili.com/video/BV1BY2AzgEzo/",
+      "isBest": false
+    },
+    {
+      "group": "城镇",
+      "track": "城镇 高速公路",
+      "record": "1:27.216",
+      "kart": "低音炮 V1",
+      "setup": "无改、无飞宠",
+      "publishedAt": "2026-12-28 08:09",
+      "author": "温哥华跑跑卡丁车之神",
+      "authorUrl": "https://space.bilibili.com/3747604112346793",
+      "videoUrl": "https://www.bilibili.com/video/BV1A72HzPE3g/",
+      "isBest": false
+    },
+    {
+      "group": "城镇",
+      "track": "城镇 高速公路",
       "record": "1:27.84",
       "kart": "等离子 FXT-R",
       "setup": "非官方车 FXT-R（争议）",

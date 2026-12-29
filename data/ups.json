@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-29T04:38:24+08:00",
-  "count": 27,
+  "updatedAt": "2026-12-29T10:34:51+08:00",
+  "count": 29,
   "ups": [
     {
       "uid": "521467",
@@ -165,6 +165,15 @@
       "fetchedAt": "2026-12-29T00:37:06+08:00"
     },
     {
+      "uid": "3747604112346793",
+      "name": "温哥华跑跑卡丁车之神",
+      "authorUrl": "https://space.bilibili.com/3747604112346793",
+      "recordCount": 2,
+      "bestCount": 0,
+      "collectedCount": 2,
+      "fetchedAt": "2026-12-29T10:32:41+08:00"
+    },
+    {
       "uid": "3546757591992554",
       "name": "CK车队官方账号",
       "authorUrl": "https://space.bilibili.com/3546757591992554",
@@ -244,6 +253,15 @@
       "bestCount": 0,
       "collectedCount": 3,
       "fetchedAt": "2026-12-29T00:39:21+08:00"
+    },
+    {
+      "uid": "176058304",
+      "name": "半时方糖",
+      "authorUrl": "https://space.bilibili.com/176058304",
+      "recordCount": 0,
+      "bestCount": 0,
+      "collectedCount": 1,
+      "fetchedAt": "2026-12-29T10:34:51+08:00"
     }
   ]
 }
