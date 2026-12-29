@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T11:57:56+08:00",
+  "updatedAt": "2026-12-29T21:03:53+08:00",
   "source": {
     "name": "Bilibili",
     "note": "数据由 AI 从 B 站公开视频整理，可能存在识别/录入错误，请以原视频为准。",
@@ -26,6 +26,7 @@
       "https://space.bilibili.com/452128900",
       "https://space.bilibili.com/472266312",
       "https://space.bilibili.com/5097671",
+      "https://space.bilibili.com/518375910",
       "https://space.bilibili.com/521467",
       "https://space.bilibili.com/567282975",
       "https://space.bilibili.com/63647654",
@@ -50,6 +51,17 @@
     },
     {
       "group": "龙行华夏",
+      "track": "龙行华夏 龙之遗迹",
+      "record": "1:30.96",
+      "kart": null,
+      "setup": null,
+      "publishedAt": "2026-12-29 15:33",
+      "author": "丷狮摆大烂丶",
+      "authorUrl": "https://space.bilibili.com/518375910",
+      "videoUrl": "https://www.bilibili.com/video/BV1Kr2KzaEWy/"
+    },
+    {
+      "group": "龙行华夏",
       "track": "龙行华夏 日光城",
       "record": "1:32.68",
       "kart": "低音炮 V1",
@@ -61,6 +73,17 @@
     },
     {
       "group": "龙行华夏",
+      "track": "龙行华夏 天门山奇观之旅",
+      "record": "1:18.92",
+      "kart": null,
+      "setup": null,
+      "publishedAt": "2026-12-28 14:44",
+      "author": "丷狮摆大烂丶",
+      "authorUrl": "https://space.bilibili.com/518375910",
+      "videoUrl": "https://www.bilibili.com/video/BV1xu1fz3Erb/"
+    },
+    {
+      "group": "龙行华夏",
       "track": "龙行华夏 武当山道之韵",
       "record": "1:23.52",
       "kart": "黄金风翼 V1",
@@ -69,17 +92,6 @@
       "author": "x5427876",
       "authorUrl": "https://space.bilibili.com/567282975",
       "videoUrl": "https://www.bilibili.com/video/BV1g8UUzoENu/"
-    },
-    {
-      "group": "龙行华夏",
-      "track": "龙行华夏 龙之遗迹",
-      "record": "1:30.96",
-      "kart": null,
-      "setup": null,
-      "publishedAt": "2026-12-20 19:26",
-      "author": "云霄9653",
-      "authorUrl": "https://space.bilibili.com/217098121",
-      "videoUrl": "https://www.bilibili.com/video/BV1wZUpzkEuz/"
     },
     {
       "group": "龙行华夏",
@@ -102,17 +114,6 @@
       "author": "Black·Lotus.",
       "authorUrl": "https://space.bilibili.com/521467",
       "videoUrl": "https://www.bilibili.com/video/BV1AeC1zfESY/"
-    },
-    {
-      "group": "龙行华夏",
-      "track": "龙行华夏 天门山奇观之旅",
-      "record": "1:21.24",
-      "kart": "光明骑士 迅",
-      "setup": "AI 无撞",
-      "publishedAt": "2026-12-13 19:39",
-      "author": "TGG总冠军低调",
-      "authorUrl": "https://space.bilibili.com/93723755",
-      "videoUrl": "https://www.bilibili.com/video/BV1hkC2zGEzS/"
     },
     {
       "group": "童话世界",
