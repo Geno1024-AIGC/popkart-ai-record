@@ -144,6 +144,8 @@ TIME_RE = re.compile(
 SHORT_TIME_RE = re.compile(
     r"(?<![0-9:：.．分秒])(?P<s>\d{2})[.．](?P<f>\d{2,3})(?![0-9:：.．分秒])"
 )
+# Sub-minute Chinese form like "40秒368" -> "0:40.368".
+SHORT_SEC_RE = re.compile(r"(?<![0-9:：.．分])(?P<s>\d{1,2})秒(?P<f>\d{2,3})(?!\d)")
 BV_RE = re.compile(r"(?:BV[0-9A-Za-z]{10})")
 # Reverse-layout tracks (e.g. "[反向] 森林 发夹") are their own track category,
 # not a non-standard driving direction. Strip the surrounding brackets so the
@@ -169,9 +171,29 @@ class Parsed:
         return {"title": self.title, "record": self.record, "warnings": self.warnings, "clean": self.clean}
 
 
+# Traditional characters seen in titles (mostly Taiwan/HK uploads) mapped to the
+# simplified forms used by canonical track / kart names.
+TRAD_TO_SIMP = str.maketrans({
+    "濱": "滨", "賽": "赛", "風": "风", "盜": "盗", "寶": "宝", "宮": "宫",
+    "峽": "峡", "絕": "绝", "鎮": "镇", "萬": "万", "長": "长", "橋": "桥",
+    "煉": "炼", "廠": "厂", "礦": "矿", "採": "采", "徑": "径", "傳": "传",
+    "帶": "带", "發": "发", "夾": "夹", "嶇": "岖", "懸": "悬", "樹": "树",
+    "場": "场", "轉": "转", "彎": "弯", "區": "区", "陰": "阴", "龍": "龙",
+    "華": "华", "當": "当", "韻": "韵", "頭": "头", "飆": "飙", "門": "门",
+    "觀": "观", "遺": "遗", "跡": "迹", "話": "话", "淵": "渊", "線": "线",
+    "環": "环", "遊": "游", "黃": "黄", "標": "标", "奧": "奥", "羅": "罗",
+    "紀": "纪", "島": "岛", "險": "险", "獅": "狮", "戰": "战", "鈴": "铃",
+    "靈": "灵", "劍": "剑", "雲": "云", "騎": "骑", "離": "离", "砲": "炮",
+    "誅": "诛", "訊": "讯", "殘": "残", "鑽": "钻", "飛": "飞", "車": "车",
+    "搖": "摇", "馬": "马", "俠": "侠", "紙": "纸", "無": "无", "寵": "宠",
+    "裝": "装", "擬": "拟", "類": "类", "練": "练", "習": "习", "簽": "签",
+    "隊": "队", "級": "级", "軌": "轨", "燈": "灯",
+})
+
+
 def compact(text: str) -> str:
-    """NFKC normalize, unify separators and drop whitespace for substring matching."""
-    s = unicodedata.normalize("NFKC", text or "")
+    """NFKC normalize, fold traditional variants, unify separators and drop whitespace."""
+    s = unicodedata.normalize("NFKC", text or "").translate(TRAD_TO_SIMP)
     s = s.replace("：", ":").replace("．", ".").replace("。", ".")
     return re.sub(r"\s+", "", s)
 
@@ -203,6 +225,10 @@ def extract_time(text: str) -> tuple[str | None, list[str]]:
         short = list(SHORT_TIME_RE.finditer(text or ""))
         if short:
             m = short[0]
+            return f"0:{int(m.group('s')):02d}.{m.group('f')}", []
+        short_sec = list(SHORT_SEC_RE.finditer(text or ""))
+        if short_sec:
+            m = short_sec[0]
             return f"0:{int(m.group('s')):02d}.{m.group('f')}", []
         return None, ["time_missing"]
 

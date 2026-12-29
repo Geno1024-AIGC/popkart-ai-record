@@ -99,6 +99,19 @@ class ParseTitleTests(unittest.TestCase):
         self.assertEqual(p.record["record"], "0:58.28")
         self.assertTrue(p.clean)
 
+    def test_chinese_seconds_and_traditional_track(self):
+        p = pt.parse_title("跑跑卡丁车AI 濱海大道賽道9 低音炮 40秒368_4K")
+        self.assertEqual(p.record["track"], "滨海大道 赛道9")
+        self.assertEqual(p.record["record"], "0:40.368")
+        self.assertEqual(p.record["kart"], "低音炮 V1")
+        self.assertTrue(p.clean)
+
+        p2 = pt.parse_title("赛道9纸箱车：从零训练Ai2小时训练跑出44秒64！全程拖飘")
+        self.assertEqual(p2.record["track"], "滨海大道 赛道9")
+        self.assertEqual(p2.record["record"], "0:44.64")
+        self.assertEqual(p2.record["group"], "纸箱车")
+        self.assertTrue(p2.clean)
+
     def test_multiple_times_flagged(self):
         p = pt.parse_title("城镇高速公路 AI 1:31.536 提升到 1:30.984 疾影迅 无改无鸟")
         self.assertIn("time_ambiguous", p.warnings)
