@@ -344,6 +344,15 @@
     return !!(record && String(record.setup || '').indexOf(PERSONIFIED_ATTR) !== -1);
   }
 
+  // Non-official karts (e.g. 等离子 FXT-R) are listed but never take part in
+  // best/supersession counting.
+  function isUnofficial(record) {
+    if (!record) return false;
+    var kart = String(record.kart || '').toUpperCase();
+    var setup = String(record.setup || '');
+    return kart.indexOf('FXT') !== -1 || setup.indexOf('非官方车') !== -1;
+  }
+
   function isSeparate(record) {
     return isSpecial(record) || isPersonified(record);
   }
@@ -366,6 +375,7 @@
     var map = {};
     for (var i = 0; i < rows.length; i++) {
       var track = rows[i].track;
+      if (isUnofficial(rows[i])) continue;
       var cls = recordClass(rows[i]);
       var ms = toMs(rows[i].record);
       if (!track || !isFinite(ms)) continue;
@@ -690,7 +700,14 @@
       videoCell = '<span class="video-missing">' + escapeHtml(t("video.missing")) + "</span>";
     }
 
-    var kartCell = kart ? '<span class="kart-name">' + kart + "</span>" : '<span class="na">—</span>';
+    var unofficial = isUnofficial(record);
+    var kartCell = kart
+      ? '<span class="kart-name">' + kart + "</span>" +
+        (unofficial && IS_ALL
+          ? ' <span class="kart-flag" title="' + escapeHtml(t("status.unofficialHint")) + '">' +
+            escapeHtml(t("status.unofficial")) + "</span>"
+          : "")
+      : '<span class="na">—</span>';
     var setupCell = setup ? '<span class="setup-text">' + setup + "</span>" : '<span class="na">—</span>';
     var groupCell = tags.length
       ? tags.map(function (g) { return '<span class="group-tag">' + escapeHtml(localizedGroup(g)) + "</span>"; }).join(" ")
@@ -699,10 +716,14 @@
     var statusCell = "";
     if (IS_ALL) {
       var isBest = !!record.isBest;
-      var statusHtml = isBest
-        ? '<span class="status-badge status-best">' + escapeHtml(t("status.best")) + "</span>"
-        : '<span class="status-badge status-past">' + escapeHtml(t("status.superseded")) + "</span>";
-      if (isBest && fastest) {
+      var statusHtml = unofficial
+        ? '<span class="status-badge status-unofficial" title="' +
+          escapeHtml(t("status.unofficialHint")) + '">' +
+          escapeHtml(t("status.unofficial")) + "</span>"
+        : isBest
+          ? '<span class="status-badge status-best">' + escapeHtml(t("status.best")) + "</span>"
+          : '<span class="status-badge status-past">' + escapeHtml(t("status.superseded")) + "</span>";
+      if (!unofficial && isBest && fastest) {
         var ownClass = recordClass(record);
         var trackFastest = fastest[record.track] || {};
         var ms = toMs(record.record);

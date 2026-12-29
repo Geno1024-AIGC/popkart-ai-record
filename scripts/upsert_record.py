@@ -21,7 +21,8 @@ Examples:
 
 Notes:
 - Dedup key is videoUrl (normalized, trailing slash ignored).
-- isBest is recomputed per (group, track) by fastest record time.
+- isBest is recomputed per (group, track) by fastest official record time;
+  non-official karts (e.g. 等离子 FXT-R) never occupy best/supersession.
 - data/records.json is rebuilt from best normal records.
 - 纸箱车 records are kept separately in data/cardboard.json; 拟人 records in data/personified.json.
 """
@@ -154,6 +155,13 @@ def is_personified(row: dict) -> bool:
     return PERSONIFIED_ATTR in (row.get("setup") or "")
 
 
+def is_unofficial(row: dict) -> bool:
+    """Non-official karts (e.g. FXT-R) are shown but do not occupy best/supersession."""
+    kart = (row.get("kart") or "").upper()
+    setup = row.get("setup") or ""
+    return "FXT-R" in kart or "FXT" in kart or "非官方车" in setup
+
+
 def category(row: dict) -> str:
     if is_special(row):
         return "special"
@@ -166,7 +174,7 @@ def mark_best(rows: list[dict]) -> None:
     best: dict[tuple[str | None, str | None], int] = {}
     for row in rows:
         track = row.get("track")
-        if not track:
+        if not track or is_unofficial(row):
             continue
         key = (effective_group(row), track)
         ms = to_ms(row.get("record"))
@@ -174,7 +182,11 @@ def mark_best(rows: list[dict]) -> None:
             best[key] = ms
     for row in rows:
         key = (effective_group(row), row.get("track"))
-        row["isBest"] = key in best and to_ms(row.get("record")) == best[key]
+        row["isBest"] = (
+            (not is_unofficial(row))
+            and key in best
+            and to_ms(row.get("record")) == best[key]
+        )
 
 
 def sort_all(rows: list[dict]) -> None:

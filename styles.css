@@ -61,6 +61,9 @@
   --status-past-ink: #7a7f87;
   --status-past-bg: #f5f6f8;
   --status-past-border: #e5e7eb;
+  --status-unofficial-ink: #a0641b;
+  --status-unofficial-bg: #fff6e6;
+  --status-unofficial-border: #f2d9ac;
   --na-ink: #b0bac5;
   --time-ink: #1f6f66;
   --time-bg: #eef8f6;
@@ -238,6 +241,9 @@ table {
   --status-past-ink: #9aa8b6;
   --status-past-bg: #232d38;
   --status-past-border: #313e4b;
+  --status-unofficial-ink: #f0bd72;
+  --status-unofficial-bg: #382b18;
+  --status-unofficial-border: #634a28;
   --na-ink: #6d7e90;
   --time-ink: #78e3d2;
   --time-bg: #143632;
@@ -820,6 +826,22 @@ table {
   color: var(--status-past-ink);
   background: var(--status-past-bg);
   border: 1px solid var(--status-past-border);
+}
+.status-unofficial {
+  color: var(--status-unofficial-ink);
+  background: var(--status-unofficial-bg);
+  border: 1px solid var(--status-unofficial-border);
+}
+.kart-flag {
+  display: inline-block;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 999px;
+  color: var(--status-unofficial-ink);
+  background: var(--status-unofficial-bg);
+  border: 1px solid var(--status-unofficial-border);
+  white-space: nowrap;
 }
 .status-note {
   display: inline-block;

@@ -110,6 +110,8 @@
 
       "status.best": "当前最佳",
       "status.superseded": "已超越",
+      "status.unofficial": "非官方车",
+      "status.unofficialHint": "非官方车FXT-R（争议），不计入当前最佳与超越",
       "status.fasterHint": "另有更快的该类别成绩，但不计入同类超越",
 
       "video.open": "观看视频",

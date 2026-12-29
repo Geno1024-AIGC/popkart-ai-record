@@ -109,6 +109,8 @@
 
       "status.best": "현재 최고",
       "status.superseded": "경신됨",
+      "status.unofficial": "비공식 차량",
+      "status.unofficialHint": "비공식 차량 FXT-R(논란)으로 현재 최고 및 경신 집계에서 제외됨",
       "status.fasterHint": "해당 분류의 더 빠른 기록이 있으나 같은 분류 경신으로 계산되지 않음",
 
       "video.open": "영상 보기",
