@@ -193,24 +193,34 @@
       .replace(/'/g, "&#39;");
   }
 
+  // All timestamps are Beijing time (UTC+8); render them as "YYYY-MM-DD HH:mm"
+  // regardless of the viewer's browser timezone or locale.
+  function beijingParts(d) {
+    var parts = {};
+    new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Shanghai",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23"
+    }).formatToParts(d).forEach(function (p) { parts[p.type] = p.value; });
+    return parts;
+  }
+
   function formatDateTime(isoString) {
     if (!isoString) return t("meta.unknown", "—");
-    var d = new Date(isoString);
-    if (isNaN(d.getTime())) {
-      // Maybe it's a plain date like YYYY-MM-DD; show as-is.
-      return String(isoString);
-    }
-    var lang = currentLocale === "ko" ? "ko-KR" : "zh-CN";
+    var s = String(isoString);
+    var m = s.match(/^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2})/);
+    if (m) return m[1] + " " + m[2];
+    var d = new Date(s);
+    if (isNaN(d.getTime())) return s;
     try {
-      return new Intl.DateTimeFormat(lang, {
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-        hour: "2-digit",
-        minute: "2-digit"
-      }).format(d);
+      var p = beijingParts(d);
+      return p.year + "-" + p.month + "-" + p.day + " " + p.hour + ":" + p.minute;
     } catch (_) {
-      return d.toLocaleString();
+      return s;
     }
   }
 
@@ -220,13 +230,9 @@
     if (/^\d{4}-\d{2}-\d{2}$/.test(isoString)) return isoString;
     var d = new Date(isoString);
     if (isNaN(d.getTime())) return String(isoString);
-    var lang = currentLocale === "ko" ? "ko-KR" : "zh-CN";
     try {
-      return new Intl.DateTimeFormat(lang, {
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit"
-      }).format(d);
+      var p = beijingParts(d);
+      return p.year + "-" + p.month + "-" + p.day;
     } catch (_) {
       return isoString;
     }

@@ -160,7 +160,7 @@ python3 scripts/hourly_discover.py                    # 预览（不写入）
 python3 scripts/hourly_discover.py --write --push      # 入库并推送（定时任务使用）
 ```
 
-- 定时任务每小时运行一次（`--max-pages 2 --lookback-hours 6`），只处理近 6 小时内新发布且未在库中的 AI 成绩。
+- 定时任务每小时运行一次（`--max-pages 2 --lookback-hours 6`），只处理近 6 小时内新发布且未在库中的 AI 成绩；即使没有新成绩也会刷新 `updatedAt` 并推送，页面「数据更新于」显示北京时间 `YYYY-MM-DD HH:mm`（韩语界面标注「베이징 시간」）。
 
 ### 已跟踪 UP 主列表（`data/ups.json`）
 

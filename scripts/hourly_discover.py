@@ -190,7 +190,11 @@ def commit_and_push(count: int) -> None:
         log("[git] no data changes")
         return
     git("add", "--", "data/")
-    msg = f"[Data] Hourly discovery: {count} new record{'s' if count != 1 else ''}"
+    msg = (
+        f"[Data] Hourly discovery: {count} new record{'s' if count != 1 else ''}"
+        if count
+        else "[Data] Hourly discovery check: no new records"
+    )
     git("commit", "-m", msg)
     log(f"[git] committed: {msg}")
     git("push", "origin", "master")
@@ -227,9 +231,8 @@ def main() -> int:
                     args.min_delay, args.max_delay, cutoff)
     log(f"[discover] {len(hits)} clean new record candidate(s)")
 
-    if not hits or not args.write:
-        if not args.write:
-            log("[dry-run] pass --write to apply")
+    if not args.write:
+        log("[dry-run] pass --write to apply")
         return 0
 
     fetched_at = datetime.now(timezone(timedelta(hours=8))).isoformat(timespec="seconds")
@@ -251,6 +254,8 @@ def main() -> int:
         collect_new_ups(cdp_args, {uid: by_uid[uid] for uid in new_uids},
                         args.up_max_pages, args.min_delay, args.max_delay)
 
+    # Always refresh updatedAt in the DB files, even with 0 new records, so the
+    # site's "数据更新于" reflects the latest hourly check.
     subprocess.run([sys.executable, str(ROOT / "scripts" / "rebuild_db_from_raw.py"), "--write"],
                    cwd=ROOT, check=True)
     if args.push:
