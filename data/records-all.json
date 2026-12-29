@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T11:07:02+08:00",
+  "updatedAt": "2026-12-29T11:57:56+08:00",
   "source": {
     "name": "Bilibili",
     "note": "数据由 AI 从 B 站公开视频整理，可能存在识别/录入错误，请以原视频为准。",
@@ -671,7 +671,7 @@
       "author": "CaptainYolo",
       "authorUrl": "https://space.bilibili.com/10574035",
       "videoUrl": "https://www.bilibili.com/video/BV1Y5STzSEyu/",
-      "isBest": true
+      "isBest": false
     },
     {
       "group": "城镇",
@@ -695,7 +695,7 @@
       "author": "温哥华跑跑卡丁车之神",
       "authorUrl": "https://space.bilibili.com/3747604112346793",
       "videoUrl": "https://www.bilibili.com/video/BV1BY2AzgEzo/",
-      "isBest": false
+      "isBest": true
     },
     {
       "group": "城镇",

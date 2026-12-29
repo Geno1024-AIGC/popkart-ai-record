@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T11:07:02+08:00",
+  "updatedAt": "2026-12-29T11:57:56+08:00",
   "count": 29,
   "ups": [
     {
@@ -178,7 +178,7 @@
       "name": "温哥华跑跑卡丁车之神",
       "authorUrl": "https://space.bilibili.com/3747604112346793",
       "recordCount": 2,
-      "bestCount": 0,
+      "bestCount": 1,
       "collectedCount": 2,
       "fetchedAt": "2026-12-29T10:32:41+08:00"
     },
@@ -223,7 +223,7 @@
       "name": "CaptainYolo",
       "authorUrl": "https://space.bilibili.com/10574035",
       "recordCount": 1,
-      "bestCount": 1,
+      "bestCount": 0,
       "collectedCount": 1,
       "fetchedAt": "2026-12-29T00:38:44+08:00"
     },

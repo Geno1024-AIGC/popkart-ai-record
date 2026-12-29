@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T11:07:02+08:00",
+  "updatedAt": "2026-12-29T11:57:56+08:00",
   "source": {
     "name": "Bilibili",
     "note": "数据由 AI 从 B 站公开视频整理，可能存在识别/录入错误，请以原视频为准。",
@@ -315,13 +315,13 @@
     {
       "group": "城镇",
       "track": "城镇 高速公路",
-      "record": "1:24.992",
-      "kart": "等离子 FXT-R",
-      "setup": "无改；TAS优化；非官方车 FXT-R（争议）",
-      "publishedAt": "2026-12-25 17:09",
-      "author": "CaptainYolo",
-      "authorUrl": "https://space.bilibili.com/10574035",
-      "videoUrl": "https://www.bilibili.com/video/BV1Y5STzSEyu/"
+      "record": "1:26.512",
+      "kart": "低音炮 V1",
+      "setup": "无改、无飞宠",
+      "publishedAt": "2026-12-29 07:00",
+      "author": "温哥华跑跑卡丁车之神",
+      "authorUrl": "https://space.bilibili.com/3747604112346793",
+      "videoUrl": "https://www.bilibili.com/video/BV1BY2AzgEzo/"
     },
     {
       "group": "城镇",
