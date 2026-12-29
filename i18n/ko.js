@@ -42,6 +42,8 @@
 
       "filter.group": "테마 필터",
       "filter.allGroups": "전체 테마",
+      "filter.track": "트랙 필터",
+      "filter.allTracks": "전체 트랙",
       "filter.sort": "정렬",
       "filter.sortNewest": "게시 시간 (최신순)",
       "filter.sortOldest": "게시 시간 (오래된순)",

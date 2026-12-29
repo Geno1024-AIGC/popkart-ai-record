@@ -314,6 +314,7 @@
   };
 
   var selectedGroup = "";
+  var selectedTrack = "";
   var sortOrder = DEFAULT_SORT;
   var activeTab = DEFAULT_TAB;
 
@@ -472,6 +473,44 @@
     }
   }
 
+  function syncTrackFilter(records) {
+    var select = document.getElementById("track-filter");
+    if (!select) return;
+
+    var seen = {};
+    var tracks = [];
+    for (var i = 0; i < records.length; i++) {
+      var track = records[i].track;
+      if (!track || seen[track]) continue;
+      seen[track] = true;
+      tracks.push(track);
+    }
+
+    select.innerHTML = "";
+    var allOpt = document.createElement("option");
+    allOpt.value = "";
+    allOpt.textContent = t("filter.allTracks");
+    allOpt.setAttribute("data-i18n", "filter.allTracks");
+    select.appendChild(allOpt);
+
+    for (var j = 0; j < tracks.length; j++) {
+      var info = localizedTrack(tracks[j]);
+      var opt = document.createElement("option");
+      opt.value = tracks[j];
+      opt.textContent = info.isOriginal
+        ? info.text + " (" + t("track.originalName") + ")"
+        : info.text;
+      select.appendChild(opt);
+    }
+
+    if (selectedTrack && seen[selectedTrack]) {
+      select.value = selectedTrack;
+    } else {
+      selectedTrack = "";
+      select.value = "";
+    }
+  }
+
   function renderLoadingRow(colspan) {
     return (
       '<tr class="loading-row"><td colspan="' + colspan + '">' +
@@ -525,6 +564,17 @@
       for (var fi = 0; fi < records.length; fi++) {
         if (recordTags(records[fi]).indexOf(selectedGroup) !== -1) filtered.push(records[fi]);
       }
+    }
+
+    // Track options follow the selected theme; selecting a theme clears an
+    // incompatible track choice.
+    syncTrackFilter(filtered);
+    if (selectedTrack) {
+      var byTrack = [];
+      for (var ti = 0; ti < filtered.length; ti++) {
+        if (filtered[ti].track === selectedTrack) byTrack.push(filtered[ti]);
+      }
+      filtered = byTrack;
     }
     filtered = sortRecords(filtered);
 
@@ -979,6 +1029,14 @@
     if (groupFilter) {
       groupFilter.addEventListener("change", function (e) {
         selectedGroup = e.target.value || "";
+        renderRecords();
+      });
+    }
+
+    var trackFilter = document.getElementById("track-filter");
+    if (trackFilter) {
+      trackFilter.addEventListener("change", function (e) {
+        selectedTrack = e.target.value || "";
         renderRecords();
       });
     }

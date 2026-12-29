@@ -43,6 +43,8 @@
 
       "filter.group": "主题筛选",
       "filter.allGroups": "全部主题",
+      "filter.track": "赛道筛选",
+      "filter.allTracks": "全部赛道",
       "filter.sort": "排序",
       "filter.sortNewest": "发布时间（最新优先）",
       "filter.sortOldest": "发布时间（最早优先）",

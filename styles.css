@@ -691,6 +691,9 @@ table {
 .select-wrap-sm {
   min-width: 160px;
 }
+.track-filter-wrap {
+  min-width: 200px;
+}
 .filter-select {
   padding: 8px 36px 8px 12px;
   font-size: 13px;
