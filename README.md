@@ -151,6 +151,17 @@ python3 scripts/ingest_bv.py --bv BV1abCJzTEqc --apply --batch --batch-apply
 - 「倒跑」特技与人类练习系列会自动排除；「反向」是独立赛道类别（`反向 <赛道>`，正常收录），纸箱车（本身靠倒跑）与「滑滑卡丁车」这种 UP 自嘲标题前缀也不受影响。
 - `--batch` 采到新 UP 的历史后会自动刷新 `data/ups.json`，新 UP 即出现在「已跟踪 UP 主列表」中。
 
+### 每小时全站发现（`scripts/hourly_discover.py`）
+
+按发布时间搜索全站「跑跑卡丁车 AI / 跑跑卡丁车AI / AI 记录 / 拟人 / 纸箱车」等关键词，沿用现行 AI 成绩解析与排除规则，把新成绩写入对应 `data/raw/bili-<uid>.json`（新 UP 自动批量采集投稿历史），重建 DB 并自动提交推送；默认仅预览：
+
+```bash
+python3 scripts/hourly_discover.py                    # 预览（不写入）
+python3 scripts/hourly_discover.py --write --push      # 入库并推送（定时任务使用）
+```
+
+- 定时任务每小时运行一次（`--max-pages 2 --lookback-hours 6`），只处理近 6 小时内新发布且未在库中的 AI 成绩。
+
 ### 已跟踪 UP 主列表（`data/ups.json`）
 
 `scripts/build_ups.py` 从 `data/raw/bili-<uid>.json` 与 DB 文件汇总 UP 主名单、收录记录数、最佳记录数、已采集视频数与最近采集时间；`rebuild_db_from_raw.py --write` 和 `ingest_bv.py --batch` 也会自动刷新它：
