@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-30T03:07:07+08:00",
-  "count": 30,
+  "updatedAt": "2026-12-30T04:07:15+08:00",
+  "count": 31,
   "ups": [
     {
       "uid": "521467",
@@ -52,7 +52,7 @@
       "name": "whoiszero_",
       "authorUrl": "https://space.bilibili.com/19971959",
       "recordCount": 9,
-      "bestCount": 1,
+      "bestCount": 0,
       "collectedCount": 9,
       "fetchedAt": "2026-12-30T00:07:07+08:00"
     },
@@ -217,6 +217,15 @@
       "bestCount": 0,
       "collectedCount": 21,
       "fetchedAt": "2026-12-29T00:38:23+08:00"
+    },
+    {
+      "uid": "430664209",
+      "name": "四叶草syce",
+      "authorUrl": "https://space.bilibili.com/430664209",
+      "recordCount": 1,
+      "bestCount": 1,
+      "collectedCount": 12,
+      "fetchedAt": "2026-12-30T04:07:14+08:00"
     },
     {
       "uid": "7848206",
