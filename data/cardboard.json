@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T04:38:24+08:00",
+  "updatedAt": "2026-12-29T11:07:02+08:00",
   "source": {
     "name": "Bilibili",
     "note": "数据由 AI 从 B 站公开视频整理，可能存在识别/录入错误，请以原视频为准。",
@@ -21,6 +21,7 @@
       "https://space.bilibili.com/3546757591992554",
       "https://space.bilibili.com/3707052421549026",
       "https://space.bilibili.com/3747591831424505",
+      "https://space.bilibili.com/3747604112346793",
       "https://space.bilibili.com/384003045",
       "https://space.bilibili.com/452128900",
       "https://space.bilibili.com/472266312",
@@ -29,6 +30,7 @@
       "https://space.bilibili.com/567282975",
       "https://space.bilibili.com/63647654",
       "https://space.bilibili.com/680221",
+      "https://space.bilibili.com/700177905",
       "https://space.bilibili.com/7848206",
       "https://space.bilibili.com/90172739",
       "https://space.bilibili.com/93723755"
@@ -58,6 +60,18 @@
       "authorUrl": "https://space.bilibili.com/63647654",
       "videoUrl": "https://www.bilibili.com/video/BV1hySHzxEXn/",
       "isBest": false
+    },
+    {
+      "group": "纸箱车",
+      "track": "滨海大道 赛道9",
+      "record": "0:44.64",
+      "kart": "纸箱车",
+      "setup": null,
+      "publishedAt": "2026-12-04 18:52",
+      "author": "V8Context",
+      "authorUrl": "https://space.bilibili.com/5097671",
+      "videoUrl": "https://www.bilibili.com/video/BV1zZkszZE8X/",
+      "isBest": true
     },
     {
       "group": "纸箱车",

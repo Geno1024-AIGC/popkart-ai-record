@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-29T10:39:43+08:00",
-  "count": 28,
+  "updatedAt": "2026-12-29T11:07:02+08:00",
+  "count": 29,
   "ups": [
     {
       "uid": "521467",
       "name": "Black·Lotus.",
       "authorUrl": "https://space.bilibili.com/521467",
       "recordCount": 36,
-      "bestCount": 16,
+      "bestCount": 15,
       "collectedCount": 38,
       "fetchedAt": "2026-12-29T00:33:13+08:00"
     },
@@ -111,6 +111,15 @@
       "fetchedAt": "2026-12-29T00:35:57+08:00"
     },
     {
+      "uid": "5097671",
+      "name": "V8Context",
+      "authorUrl": "https://space.bilibili.com/5097671",
+      "recordCount": 2,
+      "bestCount": 1,
+      "collectedCount": 37,
+      "fetchedAt": "2026-12-29T00:37:52+08:00"
+    },
+    {
       "uid": "22738471",
       "name": "qxforeverr",
       "authorUrl": "https://space.bilibili.com/22738471",
@@ -183,15 +192,6 @@
       "fetchedAt": "2026-12-29T00:37:26+08:00"
     },
     {
-      "uid": "5097671",
-      "name": "V8Context",
-      "authorUrl": "https://space.bilibili.com/5097671",
-      "recordCount": 1,
-      "bestCount": 0,
-      "collectedCount": 37,
-      "fetchedAt": "2026-12-29T00:37:52+08:00"
-    },
-    {
       "uid": "90172739",
       "name": "黑桃饼V",
       "authorUrl": "https://space.bilibili.com/90172739",
@@ -235,6 +235,15 @@
       "bestCount": 0,
       "collectedCount": 1,
       "fetchedAt": "2026-12-29T00:38:54+08:00"
+    },
+    {
+      "uid": "700177905",
+      "name": "除非花手搖過我",
+      "authorUrl": "https://space.bilibili.com/700177905",
+      "recordCount": 1,
+      "bestCount": 1,
+      "collectedCount": 1,
+      "fetchedAt": "2026-12-29T11:05:59+08:00"
     },
     {
       "uid": "2416293",

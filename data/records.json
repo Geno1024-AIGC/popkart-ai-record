@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T04:38:24+08:00",
+  "updatedAt": "2026-12-29T11:07:02+08:00",
   "source": {
     "name": "Bilibili",
     "note": "数据由 AI 从 B 站公开视频整理，可能存在识别/录入错误，请以原视频为准。",
@@ -21,6 +21,7 @@
       "https://space.bilibili.com/3546757591992554",
       "https://space.bilibili.com/3707052421549026",
       "https://space.bilibili.com/3747591831424505",
+      "https://space.bilibili.com/3747604112346793",
       "https://space.bilibili.com/384003045",
       "https://space.bilibili.com/452128900",
       "https://space.bilibili.com/472266312",
@@ -29,6 +30,7 @@
       "https://space.bilibili.com/567282975",
       "https://space.bilibili.com/63647654",
       "https://space.bilibili.com/680221",
+      "https://space.bilibili.com/700177905",
       "https://space.bilibili.com/7848206",
       "https://space.bilibili.com/90172739",
       "https://space.bilibili.com/93723755"
@@ -136,6 +138,17 @@
     },
     {
       "group": "滨海大道",
+      "track": "滨海大道 赛道9",
+      "record": "0:40.368",
+      "kart": "低音炮 V1",
+      "setup": null,
+      "publishedAt": "2026-12-28 11:52",
+      "author": "除非花手搖過我",
+      "authorUrl": "https://space.bilibili.com/700177905",
+      "videoUrl": "https://www.bilibili.com/video/BV1Zh2WzwEk5/"
+    },
+    {
+      "group": "滨海大道",
       "track": "滨海大道 风景",
       "record": "1:41.37",
       "kart": "低音炮 V1",
@@ -144,17 +157,6 @@
       "author": "x5427876",
       "authorUrl": "https://space.bilibili.com/567282975",
       "videoUrl": "https://www.bilibili.com/video/BV1fiU6zSEFv/"
-    },
-    {
-      "group": "滨海大道",
-      "track": "滨海大道 赛道9",
-      "record": "0:41.76",
-      "kart": "疾影 迅",
-      "setup": "无改",
-      "publishedAt": "2026-12-14 09:33",
-      "author": "Black·Lotus.",
-      "authorUrl": "https://space.bilibili.com/521467",
-      "videoUrl": "https://www.bilibili.com/video/BV138CQzdEN5/"
     },
     {
       "group": "环游世界",
