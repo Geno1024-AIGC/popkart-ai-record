@@ -347,10 +347,52 @@
     return isSpecial(record) || isPersonified(record);
   }
 
+  function recordClass(record) {
+    if (isSpecial(record)) return "cardboard";
+    if (isPersonified(record)) return "personified";
+    return "normal";
+  }
+
+  function toMs(value) {
+    var m = String(value || "").match(/^(\d+):(\d+(?:\.\d+)?)$/);
+    if (!m) return Infinity;
+    return (Number(m[1]) * 60 + parseFloat(m[2])) * 1000;
+  }
+
+  // Fastest time per (track, class) so 纸箱车 / 拟人 runs never mark normal
+  // records as superseded (and vice versa).
+  function buildFastestByClass(rows) {
+    var map = {};
+    for (var i = 0; i < rows.length; i++) {
+      var track = rows[i].track;
+      var cls = recordClass(rows[i]);
+      var ms = toMs(rows[i].record);
+      if (!track || !isFinite(ms)) continue;
+      if (!map[track]) map[track] = {};
+      if (map[track][cls] == null || ms < map[track][cls]) map[track][cls] = ms;
+    }
+    return map;
+  }
+
   function getAllRecords() {
     var payload = recordsState.data || {};
     var list = Array.isArray(payload.records) ? payload.records : [];
     var out = [];
+    if (IS_ALL) {
+      // The all-records page merges normal, cardboard and personified runs into
+      // one table; the status column distinguishes the latter two.
+      var extra = [
+        (recordsState.special || {}).records || [],
+        (recordsState.personified || {}).records || []
+      ];
+      for (var e = 0; e < extra.length; e++) {
+        for (var j = 0; j < extra[e].length; j++) out.push(extra[e][j]);
+      }
+      for (var k = 0; k < list.length; k++) {
+        if (!isSeparate(list[k])) out.push(list[k]);
+      }
+      return out;
+    }
     for (var i = 0; i < list.length; i++) {
       if (!isSeparate(list[i])) out.push(list[i]);
     }
@@ -487,6 +529,7 @@
     filtered = sortRecords(filtered);
 
     // Update meta
+    if (countEl) countEl.textContent = String(filtered.length);
     setTabCount("main", filtered.length);
     if (updatedEl) {
       if (payload.updatedAt) {
@@ -505,14 +548,18 @@
     } else {
       if (emptyEl) emptyEl.hidden = true;
       if (errorEl) errorEl.hidden = true;
+      var fastest = IS_ALL ? buildFastestByClass(records) : null;
       var rows = [];
       for (var i = 0; i < filtered.length; i++) {
-        rows.push(renderRecordRow(filtered[i], i + 1));
+        rows.push(renderRecordRow(filtered[i], i + 1, fastest));
       }
       tbody.innerHTML = rows.join("");
     }
 
-    // Three tabs share one panel: main leaderboard, cardboard kart and 拟人 runs.
+    if (IS_ALL) return;
+
+    // On the leaderboard page, three tabs share one panel:
+    // main leaderboard, cardboard kart and 拟人 runs.
     var specialRows = sortRecords(getSpecialRecords());
     setTabCount("special", specialRows.length);
     if (specialTbody) {
@@ -556,7 +603,7 @@
     switchTab(wantTab);
   }
 
-  function renderRecordRow(record, index) {
+  function renderRecordRow(record, index, fastest) {
     var tags = Array.isArray(record.tags) && record.tags.length
       ? record.tags
       : [record.group || record.theme];
@@ -602,9 +649,32 @@
     var statusCell = "";
     if (IS_ALL) {
       var isBest = !!record.isBest;
-      statusCell = isBest
-        ? '<td class="col-status"><span class="status-badge status-best">' + escapeHtml(t("status.best")) + '</span></td>'
-        : '<td class="col-status"><span class="status-badge status-past">' + escapeHtml(t("status.superseded")) + '</span></td>';
+      var statusHtml = isBest
+        ? '<span class="status-badge status-best">' + escapeHtml(t("status.best")) + "</span>"
+        : '<span class="status-badge status-past">' + escapeHtml(t("status.superseded")) + "</span>";
+      if (isBest && fastest) {
+        var ownClass = recordClass(record);
+        var trackFastest = fastest[record.track] || {};
+        var ms = toMs(record.record);
+        var notes = [];
+        var otherClasses = [
+          { key: "cardboard", label: t("tabs.special") },
+          { key: "personified", label: t("tabs.personified") }
+        ];
+        for (var ci = 0; ci < otherClasses.length; ci++) {
+          var other = otherClasses[ci];
+          if (other.key === ownClass) continue;
+          var otherMs = trackFastest[other.key];
+          if (otherMs != null && otherMs < ms) {
+            notes.push(
+              '<span class="status-note" title="' + escapeHtml(t("status.fasterHint")) + '">' +
+              escapeHtml(other.label) + "</span>"
+            );
+          }
+        }
+        if (notes.length) statusHtml += notes.join(" ");
+      }
+      statusCell = '<td class="col-status">' + statusHtml + "</td>";
     }
 
     return (

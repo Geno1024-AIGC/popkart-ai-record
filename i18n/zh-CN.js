@@ -50,8 +50,8 @@
 
       "all.eyebrow": "ALL RECORDS",
       "all.title": "跑跑卡丁车 AI 记录总表",
-      "all.desc": "包含当前最佳与已被超越的记录。",
-      "all.intro": "这里列出收录到的全部 AI 记录，包括已被更快成绩超越的历史记录。",
+      "all.desc": "包含常规、纸箱车与拟人记录；是否超越仅在同类成绩间判定。",
+      "all.intro": "这里列出收录到的全部 AI 记录（含纸箱车与拟人），包括已被更快成绩超越的历史记录。若仅被纸箱车或拟人成绩超过而无同类更快成绩，仍视为当前最佳，并在状态列附加类别标签。",
 
       "ups.eyebrow": "TRACKED UPs",
       "ups.title": "已跟踪 UP 主列表",
@@ -108,6 +108,7 @@
 
       "status.best": "当前最佳",
       "status.superseded": "已超越",
+      "status.fasterHint": "另有更快的该类别成绩，但不计入同类超越",
 
       "video.open": "观看视频",
       "video.missing": "—",

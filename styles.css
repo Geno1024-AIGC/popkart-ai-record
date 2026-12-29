@@ -767,7 +767,7 @@ table {
   white-space: nowrap;
 }
 .col-status {
-  min-width: 96px;
+  min-width: 130px;
   white-space: nowrap;
 }
 .col-kart {
@@ -817,6 +817,18 @@ table {
   color: var(--status-past-ink);
   background: var(--status-past-bg);
   border: 1px solid var(--status-past-border);
+}
+.status-note {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 999px;
+  color: var(--notice-ink);
+  background: var(--notice-bg);
+  border: 1px solid var(--notice-border);
+  white-space: nowrap;
 }
 .kart-name {
   color: var(--ink);
