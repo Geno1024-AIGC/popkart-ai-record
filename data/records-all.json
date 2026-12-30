@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T08:07:08+08:00",
+  "updatedAt": "2026-12-30T09:07:07+08:00",
   "source": {
     "name": "Bilibili",
     "note": "数据由 AI 从 B 站公开视频整理，可能存在识别/录入错误，请以原视频为准。",
@@ -1183,6 +1183,18 @@
     {
       "group": "森林",
       "track": "森林 发夹",
+      "record": "1:55.968",
+      "kart": "低音炮 V1",
+      "setup": null,
+      "publishedAt": "2026-12-30 08:41",
+      "author": "四叶草syce",
+      "authorUrl": "https://space.bilibili.com/430664209",
+      "videoUrl": "https://www.bilibili.com/video/BV1Ty26ztEui/",
+      "isBest": true
+    },
+    {
+      "group": "森林",
+      "track": "森林 发夹",
       "record": "1:56.496",
       "kart": "低音炮 V1",
       "setup": "无改、无飞宠",
@@ -1190,7 +1202,7 @@
       "author": "四叶草syce",
       "authorUrl": "https://space.bilibili.com/430664209",
       "videoUrl": "https://www.bilibili.com/video/BV1o62zz3E2t/",
-      "isBest": true
+      "isBest": false
     },
     {
       "group": "森林",
