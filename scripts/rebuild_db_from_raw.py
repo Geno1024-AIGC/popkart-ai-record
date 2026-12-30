@@ -227,6 +227,8 @@ def parse_video(v: dict, tracks: dict, karts: dict) -> dict | None:
     # 纸箱车（愚人节车）本身靠倒跑跑成绩，不适用「倒跑」排除规则。
     if any(m in title for m in NON_STANDARD_MARKERS) and "纸箱车" not in title:
         return {"skip": "倒跑（非正向成绩）"}
+    if any(m in title for m in ("对抗赛", "同场竞速", "同场对抗", "AI对抗")):
+        return {"skip": "多车对抗赛，非单车单图成绩"}
     override = OVERRIDES.get(bvid, {})
     record_time, time_warnings = pt.extract_time(title)
     if "time" in override:

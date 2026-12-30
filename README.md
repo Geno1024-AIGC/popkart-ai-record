@@ -153,7 +153,7 @@ python3 scripts/ingest_bv.py --bv BV1abCJzTEqc --apply --batch --batch-apply
 
 ### 每小时全站发现（`scripts/hourly_discover.py`）
 
-按发布时间搜索全站「跑跑卡丁车 AI / 跑跑卡丁车AI / AI 记录 / 拟人 / 纸箱车」等关键词，沿用现行 AI 成绩解析与排除规则，把新成绩写入对应 `data/raw/bili-<uid>.json`（新 UP 自动批量采集投稿历史），重建 DB 并自动提交推送；默认仅预览：
+按发布时间搜索全站「跑跑卡丁车 AI / 跑跑卡丁车AI / AI 记录 / 拟人 / 纸箱车」，并补充「低音炮 / 疾影 / 高速公路 / 计时赛 / 合金E2」等车型/赛道关键词（B 站搜索只匹配标题，可覆盖 AI 仅写在简介里的视频）；沿用现行 AI 成绩解析与排除规则（含多车对抗赛排除），把新成绩写入对应 `data/raw/bili-<uid>.json`（新 UP 自动批量采集投稿历史），重建 DB 并自动提交推送；默认仅预览：
 
 ```bash
 python3 scripts/hourly_discover.py                    # 预览（不写入）

@@ -33,12 +33,19 @@ import cdp_bili_titles as cdp
 import rebuild_db_from_raw as rb
 import upsert_record as store
 
+# Bilibili keyword search matches titles only, so include kart/track keywords
+# to catch AI runs whose "AI" marker appears solely in the description.
 DEFAULT_KEYWORDS = [
     "跑跑卡丁车 AI",
     "跑跑卡丁车AI",
     "跑跑卡丁车 AI 记录",
     "跑跑卡丁车 拟人",
     "跑跑卡丁车 纸箱车",
+    "跑跑卡丁车 低音炮",
+    "跑跑卡丁车 疾影",
+    "跑跑卡丁车 高速公路",
+    "跑跑卡丁车 计时赛",
+    "跑跑卡丁车 合金E2",
 ]
 
 
