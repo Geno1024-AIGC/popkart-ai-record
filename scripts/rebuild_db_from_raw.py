@@ -120,7 +120,7 @@ CANONICAL_KARTS: list[str] = [
     "疾影 迅", "光明骑士 迅", "白骑士", "黄金风翼 V1", "等离子 FXT-R",
     "极影（投稿用名）", "低音炮 V1", "诛仙四剑讯", "残破玩偶宝宝 迅",
     "纸箱车", "阿特密斯 V1", "阿斯特拉：钻石 迅", "耀竹飞车 迅",
-    "摇摇木马 迅", "黄金游侠 SRR",
+    "摇摇木马 迅", "黄金游侠 SRR", "合金 E2",
 ]
 
 # Videos excluded because they are not comparable standard-direction AI records.

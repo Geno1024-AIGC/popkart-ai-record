@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T13:07:15+08:00",
+  "updatedAt": "2026-12-30T14:05:09+08:00",
   "source": {
     "name": "Bilibili",
     "note": "数据由 AI 从 B 站公开视频整理，可能存在识别/录入错误，请以原视频为准。",
@@ -1101,8 +1101,8 @@
       "group": "城镇",
       "track": "城镇 高速公路",
       "record": "2:03.99",
-      "kart": null,
-      "setup": null,
+      "kart": "合金 E2",
+      "setup": "复古；无限制",
       "publishedAt": "2026-12-30 12:05",
       "author": "SeriaQ",
       "authorUrl": "https://space.bilibili.com/2341097",
@@ -1113,8 +1113,8 @@
       "group": "城镇",
       "track": "城镇 高速公路",
       "record": "2:06.98",
-      "kart": null,
-      "setup": null,
+      "kart": "合金 E2",
+      "setup": "复古；人限标准",
       "publishedAt": "2026-12-30 12:00",
       "author": "SeriaQ",
       "authorUrl": "https://space.bilibili.com/2341097",

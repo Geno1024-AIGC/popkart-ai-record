@@ -134,6 +134,8 @@ KART_ALIASES: dict[str, str] = {
     "诛仙": "诛仙四剑讯",
     "黄金游侠srr": "黄金游侠 SRR",
     "残破玩偶宝宝迅": "残破玩偶宝宝 迅",
+    "合金e2": "合金 E2",
+    "合金": "合金 E2",
 }
 
 # Record-time shapes: m:ss.xx, m:ss.xxx, m:ss:xx, m.ss.xx, m分ss秒xx.
@@ -324,6 +326,12 @@ def extract_setup(text: str, kart: str | None, description: str | None = None) -
         parts.append("禁LINK、禁无缝")
     if "控分" in c:
         parts.append("控分")
+    if "复古" in c:
+        parts.append("复古")
+    if "人限标准" in c:
+        parts.append("人限标准")
+    elif "无限制" in c:
+        parts.append("无限制")
     if "tas" in c:
         parts.append("TAS优化")
     if kart and "fxt-r" in kart.lower():
