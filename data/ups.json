@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T11:07:07+08:00",
+  "updatedAt": "2026-12-30T12:07:07+08:00",
   "count": 32,
   "ups": [
     {
@@ -16,7 +16,7 @@
       "name": "云霄9653",
       "authorUrl": "https://space.bilibili.com/217098121",
       "recordCount": 18,
-      "bestCount": 9,
+      "bestCount": 8,
       "collectedCount": 31,
       "fetchedAt": "2026-12-29T00:33:30+08:00"
     },
@@ -51,10 +51,10 @@
       "uid": "19971959",
       "name": "whoiszero_",
       "authorUrl": "https://space.bilibili.com/19971959",
-      "recordCount": 9,
-      "bestCount": 0,
-      "collectedCount": 9,
-      "fetchedAt": "2026-12-30T00:07:07+08:00"
+      "recordCount": 10,
+      "bestCount": 1,
+      "collectedCount": 10,
+      "fetchedAt": "2026-12-30T12:07:07+08:00"
     },
     {
       "uid": "93723755",
@@ -84,6 +84,15 @@
       "fetchedAt": "2026-12-29T00:35:27+08:00"
     },
     {
+      "uid": "518375910",
+      "name": "丷狮摆大烂丶",
+      "authorUrl": "https://space.bilibili.com/518375910",
+      "recordCount": 4,
+      "bestCount": 2,
+      "collectedCount": 81,
+      "fetchedAt": "2026-12-30T12:07:07+08:00"
+    },
+    {
       "uid": "3747591831424505",
       "name": "skyuzo",
       "authorUrl": "https://space.bilibili.com/3747591831424505",
@@ -100,15 +109,6 @@
       "bestCount": 1,
       "collectedCount": 5,
       "fetchedAt": "2026-12-29T00:35:50+08:00"
-    },
-    {
-      "uid": "518375910",
-      "name": "丷狮摆大烂丶",
-      "authorUrl": "https://space.bilibili.com/518375910",
-      "recordCount": 3,
-      "bestCount": 2,
-      "collectedCount": 80,
-      "fetchedAt": "2026-12-29T21:03:53+08:00"
     },
     {
       "uid": "63647654",

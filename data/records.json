@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T11:07:07+08:00",
+  "updatedAt": "2026-12-30T12:07:07+08:00",
   "source": {
     "name": "Bilibili",
     "note": "数据由 AI 从 B 站公开视频整理，可能存在识别/录入错误，请以原视频为准。",
@@ -53,6 +53,17 @@
     },
     {
       "group": "龙行华夏",
+      "track": "龙行华夏 天门山奇观之旅",
+      "record": "1:18.76",
+      "kart": "疾影 迅",
+      "setup": "无改、无飞宠",
+      "publishedAt": "2026-12-30 11:13",
+      "author": "丷狮摆大烂丶",
+      "authorUrl": "https://space.bilibili.com/518375910",
+      "videoUrl": "https://www.bilibili.com/video/BV1a92zzaELr/"
+    },
+    {
+      "group": "龙行华夏",
       "track": "龙行华夏 龙之遗迹",
       "record": "1:30.96",
       "kart": null,
@@ -72,17 +83,6 @@
       "author": "x5427876",
       "authorUrl": "https://space.bilibili.com/567282975",
       "videoUrl": "https://www.bilibili.com/video/BV16c2FzvECm/"
-    },
-    {
-      "group": "龙行华夏",
-      "track": "龙行华夏 天门山奇观之旅",
-      "record": "1:18.92",
-      "kart": null,
-      "setup": null,
-      "publishedAt": "2026-12-28 14:44",
-      "author": "丷狮摆大烂丶",
-      "authorUrl": "https://space.bilibili.com/518375910",
-      "videoUrl": "https://www.bilibili.com/video/BV1xu1fz3Erb/"
     },
     {
       "group": "龙行华夏",
@@ -526,6 +526,17 @@
     },
     {
       "group": "沙漠",
+      "track": "沙漠 旋转工地",
+      "record": "1:42.97",
+      "kart": "疾影 迅",
+      "setup": "无改",
+      "publishedAt": "2026-12-30 12:00",
+      "author": "whoiszero_",
+      "authorUrl": "https://space.bilibili.com/19971959",
+      "videoUrl": "https://www.bilibili.com/video/BV1A926zHEuZ/"
+    },
+    {
+      "group": "沙漠",
       "track": "沙漠 巨大炼油厂",
       "record": "1:56.62",
       "kart": "低音炮 V1",
@@ -534,17 +545,6 @@
       "author": "Black·Lotus.",
       "authorUrl": "https://space.bilibili.com/521467",
       "videoUrl": "https://www.bilibili.com/video/BV1yPUDzpE6U/"
-    },
-    {
-      "group": "沙漠",
-      "track": "沙漠 旋转工地",
-      "record": "1:43.11",
-      "kart": "黄金游侠 SRR",
-      "setup": null,
-      "publishedAt": "2026-12-21 13:16",
-      "author": "云霄9653",
-      "authorUrl": "https://space.bilibili.com/217098121",
-      "videoUrl": "https://www.bilibili.com/video/BV1EsUozAEqn/"
     },
     {
       "group": "沙漠",
