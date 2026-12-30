@@ -160,7 +160,7 @@ python3 scripts/hourly_discover.py                    # 预览（不写入）
 python3 scripts/hourly_discover.py --write --push      # 入库并推送（定时任务使用）
 ```
 
-- 对 `AI_CHANNEL_UIDS` 中的已知 AI 频道（云霄9653、腹黑的轩轩）额外按 UP 主名刷新最近投稿，覆盖标题与简介均无「AI」字样、但可凭频道口径确认的 AI 成绩。
+- 对 `AI_CHANNEL_UIDS` 中的已知 AI 频道（云霄9653、腹黑的轩轩、半时方糖）额外按 UP 主名刷新最近投稿，覆盖标题与简介均无「AI」字样、但可凭频道口径/人工复核确认的 AI 成绩。
 - 定时任务每小时运行一次（`--max-pages 2 --lookback-hours 6`），只处理近 6 小时内新发布且未在库中的 AI 成绩；即使没有新成绩也会刷新 `updatedAt` 并推送，页面「数据更新于」显示北京时间 `YYYY-MM-DD HH:mm`（韩语界面标注「베이징 시간」）。
 
 ### 已跟踪 UP 主列表（`data/ups.json`）

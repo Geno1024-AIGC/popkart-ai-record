@@ -50,6 +50,7 @@ AI_MARKERS = (
 AI_CHANNEL_UIDS = {
     "217098121",  # 云霄9653
     "2503223",    # 腹黑的轩轩（部分成绩视频标题/简介不写 AI）
+    "176058304",  # 半时方糖（人工复核确认为 AI 实录，标题/简介未写 AI）
 }
 # Human submission / practice series that never belong in the AI DB.
 HUMAN_SERIES = ("个人集气", "龟速练车")

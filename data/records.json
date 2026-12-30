@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T19:44:06+08:00",
+  "updatedAt": "2026-12-30T19:48:01+08:00",
   "source": {
     "name": "Bilibili",
     "note": "数据由 AI 从 B 站公开视频整理，可能存在识别/录入错误，请以原视频为准。",
@@ -9,6 +9,7 @@
       "https://space.bilibili.com/12295442",
       "https://space.bilibili.com/126022916",
       "https://space.bilibili.com/136823511",
+      "https://space.bilibili.com/176058304",
       "https://space.bilibili.com/19971959",
       "https://space.bilibili.com/214688345",
       "https://space.bilibili.com/217098121",
@@ -574,13 +575,13 @@
     {
       "group": "太空",
       "track": "太空 蜿蜒跑道",
-      "record": "1:39.083",
-      "kart": "疾影 迅",
-      "setup": null,
-      "publishedAt": "2026-12-17 20:26",
-      "author": "zhenyuMax",
-      "authorUrl": "https://space.bilibili.com/452128900",
-      "videoUrl": "https://www.bilibili.com/video/BV1cRmZzBEAZ/"
+      "record": "1:37.98",
+      "kart": "低音炮 V1",
+      "setup": "无改、无飞宠",
+      "publishedAt": "2026-12-30 07:49",
+      "author": "半时方糖",
+      "authorUrl": "https://space.bilibili.com/176058304",
+      "videoUrl": "https://www.bilibili.com/video/BV1RT2rzrEiu/"
     },
     {
       "group": "太空",

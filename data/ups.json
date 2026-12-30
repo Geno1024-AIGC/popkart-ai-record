@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-30T19:44:06+08:00",
-  "count": 35,
+  "updatedAt": "2026-12-30T19:48:01+08:00",
+  "count": 36,
   "ups": [
     {
       "uid": "521467",
@@ -106,7 +106,7 @@
       "name": "zhenyuMax",
       "authorUrl": "https://space.bilibili.com/452128900",
       "recordCount": 4,
-      "bestCount": 1,
+      "bestCount": 0,
       "collectedCount": 5,
       "fetchedAt": "2026-12-29T00:35:50+08:00"
     },
@@ -217,6 +217,15 @@
       "bestCount": 0,
       "collectedCount": 2,
       "fetchedAt": "2026-12-29T00:37:06+08:00"
+    },
+    {
+      "uid": "176058304",
+      "name": "半时方糖",
+      "authorUrl": "https://space.bilibili.com/176058304",
+      "recordCount": 2,
+      "bestCount": 1,
+      "collectedCount": 2,
+      "fetchedAt": "2026-12-30T19:47:13+08:00"
     },
     {
       "uid": "3747604112346793",
