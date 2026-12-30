@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T18:07:07+08:00",
+  "updatedAt": "2026-12-30T19:07:17+08:00",
   "source": {
     "name": "Bilibili",
     "note": "数据由 AI 从 B 站公开视频整理，可能存在识别/录入错误，请以原视频为准。",
@@ -10,6 +10,7 @@
       "https://space.bilibili.com/126022916",
       "https://space.bilibili.com/136823511",
       "https://space.bilibili.com/19971959",
+      "https://space.bilibili.com/214688345",
       "https://space.bilibili.com/217098121",
       "https://space.bilibili.com/22738471",
       "https://space.bilibili.com/2341097",
@@ -366,6 +367,18 @@
       "isBest": true
     },
     {
+      "group": "奥林匹斯",
+      "track": "奥林匹斯 神殿",
+      "record": "2:01.69",
+      "kart": "黄金风翼 V1",
+      "setup": "无改",
+      "publishedAt": "2026-12-30 18:20",
+      "author": "穆穆穆穆穆kol",
+      "authorUrl": "https://space.bilibili.com/214688345",
+      "videoUrl": "https://www.bilibili.com/video/BV1sV2yzNEcB/",
+      "isBest": false
+    },
+    {
       "group": "侏罗纪",
       "track": "侏罗纪 恐龙岛大冒险",
       "record": "1:39.85",
@@ -460,6 +473,18 @@
       "authorUrl": "https://space.bilibili.com/236005198",
       "videoUrl": "https://www.bilibili.com/video/BV1k2SFzyEj3/",
       "isBest": true
+    },
+    {
+      "group": "大城堡",
+      "track": "大城堡 秘密的地下室",
+      "record": "1:49.96",
+      "kart": "光明骑士 迅",
+      "setup": "无改",
+      "publishedAt": "2026-12-21 02:25",
+      "author": "穆穆穆穆穆kol",
+      "authorUrl": "https://space.bilibili.com/214688345",
+      "videoUrl": "https://www.bilibili.com/video/BV14NURzMETK/",
+      "isBest": false
     },
     {
       "group": "大城堡",
