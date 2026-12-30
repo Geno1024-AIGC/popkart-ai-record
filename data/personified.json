@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T19:30:38+08:00",
+  "updatedAt": "2026-12-30T19:36:43+08:00",
   "source": {
     "name": "Bilibili",
     "note": "数据由 AI 从 B 站公开视频整理，可能存在识别/录入错误，请以原视频为准。",
@@ -178,6 +178,18 @@
     {
       "group": "森林",
       "track": "森林 发夹",
+      "record": "1:52.96",
+      "kart": null,
+      "setup": "拟人",
+      "publishedAt": "2026-12-30 16:27",
+      "author": "腹黑的轩轩",
+      "authorUrl": "https://space.bilibili.com/2503223",
+      "videoUrl": "https://www.bilibili.com/video/BV1ok2rzmEXY/",
+      "isBest": true
+    },
+    {
+      "group": "森林",
+      "track": "森林 发夹",
       "record": "2:02.208",
       "kart": null,
       "setup": "拟人",
@@ -185,7 +197,7 @@
       "author": "Black·Lotus.",
       "authorUrl": "https://space.bilibili.com/521467",
       "videoUrl": "https://www.bilibili.com/video/BV1zXCbzrERN/",
-      "isBest": true
+      "isBest": false
     },
     {
       "group": "森林",
