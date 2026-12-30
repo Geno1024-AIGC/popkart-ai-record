@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T19:48:01+08:00",
+  "updatedAt": "2026-12-30T20:07:32+08:00",
   "source": {
     "name": "Bilibili",
     "note": "数据由 AI 从 B 站公开视频整理，可能存在识别/录入错误，请以原视频为准。",
@@ -25,6 +25,7 @@
       "https://space.bilibili.com/3707052421549026",
       "https://space.bilibili.com/3747591831424505",
       "https://space.bilibili.com/3747604112346793",
+      "https://space.bilibili.com/383628853",
       "https://space.bilibili.com/384003045",
       "https://space.bilibili.com/403849586",
       "https://space.bilibili.com/430664209",
@@ -503,6 +504,18 @@
     {
       "group": "墓地",
       "track": "墓地 亡者之爪",
+      "record": "1:28.360",
+      "kart": "低音炮 V1",
+      "setup": null,
+      "publishedAt": "2026-12-30 19:22",
+      "author": "全球搜集官",
+      "authorUrl": "https://space.bilibili.com/383628853",
+      "videoUrl": "https://www.bilibili.com/video/BV1qU2CzHEaH/",
+      "isBest": true
+    },
+    {
+      "group": "墓地",
+      "track": "墓地 亡者之爪",
       "record": "1:37.90",
       "kart": "低音炮 V1",
       "setup": null,
@@ -510,7 +523,7 @@
       "author": "x5427876",
       "authorUrl": "https://space.bilibili.com/567282975",
       "videoUrl": "https://www.bilibili.com/video/BV1auSAzqE2A/",
-      "isBest": true
+      "isBest": false
     },
     {
       "group": "墓地",
