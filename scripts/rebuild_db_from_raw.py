@@ -47,7 +47,10 @@ AI_MARKERS = (
     "ppo", "kartsim", "训练", "算法", "大模型", "claude", "rl",
 )
 # UPs whose record videos often do not spell "AI" in the title/description.
-AI_CHANNEL_UIDS = {"217098121"}  # 云霄9653
+AI_CHANNEL_UIDS = {
+    "217098121",  # 云霄9653
+    "2503223",    # 腹黑的轩轩（部分成绩视频标题/简介不写 AI）
+}
 # Human submission / practice series that never belong in the AI DB.
 HUMAN_SERIES = ("个人集气", "龟速练车")
 # Title marker for the 倒跑 driving trick (not a track category). Cardboard kart
@@ -97,6 +100,7 @@ CANONICAL_TRACKS: list[tuple[str, str]] = [
     ("矿山", "矿山 采矿区捷径"),
     ("矿山", "矿山 矿物传送带"),
     ("矿山", "矿山 冶炼厂"),
+    ("矿山", "矿山 支配者"),
     ("森林", "森林 发夹"),
     ("森林", "森林 崎岖下山道"),
     ("森林", "森林 哀歌绝壁"),

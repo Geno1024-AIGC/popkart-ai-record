@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T19:36:43+08:00",
+  "updatedAt": "2026-12-30T19:44:06+08:00",
   "count": 35,
   "ups": [
     {
@@ -12,11 +12,20 @@
       "fetchedAt": "2026-12-29T00:33:13+08:00"
     },
     {
+      "uid": "2503223",
+      "name": "腹黑的轩轩",
+      "authorUrl": "https://space.bilibili.com/2503223",
+      "recordCount": 19,
+      "bestCount": 18,
+      "collectedCount": 21,
+      "fetchedAt": "2026-12-30T19:43:52+08:00"
+    },
+    {
       "uid": "217098121",
       "name": "云霄9653",
       "authorUrl": "https://space.bilibili.com/217098121",
       "recordCount": 18,
-      "bestCount": 8,
+      "bestCount": 7,
       "collectedCount": 31,
       "fetchedAt": "2026-12-29T00:33:30+08:00"
     },
@@ -28,15 +37,6 @@
       "bestCount": 6,
       "collectedCount": 18,
       "fetchedAt": "2026-12-29T00:33:56+08:00"
-    },
-    {
-      "uid": "2503223",
-      "name": "腹黑的轩轩",
-      "authorUrl": "https://space.bilibili.com/2503223",
-      "recordCount": 15,
-      "bestCount": 15,
-      "collectedCount": 18,
-      "fetchedAt": "2026-12-29T00:34:12+08:00"
     },
     {
       "uid": "567282975",
@@ -111,6 +111,15 @@
       "fetchedAt": "2026-12-29T00:35:50+08:00"
     },
     {
+      "uid": "214688345",
+      "name": "穆穆穆穆穆kol",
+      "authorUrl": "https://space.bilibili.com/214688345",
+      "recordCount": 3,
+      "bestCount": 1,
+      "collectedCount": 35,
+      "fetchedAt": "2026-12-30T19:07:17+08:00"
+    },
+    {
       "uid": "63647654",
       "name": "陶吉吉日勺音乐产房",
       "authorUrl": "https://space.bilibili.com/63647654",
@@ -127,15 +136,6 @@
       "bestCount": 1,
       "collectedCount": 37,
       "fetchedAt": "2026-12-29T00:37:52+08:00"
-    },
-    {
-      "uid": "214688345",
-      "name": "穆穆穆穆穆kol",
-      "authorUrl": "https://space.bilibili.com/214688345",
-      "recordCount": 2,
-      "bestCount": 0,
-      "collectedCount": 35,
-      "fetchedAt": "2026-12-30T19:07:17+08:00"
     },
     {
       "uid": "22738471",

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T19:36:43+08:00",
+  "updatedAt": "2026-12-30T19:44:06+08:00",
   "source": {
     "name": "Bilibili",
     "note": "数据由 AI 从 B 站公开视频整理，可能存在识别/录入错误，请以原视频为准。",
@@ -670,6 +670,18 @@
     {
       "group": "城镇",
       "track": "城镇 命运之桥",
+      "record": "1:45.32",
+      "kart": null,
+      "setup": null,
+      "publishedAt": "2026-12-29 23:59",
+      "author": "腹黑的轩轩",
+      "authorUrl": "https://space.bilibili.com/2503223",
+      "videoUrl": "https://www.bilibili.com/video/BV1pj2gzNE4S/",
+      "isBest": true
+    },
+    {
+      "group": "城镇",
+      "track": "城镇 命运之桥",
       "record": "1:51.28",
       "kart": "极影（投稿用名）",
       "setup": "无改、无飞宠",
@@ -677,7 +689,7 @@
       "author": "云霄9653",
       "authorUrl": "https://space.bilibili.com/217098121",
       "videoUrl": "https://www.bilibili.com/video/BV1YyCDz4EJi/",
-      "isBest": true
+      "isBest": false
     },
     {
       "group": "城镇",
@@ -1185,6 +1197,30 @@
     },
     {
       "group": "矿山",
+      "track": "矿山 支配者",
+      "record": "3:01.60",
+      "kart": null,
+      "setup": null,
+      "publishedAt": "2026-12-23 21:08",
+      "author": "穆穆穆穆穆kol",
+      "authorUrl": "https://space.bilibili.com/214688345",
+      "videoUrl": "https://www.bilibili.com/video/BV1PUUXzcEKv/",
+      "isBest": true
+    },
+    {
+      "group": "矿山",
+      "track": "矿山 曲折滑坡",
+      "record": "0:59.96",
+      "kart": null,
+      "setup": null,
+      "publishedAt": "2026-12-29 15:23",
+      "author": "腹黑的轩轩",
+      "authorUrl": "https://space.bilibili.com/2503223",
+      "videoUrl": "https://www.bilibili.com/video/BV19g2TzrEsy/",
+      "isBest": true
+    },
+    {
+      "group": "矿山",
       "track": "矿山 曲折滑坡",
       "record": "1:00.06",
       "kart": "低音炮 V1",
@@ -1193,7 +1229,7 @@
       "author": "腹黑的轩轩",
       "authorUrl": "https://space.bilibili.com/2503223",
       "videoUrl": "https://www.bilibili.com/video/BV16D2LzjESa/",
-      "isBest": true
+      "isBest": false
     },
     {
       "group": "矿山",
