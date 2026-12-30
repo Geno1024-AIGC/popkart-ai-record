@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-30T19:07:17+08:00",
-  "count": 34,
+  "updatedAt": "2026-12-30T19:27:09+08:00",
+  "count": 35,
   "ups": [
     {
       "uid": "521467",
@@ -280,6 +280,15 @@
       "bestCount": 0,
       "collectedCount": 1,
       "fetchedAt": "2026-12-29T00:38:54+08:00"
+    },
+    {
+      "uid": "506039734",
+      "name": "红茶1柠檬",
+      "authorUrl": "https://space.bilibili.com/506039734",
+      "recordCount": 1,
+      "bestCount": 0,
+      "collectedCount": 1,
+      "fetchedAt": "2026-12-30T19:26:45+08:00"
     },
     {
       "uid": "700177905",
