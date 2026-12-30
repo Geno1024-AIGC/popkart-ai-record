@@ -124,6 +124,53 @@ def discover(cdp_args: Namespace, keywords: list[str], max_pages: int,
     return cdp.with_cdp(cdp_args, run)
 
 
+def discover_ai_channels(cdp_args: Namespace, max_pages: int,
+                         min_delay: float, max_delay: float,
+                         cutoff: int) -> list[dict]:
+    """Check recent uploads of known AI channels whose titles may omit 'AI'.
+
+    Bilibili title search cannot find these videos; refreshing a small allowlist
+    of channels by author name closes that gap without scanning every UP hourly.
+    """
+    known_uids = {p.stem.split("-", 1)[-1] for p in rb.RAW_DIR.glob("bili-*.json")}
+    uids = sorted(uid for uid in rb.AI_CHANNEL_UIDS if uid in known_uids)
+    if not uids:
+        return []
+    tracks, karts = rb.build_vocab()
+    seen = known_bvs()
+    found: list[dict] = []
+
+    def run(conn: cdp.CDP) -> list[dict]:
+        cdp.warmup(conn, None, cdp_args)
+        for uid in uids:
+            log(f"[ai-channel] uid={uid}")
+            try:
+                data = cdp.collect_one(conn, uid, None, max_pages, (min_delay, max_delay), cdp_args)
+            except Exception as exc:
+                log(f"[ai-channel] failed uid={uid}: {exc}")
+                continue
+            for v in data.get("videos") or []:
+                bv = str(v.get("bvid") or "")
+                created = v.get("created")
+                if not bv or bv in seen:
+                    continue
+                seen.add(bv)
+                if isinstance(created, (int, float)) and created > 0 and created < cutoff:
+                    continue
+                out = rb.parse_video(v, tracks, karts)
+                if out is None:
+                    continue
+                if "skip" in out:
+                    log(f"[ai-channel] skip {bv}: {out['skip']} | {v['title']}")
+                    continue
+                found.append({"video": v, "record": out["record"]})
+                log(f"[ai-channel] HIT {bv} {out['record']['record']} {out['record']['track']} "
+                    f"| {out['record']['author']} | {v['title']}")
+        return found
+
+    return cdp.with_cdp(cdp_args, run)
+
+
 def merge_raw(uid: str, videos: list[dict], fetched_at: str) -> bool:
     path = rb.RAW_DIR / f"bili-{uid}.json"
     if path.exists():
@@ -236,6 +283,11 @@ def main() -> int:
 
     hits = discover(cdp_args, args.keywords, args.max_pages, args.page_size,
                     args.min_delay, args.max_delay, cutoff)
+    seen_bvs = {hit["video"].get("bvid") for hit in hits}
+    for hit in discover_ai_channels(cdp_args, 1, args.min_delay, args.max_delay, cutoff):
+        if hit["video"].get("bvid") not in seen_bvs:
+            hits.append(hit)
+            seen_bvs.add(hit["video"].get("bvid"))
     log(f"[discover] {len(hits)} clean new record candidate(s)")
 
     if not args.write:
