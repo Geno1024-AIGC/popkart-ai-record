@@ -729,8 +729,12 @@
         : isBest
           ? '<span class="status-badge status-best">' + escapeHtml(t("status.best")) + "</span>"
           : '<span class="status-badge status-past">' + escapeHtml(t("status.superseded")) + "</span>";
+      var ownClass = recordClass(record);
+      if (ownClass !== "normal") {
+        var ownLabel = ownClass === "cardboard" ? t("tabs.special") : t("tabs.personified");
+        statusHtml = '<span class="status-note status-class">' + escapeHtml(ownLabel) + "</span> " + statusHtml;
+      }
       if (!unofficial && isBest && fastest) {
-        var ownClass = recordClass(record);
         var trackFastest = fastest[record.track] || {};
         var ms = toMs(record.record);
         var notes = [];
@@ -749,7 +753,7 @@
             );
           }
         }
-        if (notes.length) statusHtml += notes.join(" ");
+        if (notes.length) statusHtml += " " + notes.join(" ");
       }
       statusCell = '<td class="col-status">' + statusHtml + "</td>";
     }
