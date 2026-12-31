@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T00:06:01+08:00",
+  "updatedAt": "2027-01-01T00:07:16+08:00",
   "count": 37,
   "ups": [
     {
@@ -75,6 +75,15 @@
       "fetchedAt": "2026-12-29T00:34:54+08:00"
     },
     {
+      "uid": "30682427",
+      "name": "_WAKER_",
+      "authorUrl": "https://space.bilibili.com/30682427",
+      "recordCount": 6,
+      "bestCount": 5,
+      "collectedCount": 14,
+      "fetchedAt": "2027-01-01T00:07:16+08:00"
+    },
+    {
       "uid": "12295442",
       "name": "foreflying",
       "authorUrl": "https://space.bilibili.com/12295442",
@@ -82,15 +91,6 @@
       "bestCount": 0,
       "collectedCount": 14,
       "fetchedAt": "2026-12-29T00:35:02+08:00"
-    },
-    {
-      "uid": "30682427",
-      "name": "_WAKER_",
-      "authorUrl": "https://space.bilibili.com/30682427",
-      "recordCount": 5,
-      "bestCount": 4,
-      "collectedCount": 13,
-      "fetchedAt": "2026-12-29T00:35:27+08:00"
     },
     {
       "uid": "3747591831424505",
