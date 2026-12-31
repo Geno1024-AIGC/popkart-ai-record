@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T21:07:17+08:00",
+  "updatedAt": "2026-12-31T21:55:38+08:00",
   "source": {
     "name": "Bilibili",
     "note": "数据由 AI 从 B 站公开视频整理，可能存在识别/录入错误，请以原视频为准。",
@@ -1843,6 +1843,50 @@
       "author": "浅度学习_",
       "authorUrl": "https://space.bilibili.com/236005198",
       "videoUrl": "https://www.bilibili.com/video/BV1bhUqz4Ecz/",
+      "isBest": true
+    },
+    {
+      "group": "工厂",
+      "track": "工厂 陷阱车间",
+      "record": "1:34.672",
+      "kart": "疾影 迅",
+      "setup": "无改",
+      "publishedAt": "2026-12-31 11:00",
+      "author": "浅度学习_",
+      "authorUrl": "https://space.bilibili.com/236005198",
+      "videoUrl": "https://www.bilibili.com/video/BV1kp2czuEB4/",
+      "isBest": true
+    },
+    {
+      "group": "反向",
+      "track": "反向 冰河 冰峰裂谷",
+      "record": "1:41.728",
+      "kart": "疾影 迅",
+      "setup": "无改",
+      "publishedAt": "2026-12-30 11:00",
+      "author": "浅度学习_",
+      "authorUrl": "https://space.bilibili.com/236005198",
+      "videoUrl": "https://www.bilibili.com/video/BV18U2czHELJ/",
+      "tags": [
+        "反向",
+        "冰河"
+      ],
+      "isBest": true
+    },
+    {
+      "group": "反向",
+      "track": "反向 城镇 公路",
+      "record": "1:05.360",
+      "kart": "黄金风翼 V1",
+      "setup": "无改",
+      "publishedAt": "2026-12-29 11:00",
+      "author": "浅度学习_",
+      "authorUrl": "https://space.bilibili.com/236005198",
+      "videoUrl": "https://www.bilibili.com/video/BV1sf2czyEgP/",
+      "tags": [
+        "反向",
+        "城镇"
+      ],
       "isBest": true
     },
     {
