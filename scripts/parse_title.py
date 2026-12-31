@@ -311,13 +311,14 @@ def extract_kart(text: str, karts: dict[str, str]) -> tuple[str | None, list[str
 
 def extract_setup(text: str, kart: str | None, description: str | None = None) -> str | None:
     c = compact(text).lower()
+    d = compact(description or "").lower()
     parts: list[str] = []
     if any(k in compact(text) for k in ("拟人", "类人")) or (
         description and PERSONIFIED_DESC_RE.search(compact(description))
     ):
         parts.append("拟人")
-    no_pet = any(k in c for k in ("无鸟", "无宠", "无飞宠"))
-    if "无改" in c or "无改装" in c:
+    no_pet = any(k in c + d for k in ("无鸟", "无宠", "无飞宠"))
+    if "无改" in c + d or "无改装" in c + d:
         parts.append("无改、无飞宠" if no_pet else "无改")
     elif "全红满级" in c:
         parts.append("全红满级部件")

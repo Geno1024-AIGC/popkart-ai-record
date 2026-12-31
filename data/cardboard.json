@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T23:07:16+08:00",
+  "updatedAt": "2027-01-01T00:06:01+08:00",
   "source": {
     "name": "Bilibili",
     "note": "数据由 AI 从 B 站公开视频整理，可能存在识别/录入错误，请以原视频为准。",
@@ -45,6 +45,18 @@
     ]
   },
   "records": [
+    {
+      "group": "纸箱车",
+      "track": "城镇 高速公路",
+      "record": "1:22.27",
+      "kart": "纸箱车",
+      "setup": "无改、无飞宠",
+      "publishedAt": "2026-11-24 09:48",
+      "author": "V8Context",
+      "authorUrl": "https://space.bilibili.com/5097671",
+      "videoUrl": "https://www.bilibili.com/video/BV1pwydzsEyi/",
+      "isBest": true
+    },
     {
       "group": "纸箱车",
       "track": "太空 蜿蜒跑道",

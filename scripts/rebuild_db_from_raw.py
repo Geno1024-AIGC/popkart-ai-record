@@ -38,6 +38,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import parse_title as pt
+import track_vocab as tv
 import upsert_record as store
 
 RAW_DIR = ROOT / "data" / "raw"
@@ -60,68 +61,13 @@ HUMAN_SERIES = ("个人集气", "龟速练车")
 # "滑滑卡丁车" is an UP's joking title prefix.
 NON_STANDARD_MARKERS = ("倒跑",)
 
-# Canonical tracks seen in CDP-collected titles (group, full track name).
-CANONICAL_TRACKS: list[tuple[str, str]] = [
-    ("月光之城", "月光之城 秘密的下水道"),
-    ("月光之城", "月光之城 秘密通道"),
-    ("龙行华夏", "龙行华夏 日光城"),
-    ("龙行华夏", "龙行华夏 武当山道之韵"),
-    ("龙行华夏", "龙行华夏 龙之都市"),
-    ("龙行华夏", "龙行华夏 街头狂飙"),
-    ("龙行华夏", "龙行华夏 天门山奇观之旅"),
-    ("龙行华夏", "龙行华夏 龙之遗迹"),
-    ("童话世界", "童话世界 彩虹之门"),
-    ("深渊之都", "深渊之都 地平线"),
-    ("滨海大道", "滨海大道 风景"),
-    ("滨海大道", "滨海大道 赛道9"),
-    ("环游世界", "环游世界 迪拜富人区"),
-    ("黄金文明", "黄金文明 黄金坐标"),
-    ("奥林匹斯", "奥林匹斯 神殿"),
-    ("侏罗纪", "侏罗纪 恐龙岛大冒险"),
-    ("WKC", "WKC 狮城狂飙"),
-    ("WKC", "WKC 沙场拉力"),
-    ("WKC", "WKC 铃鹿赛道"),
-    ("精灵", "精灵 海底神殿"),
-    ("像素世界", "像素世界 玩具工厂"),
-    ("大城堡", "大城堡 秘密的地下室"),
-    ("墓地", "墓地 绝望之地下墓穴"),
-    ("墓地", "墓地 亡者之爪"),
-    ("墓地", "墓地 幽暗峡谷"),
-    ("刀剑", "刀剑 云中峡谷"),
-    ("刀剑", "刀剑 龙之路"),
-    ("城镇", "城镇 万里长城"),
-    ("城镇", "城镇 公路"),
-    ("城镇", "城镇 手指"),
-    ("城镇", "城镇 破碎的手指"),
-    ("城镇", "城镇 高速公路"),
-    ("城镇", "城镇 命运之桥"),
-    ("城镇", "城镇 极限竞技场"),
-    ("矿山", "矿山 危险的精炼厂"),
-    ("矿山", "矿山 曲折滑坡"),
-    ("矿山", "矿山 采矿区捷径"),
-    ("矿山", "矿山 矿物传送带"),
-    ("矿山", "矿山 冶炼厂"),
-    ("矿山", "矿山 支配者"),
-    ("森林", "森林 发夹"),
-    ("森林", "森林 崎岖下山道"),
-    ("森林", "森林 哀歌绝壁"),
-    ("海盗", "海盗 宝藏迷宫"),
-    ("海盗", "海盗 绝壁海湾"),
-    ("海盗", "海盗 大海盗船长"),
-    ("海盗", "海盗 峭壁瞭望塔"),
-    ("海盗", "海盗 破裂海浪"),
-    ("冰河", "冰河 破碎的冰山"),
-    ("冰河", "冰河 破碎雪原"),
-    ("冰河", "冰河 冰峰裂谷"),
-    ("冰山", "冰山 滑雪场"),
-    ("沙漠", "沙漠 旋转工地"),
-    ("沙漠", "沙漠 古老水渠"),
-    ("沙漠", "沙漠 巨大炼油厂"),
-    ("太空", "太空 蜿蜒跑道"),
-    ("太空", "太空 回旋走廊"),
-    ("工厂", "工厂 未完的第五区"),
-    ("工厂", "工厂 陷阱车间"),
-]
+# Full canonical track list (Wiki 赛道列表, normal + reverse-layout tracks).
+# Historical DB names are kept as aliases so existing records stay stable.
+CANONICAL_TRACKS: list[tuple[str, str]] = (
+    tv.CANONICAL_TRACKS
+    + tv.LEGACY_TRACKS
+    + [("反向", name) for name in tv.REVERSE_TRACKS]
+)
 
 CANONICAL_KARTS: list[str] = [
     "疾影 迅", "光明骑士 迅", "白骑士", "黄金风翼 V1", "等离子 FXT-R",
@@ -154,6 +100,19 @@ OVERRIDES: dict[str, dict] = {
     "BV1BrmmziEBx": {"track": ("龙行华夏", "龙行华夏 龙之都市")},
     "BV17P1WzoEbT": {"track": ("海盗", "海盗 绝壁海湾"), "kart": "疾影 迅"},
     "BV1hkC2zGEzS": {"track": ("龙行华夏", "龙行华夏 天门山奇观之旅"), "kart": "光明骑士 迅"},
+    # Description-only records: title has no time and/or track, but the uploader's
+    # own description explicitly states the single-kart time trial result.
+    "BV1DwsB6XEPP": {"time": "1:39.84", "track": ("城镇", "城镇 手指"), "kart": "练习卡丁车 V1"},
+    "BV1UPsB6nECv": {"time": "1:08.52", "track": ("城镇", "城镇 运河"), "kart": "练习卡丁车 V1"},
+    "BV1VRsq6tE6o": {"time": "1:42.30", "track": ("城镇", "城镇 高速公路"), "kart": "练习卡丁车 V1"},
+    "BV1wnyuzdECN": {"time": "1:40.97", "track": ("城镇", "城镇 高速公路"), "kart": "练习卡丁车 V1"},
+    "BV1y7ynz4Ewo": {"time": "1:40.54", "track": ("城镇", "城镇 高速公路"), "kart": "练习卡丁车 V1"},
+    "BV1Y6ynzrEsP": {"time": "1:35.93", "track": ("城镇", "城镇 高速公路"), "kart": "疾影 迅"},
+    "BV1pwydzsEyi": {"time": "1:22.27", "track": ("城镇", "城镇 高速公路"), "kart": "纸箱车"},
+    "BV17Yk9zBEaD": {"time": "1:25.85", "track": ("龙行华夏", "龙行华夏 武当山道之韵")},
+    "BV1GHCLzxEqU": {"time": "1:26.944", "track": ("森林", "森林 崎岖下山道"), "kart": "光明骑士 迅"},
+    "BV1S7UJzGELZ": {"time": "2:15.640", "track": ("沙漠", "沙漠 旋转工地"), "kart": "雷霆 R4"},
+    "BV1viUfzYEDH": {"time": "2:25.88", "track": ("沙漠", "沙漠 被遗忘的记忆"), "kart": "光明骑士 迅"},
     # Kart / setup names taken from the description.
     "BV1ytmozTEUD": {"kart": "黄金风翼 V1", "setup": "无改、无飞宠"},
     "BV1CkCbzEE1n": {"kart": "残破玩偶宝宝 迅"},
@@ -166,9 +125,35 @@ OVERRIDES: dict[str, dict] = {
 def build_vocab() -> tuple[dict[str, tuple[str, str]], dict[str, str]]:
     """Static vocabularies, independent of the current DB contents."""
     tracks = dict(pt.TRACK_ALIASES)
+    # Normal tracks first, then reverse-layout tracks ("反向 <track>"). The
+    # slightly longer reverse keys win on full-name matches, while explicit
+    # TRACK_ALIASES / OVERRIDES below pin down shorthand titles.
     for group, full in CANONICAL_TRACKS:
-        tracks[pt.compact(full)] = (group, full)
-        tracks[pt.compact(full.split(" ", 1)[-1])] = (group, full)
+        if not full.startswith("反向 "):
+            tracks[pt.compact(full)] = (group, full)
+    for group, full in CANONICAL_TRACKS:
+        if full.startswith("反向 "):
+            tracks[pt.compact(full)] = (group, full)
+    # Short (theme-less) aliases are added only when unambiguous across the full
+    # vocabulary; e.g. "运河" alone would collide between 城镇 运河 and
+    # 龙行华夏 龙之运河, so those tracks must be written with their theme.
+    short_counts: dict[str, set[str]] = {}
+    for group, full in CANONICAL_TRACKS:
+        if " " in full and not full.startswith("反向 "):
+            short_counts.setdefault(pt.compact(full.split(" ", 1)[1]), set()).add(full)
+    for group, full in CANONICAL_TRACKS:
+        if " " in full and not full.startswith("反向 "):
+            short = pt.compact(full.split(" ", 1)[1])
+            if len(short_counts.get(short, ())) == 1:
+                tracks[short] = (group, full)
+    # Short reverse forms like "反向城镇公路" / "反向沙漠旋转工地" are also valid
+    # aliases, since they explicitly carry the 反向 marker.
+    for group, full in CANONICAL_TRACKS:
+        if full.startswith("反向 "):
+            tracks[pt.compact(full.replace("反向 ", "反向", 1))] = (group, full)
+    # Explicit aliases (including the few intentionally ambiguous short forms)
+    # always take precedence over generated short keys.
+    tracks.update(pt.TRACK_ALIASES)
     karts = dict(pt.KART_ALIASES)
     for kart in CANONICAL_KARTS:
         karts[pt.compact(kart).lower()] = kart
