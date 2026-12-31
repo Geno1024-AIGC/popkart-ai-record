@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T00:07:16+08:00",
+  "updatedAt": "2027-01-01T01:07:16+08:00",
   "source": {
     "name": "Bilibili",
     "note": "数据由 AI 从 B 站公开视频整理，可能存在识别/录入错误，请以原视频为准。",
@@ -55,6 +55,18 @@
       "author": "腹黑的轩轩",
       "authorUrl": "https://space.bilibili.com/2503223",
       "videoUrl": "https://www.bilibili.com/video/BV1kMSszmEns/",
+      "isBest": true
+    },
+    {
+      "group": "龙行华夏",
+      "track": "龙行华夏 龙之运河",
+      "record": "1:49.26",
+      "kart": null,
+      "setup": "拟人；无改",
+      "publishedAt": "2027-01-01 01:06",
+      "author": "腹黑的轩轩",
+      "authorUrl": "https://space.bilibili.com/2503223",
+      "videoUrl": "https://www.bilibili.com/video/BV16o2bzSEVm/",
       "isBest": true
     },
     {
