@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T22:07:16+08:00",
+  "updatedAt": "2026-12-31T23:07:16+08:00",
   "count": 37,
   "ups": [
     {
@@ -120,6 +120,15 @@
       "fetchedAt": "2026-12-30T19:07:17+08:00"
     },
     {
+      "uid": "430664209",
+      "name": "四叶草syce",
+      "authorUrl": "https://space.bilibili.com/430664209",
+      "recordCount": 3,
+      "bestCount": 1,
+      "collectedCount": 14,
+      "fetchedAt": "2026-12-31T23:07:16+08:00"
+    },
+    {
       "uid": "63647654",
       "name": "陶吉吉日勺音乐产房",
       "authorUrl": "https://space.bilibili.com/63647654",
@@ -163,15 +172,6 @@
       "bestCount": 0,
       "collectedCount": 21,
       "fetchedAt": "2026-12-30T07:07:18+08:00"
-    },
-    {
-      "uid": "430664209",
-      "name": "四叶草syce",
-      "authorUrl": "https://space.bilibili.com/430664209",
-      "recordCount": 2,
-      "bestCount": 1,
-      "collectedCount": 13,
-      "fetchedAt": "2026-12-30T09:07:07+08:00"
     },
     {
       "uid": "2341097",
