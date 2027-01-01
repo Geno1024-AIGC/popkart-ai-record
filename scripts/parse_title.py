@@ -44,6 +44,7 @@ TRACK_ALIASES: dict[str, tuple[str, str]] = {
     # Shorthand seen in titles (no theme prefix / ambiguous name)
     "拉时间塔": ("冒险岛", "冒险岛 拉克兰噩梦时间塔"),
     "时间塔": ("冒险岛", "冒险岛 拉克兰噩梦时间塔"),
+    "长城": ("城镇", "城镇 万里长城"),
     "城高": ("城镇", "城镇 高速公路"),
     "成高": ("城镇", "城镇 高速公路"),
     "城镇高速": ("城镇", "城镇 高速公路"),

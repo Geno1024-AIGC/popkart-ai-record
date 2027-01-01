@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T14:17:01+08:00",
+  "updatedAt": "2027-01-01T15:05:57+08:00",
   "source": {
     "name": "Bilibili",
     "note": "数据由 AI 从 B 站公开视频整理，可能存在识别/录入错误，请以原视频为准。",
@@ -344,6 +344,17 @@
     },
     {
       "group": "城镇",
+      "track": "城镇 万里长城",
+      "record": "1:30.78",
+      "kart": "低音炮 V1",
+      "setup": "无改、无飞宠",
+      "publishedAt": "2027-01-01 12:52",
+      "author": "半时方糖",
+      "authorUrl": "https://space.bilibili.com/176058304",
+      "videoUrl": "https://www.bilibili.com/video/BV1x22hzNEC7/"
+    },
+    {
+      "group": "城镇",
       "track": "城镇 比萨斜塔",
       "record": "0:55.392",
       "kart": null,
@@ -396,17 +407,6 @@
       "author": "Black·Lotus.",
       "authorUrl": "https://space.bilibili.com/521467",
       "videoUrl": "https://www.bilibili.com/video/BV1yWU7z8E39/"
-    },
-    {
-      "group": "城镇",
-      "track": "城镇 万里长城",
-      "record": "1:32.38",
-      "kart": "低音炮 V1",
-      "setup": "无改、无飞宠",
-      "publishedAt": "2026-12-19 15:18",
-      "author": "Black·Lotus.",
-      "authorUrl": "https://space.bilibili.com/521467",
-      "videoUrl": "https://www.bilibili.com/video/BV1BtUVz3EDT/"
     },
     {
       "group": "城镇",
