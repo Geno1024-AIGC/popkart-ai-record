@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T22:07:17+08:00",
+  "updatedAt": "2027-01-01T23:07:16+08:00",
   "count": 37,
   "ups": [
     {
@@ -147,6 +147,15 @@
       "fetchedAt": "2026-12-29T00:35:50+08:00"
     },
     {
+      "uid": "383628853",
+      "name": "全球搜集官",
+      "authorUrl": "https://space.bilibili.com/383628853",
+      "recordCount": 3,
+      "bestCount": 2,
+      "collectedCount": 30,
+      "fetchedAt": "2027-01-01T23:07:16+08:00"
+    },
+    {
       "uid": "63647654",
       "name": "陶吉吉日勺音乐产房",
       "authorUrl": "https://space.bilibili.com/63647654",
@@ -172,15 +181,6 @@
       "bestCount": 0,
       "collectedCount": 32,
       "fetchedAt": "2026-12-29T00:36:17+08:00"
-    },
-    {
-      "uid": "383628853",
-      "name": "全球搜集官",
-      "authorUrl": "https://space.bilibili.com/383628853",
-      "recordCount": 2,
-      "bestCount": 1,
-      "collectedCount": 29,
-      "fetchedAt": "2026-12-30T20:07:32+08:00"
     },
     {
       "uid": "384003045",

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T22:07:17+08:00",
+  "updatedAt": "2027-01-01T23:07:16+08:00",
   "source": {
     "name": "Bilibili",
     "note": "数据由 AI 从 B 站公开视频整理，可能存在识别/录入错误，请以原视频为准。",
@@ -535,6 +535,18 @@
       "author": "浅度学习_",
       "authorUrl": "https://space.bilibili.com/236005198",
       "videoUrl": "https://www.bilibili.com/video/BV1uw1mzjEUU/",
+      "isBest": true
+    },
+    {
+      "group": "墓地",
+      "track": "墓地 亡者之爪",
+      "record": "1:28.36",
+      "kart": null,
+      "setup": null,
+      "publishedAt": "2027-01-01 21:55",
+      "author": "全球搜集官",
+      "authorUrl": "https://space.bilibili.com/383628853",
+      "videoUrl": "https://www.bilibili.com/video/BV1ie2vzfErN/",
       "isBest": true
     },
     {
