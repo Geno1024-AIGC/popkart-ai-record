@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T13:07:16+08:00",
+  "updatedAt": "2027-01-01T14:07:16+08:00",
   "count": 37,
   "ups": [
     {
@@ -79,7 +79,7 @@
       "name": "_WAKER_",
       "authorUrl": "https://space.bilibili.com/30682427",
       "recordCount": 6,
-      "bestCount": 5,
+      "bestCount": 4,
       "collectedCount": 14,
       "fetchedAt": "2027-01-01T00:07:16+08:00"
     },
@@ -145,6 +145,15 @@
       "bestCount": 2,
       "collectedCount": 5,
       "fetchedAt": "2026-12-29T00:35:57+08:00"
+    },
+    {
+      "uid": "3747604112346793",
+      "name": "温哥华跑跑卡丁车之神",
+      "authorUrl": "https://space.bilibili.com/3747604112346793",
+      "recordCount": 3,
+      "bestCount": 1,
+      "collectedCount": 3,
+      "fetchedAt": "2027-01-01T14:07:16+08:00"
     },
     {
       "uid": "22738471",
@@ -237,13 +246,13 @@
       "fetchedAt": "2026-12-30T19:47:13+08:00"
     },
     {
-      "uid": "3747604112346793",
-      "name": "温哥华跑跑卡丁车之神",
-      "authorUrl": "https://space.bilibili.com/3747604112346793",
+      "uid": "700177905",
+      "name": "除非花手搖過我",
+      "authorUrl": "https://space.bilibili.com/700177905",
       "recordCount": 2,
-      "bestCount": 1,
+      "bestCount": 2,
       "collectedCount": 2,
-      "fetchedAt": "2026-12-29T10:32:41+08:00"
+      "fetchedAt": "2027-01-01T14:07:16+08:00"
     },
     {
       "uid": "3546757591992554",
@@ -307,15 +316,6 @@
       "bestCount": 0,
       "collectedCount": 1,
       "fetchedAt": "2026-12-30T19:26:45+08:00"
-    },
-    {
-      "uid": "700177905",
-      "name": "除非花手搖過我",
-      "authorUrl": "https://space.bilibili.com/700177905",
-      "recordCount": 1,
-      "bestCount": 1,
-      "collectedCount": 1,
-      "fetchedAt": "2026-12-29T11:05:59+08:00"
     },
     {
       "uid": "2416293",

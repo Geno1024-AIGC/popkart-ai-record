@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T13:07:16+08:00",
+  "updatedAt": "2027-01-01T14:07:16+08:00",
   "source": {
     "name": "Bilibili",
     "note": "数据由 AI 从 B 站公开视频整理，可能存在识别/录入错误，请以原视频为准。",
@@ -333,6 +333,28 @@
     },
     {
       "group": "城镇",
+      "track": "城镇 高速公路",
+      "record": "1:26.192",
+      "kart": "低音炮 V1",
+      "setup": "无改、无飞宠",
+      "publishedAt": "2027-01-01 13:39",
+      "author": "温哥华跑跑卡丁车之神",
+      "authorUrl": "https://space.bilibili.com/3747604112346793",
+      "videoUrl": "https://www.bilibili.com/video/BV1sX2hzcEVX/"
+    },
+    {
+      "group": "城镇",
+      "track": "城镇 比萨斜塔",
+      "record": "0:55.392",
+      "kart": null,
+      "setup": null,
+      "publishedAt": "2027-01-01 12:52",
+      "author": "除非花手搖過我",
+      "authorUrl": "https://space.bilibili.com/700177905",
+      "videoUrl": "https://www.bilibili.com/video/BV1m22hzNEiy/"
+    },
+    {
+      "group": "城镇",
       "track": "城镇 命运之桥",
       "record": "1:45.32",
       "kart": null,
@@ -341,17 +363,6 @@
       "author": "腹黑的轩轩",
       "authorUrl": "https://space.bilibili.com/2503223",
       "videoUrl": "https://www.bilibili.com/video/BV1pj2gzNE4S/"
-    },
-    {
-      "group": "城镇",
-      "track": "城镇 高速公路",
-      "record": "1:26.512",
-      "kart": "低音炮 V1",
-      "setup": "无改、无飞宠",
-      "publishedAt": "2026-12-29 07:00",
-      "author": "温哥华跑跑卡丁车之神",
-      "authorUrl": "https://space.bilibili.com/3747604112346793",
-      "videoUrl": "https://www.bilibili.com/video/BV1BY2AzgEzo/"
     },
     {
       "group": "城镇",
@@ -407,17 +418,6 @@
       "author": "明山与",
       "authorUrl": "https://space.bilibili.com/302216576",
       "videoUrl": "https://www.bilibili.com/video/BV1A5UFzCEo5/"
-    },
-    {
-      "group": "城镇",
-      "track": "城镇 比萨斜塔",
-      "record": "0:58.28",
-      "kart": null,
-      "setup": null,
-      "publishedAt": "2026-12-08 02:53",
-      "author": "_WAKER_",
-      "authorUrl": "https://space.bilibili.com/30682427",
-      "videoUrl": "https://www.bilibili.com/video/BV1qikdz5E6M/"
     },
     {
       "group": "城镇",
