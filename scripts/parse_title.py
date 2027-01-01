@@ -41,6 +41,9 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # Track aliases not derivable from canonical names in data/records-all.json.
 TRACK_ALIASES: dict[str, tuple[str, str]] = {
+    # Shorthand seen in titles (no theme prefix / ambiguous name)
+    "拉时间塔": ("冒险岛", "冒险岛 拉克兰噩梦时间塔"),
+    "时间塔": ("冒险岛", "冒险岛 拉克兰噩梦时间塔"),
     "城高": ("城镇", "城镇 高速公路"),
     "成高": ("城镇", "城镇 高速公路"),
     "城镇高速": ("城镇", "城镇 高速公路"),

@@ -113,6 +113,8 @@ OVERRIDES: dict[str, dict] = {
     "BV1GHCLzxEqU": {"time": "1:26.944", "track": ("森林", "森林 崎岖下山道"), "kart": "光明骑士 迅"},
     "BV1S7UJzGELZ": {"time": "2:15.640", "track": ("沙漠", "沙漠 旋转工地"), "kart": "雷霆 R4"},
     "BV1viUfzYEDH": {"time": "2:25.88", "track": ("沙漠", "沙漠 被遗忘的记忆"), "kart": "光明骑士 迅"},
+    # User-confirmed AI record; title compares AI vs human time (1.32.36 is AI).
+    "BV1CL2YzPENs": {"time": "1:32.36", "track": ("冒险岛", "冒险岛 拉克兰噩梦时间塔")},
     # Kart / setup names taken from the description.
     "BV1ytmozTEUD": {"kart": "黄金风翼 V1", "setup": "无改、无飞宠"},
     "BV1CkCbzEE1n": {"kart": "残破玩偶宝宝 迅"},

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T14:07:16+08:00",
+  "updatedAt": "2027-01-01T14:17:01+08:00",
   "count": 37,
   "ups": [
     {
@@ -12,6 +12,15 @@
       "fetchedAt": "2026-12-29T00:33:13+08:00"
     },
     {
+      "uid": "217098121",
+      "name": "云霄9653",
+      "authorUrl": "https://space.bilibili.com/217098121",
+      "recordCount": 20,
+      "bestCount": 9,
+      "collectedCount": 32,
+      "fetchedAt": "2026-12-29T00:33:30+08:00"
+    },
+    {
       "uid": "2503223",
       "name": "腹黑的轩轩",
       "authorUrl": "https://space.bilibili.com/2503223",
@@ -19,15 +28,6 @@
       "bestCount": 19,
       "collectedCount": 22,
       "fetchedAt": "2027-01-01T01:07:16+08:00"
-    },
-    {
-      "uid": "217098121",
-      "name": "云霄9653",
-      "authorUrl": "https://space.bilibili.com/217098121",
-      "recordCount": 19,
-      "bestCount": 8,
-      "collectedCount": 31,
-      "fetchedAt": "2026-12-29T00:33:30+08:00"
     },
     {
       "uid": "236005198",

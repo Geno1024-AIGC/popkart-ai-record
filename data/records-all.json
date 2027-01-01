@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T14:07:16+08:00",
+  "updatedAt": "2027-01-01T14:17:01+08:00",
   "source": {
     "name": "Bilibili",
     "note": "数据由 AI 从 B 站公开视频整理，可能存在识别/录入错误，请以原视频为准。",
@@ -2087,6 +2087,18 @@
         "反向",
         "沙漠"
       ],
+      "isBest": true
+    },
+    {
+      "group": "冒险岛",
+      "track": "冒险岛 拉克兰噩梦时间塔",
+      "record": "1:32.36",
+      "kart": null,
+      "setup": null,
+      "publishedAt": "2027-01-01 10:06",
+      "author": "云霄9653",
+      "authorUrl": "https://space.bilibili.com/217098121",
+      "videoUrl": "https://www.bilibili.com/video/BV1CL2YzPENs/",
       "isBest": true
     }
   ]
