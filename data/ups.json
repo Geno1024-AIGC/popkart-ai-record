@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T18:07:16+08:00",
+  "updatedAt": "2027-01-01T19:07:16+08:00",
   "count": 37,
   "ups": [
     {
@@ -7,7 +7,7 @@
       "name": "Black·Lotus.",
       "authorUrl": "https://space.bilibili.com/521467",
       "recordCount": 36,
-      "bestCount": 12,
+      "bestCount": 11,
       "collectedCount": 38,
       "fetchedAt": "2026-12-29T00:33:13+08:00"
     },
@@ -129,6 +129,15 @@
       "fetchedAt": "2026-12-29T00:35:50+08:00"
     },
     {
+      "uid": "176058304",
+      "name": "半时方糖",
+      "authorUrl": "https://space.bilibili.com/176058304",
+      "recordCount": 4,
+      "bestCount": 3,
+      "collectedCount": 4,
+      "fetchedAt": "2027-01-01T19:07:16+08:00"
+    },
+    {
       "uid": "430664209",
       "name": "四叶草syce",
       "authorUrl": "https://space.bilibili.com/430664209",
@@ -145,15 +154,6 @@
       "bestCount": 2,
       "collectedCount": 5,
       "fetchedAt": "2026-12-29T00:35:57+08:00"
-    },
-    {
-      "uid": "176058304",
-      "name": "半时方糖",
-      "authorUrl": "https://space.bilibili.com/176058304",
-      "recordCount": 3,
-      "bestCount": 2,
-      "collectedCount": 3,
-      "fetchedAt": "2026-12-30T19:47:13+08:00"
     },
     {
       "uid": "3747604112346793",
