@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T19:07:16+08:00",
+  "updatedAt": "2027-01-01T20:07:16+08:00",
   "source": {
     "name": "Bilibili",
     "note": "数据由 AI 从 B 站公开视频整理，可能存在识别/录入错误，请以原视频为准。",
@@ -240,6 +240,18 @@
     {
       "group": "童话世界",
       "track": "童话世界 彩虹之门",
+      "record": "1:50.48",
+      "kart": "低音炮 V1",
+      "setup": "无改、无飞宠",
+      "publishedAt": "2027-01-01 19:07",
+      "author": "半时方糖",
+      "authorUrl": "https://space.bilibili.com/176058304",
+      "videoUrl": "https://www.bilibili.com/video/BV1B32izeEij/",
+      "isBest": true
+    },
+    {
+      "group": "童话世界",
+      "track": "童话世界 彩虹之门",
       "record": "1:52.46",
       "kart": "疾影 迅",
       "setup": "无改、无飞宠",
@@ -247,7 +259,7 @@
       "author": "半时方糖",
       "authorUrl": "https://space.bilibili.com/176058304",
       "videoUrl": "https://www.bilibili.com/video/BV1E32izeEp8/",
-      "isBest": true
+      "isBest": false
     },
     {
       "group": "童话世界",
@@ -536,6 +548,18 @@
       "authorUrl": "https://space.bilibili.com/383628853",
       "videoUrl": "https://www.bilibili.com/video/BV1qU2CzHEaH/",
       "isBest": true
+    },
+    {
+      "group": "墓地",
+      "track": "墓地 亡者之爪",
+      "record": "1:28.768",
+      "kart": null,
+      "setup": "无改、无飞宠",
+      "publishedAt": "2027-01-01 19:56",
+      "author": "四叶草syce",
+      "authorUrl": "https://space.bilibili.com/430664209",
+      "videoUrl": "https://www.bilibili.com/video/BV1h12vzHE7T/",
+      "isBest": false
     },
     {
       "group": "墓地",
