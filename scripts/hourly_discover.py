@@ -65,6 +65,19 @@ def known_bvs() -> set[str]:
     return bvs
 
 
+def fetch_video_tags(conn: cdp.CDP, bvid: str) -> list[str]:
+    """Read Bilibili video tags (often declare AI when title/description do not)."""
+    url = f"https://api.bilibili.com/x/tag/archive/tags?bvid={bvid}"
+    expr = f"fetch({json.dumps(url)},{{credentials:'include'}}).then(r=>r.text())"
+    try:
+        payload = json.loads(conn.evaluate(expr) or "{}")
+    except Exception:
+        return []
+    if payload.get("code") != 0:
+        return []
+    return [str(t.get("tag_name") or "") for t in (payload.get("data") or []) if t.get("tag_name")]
+
+
 def discover(cdp_args: Namespace, keywords: list[str], max_pages: int,
              page_size: int, min_delay: float, max_delay: float,
              cutoff: int) -> list[dict]:
@@ -73,8 +86,11 @@ def discover(cdp_args: Namespace, keywords: list[str], max_pages: int,
     seen: set[str] = set()
     tracks, karts = rb.build_vocab()
     found: list[dict] = []
+    tag_cache: dict[str, list[str]] = {}
+    tag_checks = 0
 
     def run(conn: cdp.CDP) -> list[dict]:
+        nonlocal tag_checks
         cdp.warmup(conn, None, cdp_args)
         for kw in keywords:
             log(f"[discover] keyword={kw!r}")
@@ -105,6 +121,19 @@ def discover(cdp_args: Namespace, keywords: list[str], max_pages: int,
                     v = cdp.normalize_item(item, uid, item.get("author"))
                     v["_uid"] = uid
                     out = rb.parse_video(v, tracks, karts)
+                    # Videos surfaced by AI keywords may lack "AI" in title and
+                    # description while carrying an AI video tag. Check tags for
+                    # a bounded number of such candidates before discarding.
+                    if out is None and "ai" in kw.lower() and tag_checks < 40:
+                        if bvid not in tag_cache:
+                            tag_checks += 1
+                            tag_cache[bvid] = fetch_video_tags(conn, bvid)
+                        tags = tag_cache[bvid]
+                        if any(any(m in t.lower() for m in rb.AI_TAG_MARKERS) for t in tags):
+                            v["tags"] = tags
+                            out = rb.parse_video(v, tracks, karts)
+                            if out is not None and "skip" not in out:
+                                log(f"[discover] AI tag hit {bvid}: {tags} | {v['title']}")
                     if out is None:
                         continue
                     if "skip" in out:

@@ -47,6 +47,12 @@ AI_MARKERS = (
     "ai", "tas", "gpt", "拟人", "类人", "强化学习", "机器学习", "神经网络",
     "ppo", "kartsim", "训练", "算法", "大模型", "claude", "rl",
 )
+# Bilibili video tags can declare an AI run even when the title/description omit
+# "AI" (e.g. 半时方糖 tags every record video "跑跑卡丁车AI" / "AI玩游戏").
+AI_TAG_MARKERS = (
+    "跑跑卡丁车ai", "ai跑跑卡丁车", "ai跑跑", "ai玩游戏", "ai纪录",
+    "ai记录", "ai车手", "kartsim", "强化学习", "机器学习", "神经网络",
+)
 # UPs whose record videos often do not spell "AI" in the title/description.
 AI_CHANNEL_UIDS = {
     "217098121",  # 云霄9653
@@ -203,6 +209,9 @@ def is_ai_candidate(v: dict) -> bool:
     if str(v.get("_uid")) in AI_CHANNEL_UIDS:
         return True
     if any(m in text for m in AI_MARKERS):
+        return True
+    tags = " ".join(str(t).lower() for t in (v.get("tags") or []))
+    if any(m in tags for m in AI_TAG_MARKERS):
         return True
     # AI vs human title without an explicit AI keyword (TGG总冠军低调).
     if "你快我" in title and "我回你" in title:
