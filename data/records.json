@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T10:07:27+08:00",
+  "updatedAt": "2027-01-02T11:07:17+08:00",
   "source": {
     "name": "Bilibili",
     "note": "数据由 AI 从 B 站公开视频整理，可能存在识别/录入错误，请以原视频为准。",
@@ -598,13 +598,13 @@
     {
       "group": "沙漠",
       "track": "沙漠 旋转工地",
-      "record": "1:42.97",
-      "kart": "疾影 迅",
-      "setup": "无改",
-      "publishedAt": "2026-12-30 12:00",
-      "author": "whoiszero_",
-      "authorUrl": "https://space.bilibili.com/19971959",
-      "videoUrl": "https://www.bilibili.com/video/BV1A926zHEuZ/"
+      "record": "1:39.28",
+      "kart": null,
+      "setup": null,
+      "publishedAt": "2027-01-02 10:37",
+      "author": "腹黑的轩轩",
+      "authorUrl": "https://space.bilibili.com/2503223",
+      "videoUrl": "https://www.bilibili.com/video/BV1q8mTzQE7T/"
     },
     {
       "group": "沙漠",

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T10:07:27+08:00",
+  "updatedAt": "2027-01-02T11:07:17+08:00",
   "count": 37,
   "ups": [
     {
@@ -15,10 +15,10 @@
       "uid": "2503223",
       "name": "腹黑的轩轩",
       "authorUrl": "https://space.bilibili.com/2503223",
-      "recordCount": 22,
-      "bestCount": 21,
-      "collectedCount": 24,
-      "fetchedAt": "2027-01-02T06:07:18+08:00"
+      "recordCount": 23,
+      "bestCount": 22,
+      "collectedCount": 25,
+      "fetchedAt": "2027-01-02T11:07:17+08:00"
     },
     {
       "uid": "217098121",
@@ -52,7 +52,7 @@
       "name": "whoiszero_",
       "authorUrl": "https://space.bilibili.com/19971959",
       "recordCount": 10,
-      "bestCount": 1,
+      "bestCount": 0,
       "collectedCount": 10,
       "fetchedAt": "2026-12-30T12:07:07+08:00"
     },
