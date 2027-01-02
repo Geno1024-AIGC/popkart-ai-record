@@ -119,8 +119,14 @@ OVERRIDES: dict[str, dict] = {
     "BV1GHCLzxEqU": {"time": "1:26.944", "track": ("森林", "森林 崎岖下山道"), "kart": "光明骑士 迅"},
     "BV1S7UJzGELZ": {"time": "2:15.640", "track": ("沙漠", "沙漠 旋转工地"), "kart": "雷霆 R4"},
     "BV1viUfzYEDH": {"time": "2:25.88", "track": ("沙漠", "沙漠 被遗忘的记忆"), "kart": "光明骑士 迅"},
-    # User-confirmed AI record; title compares AI vs human time (1.32.36 is AI).
+    # User-confirmed AI records; title compares AI vs human time (first time is AI).
     "BV1CL2YzPENs": {"time": "1:32.36", "track": ("冒险岛", "冒险岛 拉克兰噩梦时间塔")},
+    "BV15Fm3zfEiY": {"time": "1:52.76", "track": ("童话世界", "童话世界 彩虹之门")},
+    "BV1LR2ez4ExK": {"time": "1:20.71", "track": ("月光之城", "月光之城 浮空要塞")},
+    "BV1Ha2DzjE7d": {"time": "1:32.80", "track": ("神之国度", "神之国度 奥丁宫殿")},
+    "BV1y722zgEyp": {"time": "1:43.44", "track": ("海盗", "海盗 绝壁海湾")},
+    "BV1CR2gzuEmV": {"time": "1:00.97", "track": ("环游世界", "环游世界 里约滑坡")},
+    "BV1GK2NzqEoz": {"time": "1:20.20", "track": ("神之国度", "神之国度 诸神世界")},
     # Kart / setup names taken from the description.
     "BV1ytmozTEUD": {"kart": "黄金风翼 V1", "setup": "无改、无飞宠"},
     "BV1CkCbzEE1n": {"kart": "残破玩偶宝宝 迅"},

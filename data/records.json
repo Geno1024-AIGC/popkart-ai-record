@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-03T01:07:32+08:00",
+  "updatedAt": "2027-01-03T01:08:31+08:00",
   "source": {
     "name": "Bilibili",
     "note": "数据由 AI 从 B 站公开视频整理，可能存在识别/录入错误，请以原视频为准。",
@@ -47,6 +47,17 @@
     ]
   },
   "records": [
+    {
+      "group": "月光之城",
+      "track": "月光之城 浮空要塞",
+      "record": "1:20.71",
+      "kart": null,
+      "setup": null,
+      "publishedAt": "2027-01-01 22:19",
+      "author": "云霄9653",
+      "authorUrl": "https://space.bilibili.com/217098121",
+      "videoUrl": "https://www.bilibili.com/video/BV1LR2ez4ExK/"
+    },
     {
       "group": "月光之城",
       "track": "月光之城 秘密通道",
@@ -189,6 +200,17 @@
       "author": "腹黑的轩轩",
       "authorUrl": "https://space.bilibili.com/2503223",
       "videoUrl": "https://www.bilibili.com/video/BV1MbmKzeELk/"
+    },
+    {
+      "group": "环游世界",
+      "track": "环游世界 里约滑坡",
+      "record": "1:00.97",
+      "kart": null,
+      "setup": null,
+      "publishedAt": "2026-12-29 22:53",
+      "author": "云霄9653",
+      "authorUrl": "https://space.bilibili.com/217098121",
+      "videoUrl": "https://www.bilibili.com/video/BV1CR2gzuEmV/"
     },
     {
       "group": "环游世界",
@@ -522,6 +544,17 @@
     },
     {
       "group": "海盗",
+      "track": "海盗 绝壁海湾",
+      "record": "1:43.44",
+      "kart": null,
+      "setup": null,
+      "publishedAt": "2026-12-30 21:49",
+      "author": "云霄9653",
+      "authorUrl": "https://space.bilibili.com/217098121",
+      "videoUrl": "https://www.bilibili.com/video/BV1y722zgEyp/"
+    },
+    {
+      "group": "海盗",
       "track": "海盗 鲨鱼岛",
       "record": "2:01.13",
       "kart": "疾影 迅",
@@ -563,17 +596,6 @@
       "author": "云霄9653",
       "authorUrl": "https://space.bilibili.com/217098121",
       "videoUrl": "https://www.bilibili.com/video/BV1MWUyzLEr9/"
-    },
-    {
-      "group": "海盗",
-      "track": "海盗 绝壁海湾",
-      "record": "1:46.91",
-      "kart": "疾影 迅",
-      "setup": null,
-      "publishedAt": "2026-12-12 00:02",
-      "author": "TGG总冠军低调",
-      "authorUrl": "https://space.bilibili.com/93723755",
-      "videoUrl": "https://www.bilibili.com/video/BV155CozGEi6/"
     },
     {
       "group": "冰河",
@@ -766,6 +788,28 @@
       "author": "云霄9653",
       "authorUrl": "https://space.bilibili.com/217098121",
       "videoUrl": "https://www.bilibili.com/video/BV1CL2YzPENs/"
+    },
+    {
+      "group": "神之国度",
+      "track": "神之国度 奥丁宫殿",
+      "record": "1:32.80",
+      "kart": null,
+      "setup": null,
+      "publishedAt": "2026-12-31 12:14",
+      "author": "云霄9653",
+      "authorUrl": "https://space.bilibili.com/217098121",
+      "videoUrl": "https://www.bilibili.com/video/BV1Ha2DzjE7d/"
+    },
+    {
+      "group": "神之国度",
+      "track": "神之国度 诸神世界",
+      "record": "1:20.20",
+      "kart": null,
+      "setup": null,
+      "publishedAt": "2026-12-29 11:44",
+      "author": "云霄9653",
+      "authorUrl": "https://space.bilibili.com/217098121",
+      "videoUrl": "https://www.bilibili.com/video/BV1GK2NzqEoz/"
     }
   ]
 }

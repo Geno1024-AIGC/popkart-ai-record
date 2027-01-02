@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-03T01:07:32+08:00",
+  "updatedAt": "2027-01-03T01:08:31+08:00",
   "count": 39,
   "ups": [
     {
@@ -12,6 +12,15 @@
       "fetchedAt": "2027-01-02T10:07:27+08:00"
     },
     {
+      "uid": "217098121",
+      "name": "云霄9653",
+      "authorUrl": "https://space.bilibili.com/217098121",
+      "recordCount": 26,
+      "bestCount": 14,
+      "collectedCount": 41,
+      "fetchedAt": "2027-01-03T01:08:01+08:00"
+    },
+    {
       "uid": "2503223",
       "name": "腹黑的轩轩",
       "authorUrl": "https://space.bilibili.com/2503223",
@@ -19,15 +28,6 @@
       "bestCount": 21,
       "collectedCount": 25,
       "fetchedAt": "2027-01-02T11:07:17+08:00"
-    },
-    {
-      "uid": "217098121",
-      "name": "云霄9653",
-      "authorUrl": "https://space.bilibili.com/217098121",
-      "recordCount": 20,
-      "bestCount": 9,
-      "collectedCount": 32,
-      "fetchedAt": "2026-12-29T00:33:30+08:00"
     },
     {
       "uid": "236005198",
@@ -70,7 +70,7 @@
       "name": "TGG总冠军低调",
       "authorUrl": "https://space.bilibili.com/93723755",
       "recordCount": 7,
-      "bestCount": 1,
+      "bestCount": 0,
       "collectedCount": 73,
       "fetchedAt": "2026-12-29T00:34:54+08:00"
     },
