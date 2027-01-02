@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T19:07:16+08:00",
+  "updatedAt": "2027-01-02T20:07:16+08:00",
   "source": {
     "name": "Bilibili",
     "note": "数据由 AI 从 B 站公开视频整理，可能存在识别/录入错误，请以原视频为准。",
@@ -332,6 +332,18 @@
       "author": "腹黑的轩轩",
       "authorUrl": "https://space.bilibili.com/2503223",
       "videoUrl": "https://www.bilibili.com/video/BV1EdUDzmEqZ/",
+      "isBest": true
+    },
+    {
+      "group": "亚瑟传说",
+      "track": "亚瑟传说 城外巡逻路",
+      "record": "1:30.54",
+      "kart": null,
+      "setup": "拟人",
+      "publishedAt": "2027-01-02 19:11",
+      "author": "_WAKER_",
+      "authorUrl": "https://space.bilibili.com/30682427",
+      "videoUrl": "https://www.bilibili.com/video/BV1k4m3zgEC7/",
       "isBest": true
     }
   ]
