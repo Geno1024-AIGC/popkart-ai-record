@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T12:07:29+08:00",
+  "updatedAt": "2027-01-02T13:07:16+08:00",
   "count": 38,
   "ups": [
     {
@@ -16,7 +16,7 @@
       "name": "腹黑的轩轩",
       "authorUrl": "https://space.bilibili.com/2503223",
       "recordCount": 23,
-      "bestCount": 22,
+      "bestCount": 21,
       "collectedCount": 25,
       "fetchedAt": "2027-01-02T11:07:17+08:00"
     },
@@ -156,6 +156,15 @@
       "fetchedAt": "2026-12-29T00:35:50+08:00"
     },
     {
+      "uid": "3747604112346793",
+      "name": "温哥华跑跑卡丁车之神",
+      "authorUrl": "https://space.bilibili.com/3747604112346793",
+      "recordCount": 4,
+      "bestCount": 2,
+      "collectedCount": 4,
+      "fetchedAt": "2027-01-02T13:07:16+08:00"
+    },
+    {
       "uid": "383628853",
       "name": "全球搜集官",
       "authorUrl": "https://space.bilibili.com/383628853",
@@ -172,15 +181,6 @@
       "bestCount": 2,
       "collectedCount": 5,
       "fetchedAt": "2026-12-29T00:35:57+08:00"
-    },
-    {
-      "uid": "3747604112346793",
-      "name": "温哥华跑跑卡丁车之神",
-      "authorUrl": "https://space.bilibili.com/3747604112346793",
-      "recordCount": 3,
-      "bestCount": 1,
-      "collectedCount": 3,
-      "fetchedAt": "2027-01-01T14:07:16+08:00"
     },
     {
       "uid": "22738471",

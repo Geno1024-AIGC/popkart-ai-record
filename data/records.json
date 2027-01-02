@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T12:07:29+08:00",
+  "updatedAt": "2027-01-02T13:07:16+08:00",
   "source": {
     "name": "Bilibili",
     "note": "数据由 AI 从 B 站公开视频整理，可能存在识别/录入错误，请以原视频为准。",
@@ -599,13 +599,13 @@
     {
       "group": "沙漠",
       "track": "沙漠 旋转工地",
-      "record": "1:39.28",
-      "kart": null,
-      "setup": null,
-      "publishedAt": "2027-01-02 10:37",
-      "author": "腹黑的轩轩",
-      "authorUrl": "https://space.bilibili.com/2503223",
-      "videoUrl": "https://www.bilibili.com/video/BV1q8mTzQE7T/"
+      "record": "1:39.168",
+      "kart": "低音炮 V1",
+      "setup": "无改、无飞宠",
+      "publishedAt": "2027-01-02 12:15",
+      "author": "温哥华跑跑卡丁车之神",
+      "authorUrl": "https://space.bilibili.com/3747604112346793",
+      "videoUrl": "https://www.bilibili.com/video/BV1QAmTzgEqH/"
     },
     {
       "group": "沙漠",
