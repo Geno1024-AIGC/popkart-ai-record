@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T08:07:16+08:00",
+  "updatedAt": "2027-01-02T09:07:16+08:00",
   "count": 37,
   "ups": [
     {
@@ -156,6 +156,15 @@
       "fetchedAt": "2027-01-01T23:07:16+08:00"
     },
     {
+      "uid": "2341097",
+      "name": "SeriaQ",
+      "authorUrl": "https://space.bilibili.com/2341097",
+      "recordCount": 3,
+      "bestCount": 1,
+      "collectedCount": 13,
+      "fetchedAt": "2027-01-02T09:07:16+08:00"
+    },
+    {
       "uid": "63647654",
       "name": "陶吉吉日勺音乐产房",
       "authorUrl": "https://space.bilibili.com/63647654",
@@ -199,15 +208,6 @@
       "bestCount": 0,
       "collectedCount": 21,
       "fetchedAt": "2026-12-30T07:07:18+08:00"
-    },
-    {
-      "uid": "2341097",
-      "name": "SeriaQ",
-      "authorUrl": "https://space.bilibili.com/2341097",
-      "recordCount": 2,
-      "bestCount": 0,
-      "collectedCount": 12,
-      "fetchedAt": "2026-12-30T14:01:03+08:00"
     },
     {
       "uid": "3546740623935638",

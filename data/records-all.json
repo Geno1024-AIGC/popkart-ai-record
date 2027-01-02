@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T08:07:16+08:00",
+  "updatedAt": "2027-01-02T09:07:16+08:00",
   "source": {
     "name": "Bilibili",
     "note": "数据由 AI 从 B 站公开视频整理，可能存在识别/录入错误，请以原视频为准。",
@@ -284,6 +284,18 @@
       "authorUrl": "https://space.bilibili.com/236005198",
       "videoUrl": "https://www.bilibili.com/video/BV1zrCpzRE4Z/",
       "isBest": false
+    },
+    {
+      "group": "深渊之都",
+      "track": "深渊之都 命运岔道",
+      "record": "1:15.04",
+      "kart": "疾影 迅",
+      "setup": "人限标准",
+      "publishedAt": "2027-01-02 08:00",
+      "author": "SeriaQ",
+      "authorUrl": "https://space.bilibili.com/2341097",
+      "videoUrl": "https://www.bilibili.com/video/BV1gsmKzTEh5/",
+      "isBest": true
     },
     {
       "group": "深渊之都",
