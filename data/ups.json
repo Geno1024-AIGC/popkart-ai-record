@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2027-01-03T00:07:17+08:00",
-  "count": 38,
+  "updatedAt": "2027-01-03T01:07:32+08:00",
+  "count": 39,
   "ups": [
     {
       "uid": "521467",
@@ -298,6 +298,15 @@
       "bestCount": 0,
       "collectedCount": 4,
       "fetchedAt": "2026-12-29T00:38:35+08:00"
+    },
+    {
+      "uid": "44359931",
+      "name": "Walker老师",
+      "authorUrl": "https://space.bilibili.com/44359931",
+      "recordCount": 1,
+      "bestCount": 0,
+      "collectedCount": 3,
+      "fetchedAt": "2027-01-03T01:07:32+08:00"
     },
     {
       "uid": "10574035",
