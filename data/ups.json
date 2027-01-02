@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2027-01-02T11:07:17+08:00",
-  "count": 37,
+  "updatedAt": "2027-01-02T12:07:29+08:00",
+  "count": 38,
   "ups": [
     {
       "uid": "521467",
@@ -271,6 +271,15 @@
       "bestCount": 0,
       "collectedCount": 36,
       "fetchedAt": "2026-12-29T00:38:09+08:00"
+    },
+    {
+      "uid": "4896799",
+      "name": "xbclockaa",
+      "authorUrl": "https://space.bilibili.com/4896799",
+      "recordCount": 1,
+      "bestCount": 0,
+      "collectedCount": 24,
+      "fetchedAt": "2027-01-02T12:07:29+08:00"
     },
     {
       "uid": "136823511",
